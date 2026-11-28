@@ -368,7 +368,7 @@ export const de: Strings = {
       tiles: [
         {
           step: 'Schritt 1',
-          title: 'Einen fertigen Beispielplan ansehen.',
+          title: 'Sehen Sie, wie Kontext aus der Faktengrundlage durch ein ganzes Beispielprojekt getragen wird.',
           body: 'Ein Rundgang durch das, was der Agent generiert hat, ohne Installation.',
           command: '',
           note: '',
@@ -450,9 +450,10 @@ export const de: Strings = {
       },
     ],
     install: 'carrydown installieren',
-    installNote: 'Zwei Skills, ein Befehl, dann Ihre eigenen Dokumente.',
+    installNote: 'Zwei Skills, ein Befehl, dann Ihre eigenen Projektdokumente, damit Ihr Agent den Plan und die Spezifikationen zu Ihrer Prüfung erstellt.',
     run: 'Das Beispiel mit Ihrem Coding-Agenten ausführen',
-    runNote: 'Führt den generierten Skill der Entwickler auf dem Beispiel aus und hält bei einem Plan an. Kein GitHub-Konto, kein Token.',
+    runNote: 'Ihr Coding-Agent nutzt den generierten Projekt-Skill, liest die genehmigte Spezifikation und die zitierten Quellabschnitte und plant dann die Umsetzung des Arbeitspakets. Er hält an, nachdem er Ihnen diesen Plan gegeben hat, bevor er Code schreibt.',
+    runNoteNeeds: 'Kein GitHub-Konto und kein Token nötig.',
     callout: 'Die sechs Artefakte unten sind echte Ausgaben eines KI-Agenten für das Beispielprojekt.',
     newTab: 'öffnet in einem neuen Tab',
     previewsNote: 'Jede Vorschau ist ein echter Auszug, eine gekennzeichnete Zusammenfassung oder Kürzung oder das veröffentlichte Bild des Boards.',
@@ -467,14 +468,14 @@ export const de: Strings = {
     tiles: [
       {
         key: 'plan',
-        title: 'Den freigegebenen Plan ansehen',
+        title: 'Die freigegebene Planseite ansehen',
         value: 'Damit prüfen Sie einen Zeitplan, der zu Ihren Leuten und Ihrer Zeit passt: Meilensteine, Tracks, Verantwortliche und Termine, mit einer schriftlichen Begründung für jeden Meilenstein.',
         what: 'Sie prüfen ihn als Seite im Browser und bitten im Gespräch um Änderungen. Das Repository enthält nur Ids und Tracks.',
         note: 'In einem echten Projekt bleiben die Besetzungsangaben auf dem Rechner des Verantwortlichen. Dieses Beispiel veröffentlicht erfundene.',
         notice: [
-          'Jeder Meilenstein sagt in einem Satz, was das Team gemeinsam vorführen muss. Daran lässt es sich messen.',
-          'Eine schriftliche Begründung für die Reihenfolge. Routing und Posteingang sind zwei Hälften einer Fähigkeit und teilen sich deshalb einen Meilenstein.',
-          'Nur Ids und Tracks. Namen und freie Tage gelangen nie ins Repository.',
+          'Jeder Meilenstein hat ein Tor in einem Satz, an dem der Verantwortliche ihn messen kann, und eine gemeinsame Vorführung dessen, was jeder Entwickler zeigt.',
+          'Eine schriftliche Begründung für jeden Meilenstein. Routing und Posteingang sind zwei Hälften einer Fähigkeit und teilen sich deshalb einen Meilenstein.',
+          'Personen erscheinen nur als Ids und Tracks. Vollständige Namen, Fähigkeiten und freie Tage stehen in people.yaml, die ein echtes Projekt privat hält.',
         ],
       },
       {
@@ -521,7 +522,7 @@ export const de: Strings = {
         note: '',
         notice: [
           'Der Abschnitt „AI engineering notes“ verlinkt die Spezifikation und den Skill und sagt, was Sie Ihrem Agenten sagen.',
-          'Die Zeile „Ground truth“ nennt dieselben Abschnitte wie die Spezifikation.',
+          'Die Zeile „Ground truth“ nennt dieselben Abschnitte wie der Kopf der Spezifikation: 3.4, 3.5 und 7.1.',
           '„Depends on WI-01“ verlinkt das Issue, auf das dieses wartet.',
         ],
       },
@@ -532,7 +533,7 @@ export const de: Strings = {
         what: 'Nach Arbeitseinheit gruppiert. Jedes Arbeitspaket verlinkt seine Spezifikation, den Skill der Entwickler und die Abschnitte, die es belegt.',
         note: '',
         notice: [
-          'Nach Arbeitseinheit gruppiert, mit ihren Terminen. Die Meilensteinzeile steht bei ihren Arbeitspaketen.',
+          'Im veröffentlichten Bild ist die Tabelle nach Arbeitseinheit gruppiert, mit ihren Terminen, und die Meilensteinzeile steht bei ihren Arbeitspaketen.',
           'Track, Complete by und Checkpoint stammen aus dem Plan. Niemand hat sie eingetippt.',
         ],
       },
@@ -544,9 +545,9 @@ export const de: Strings = {
       what: 'In diesem Beispiel betraf eine neue Regel die Routing-Engine und den davon abhängigen Posteingang. Der Agent schlug Änderungen an beiden Entwürfen der Spezifikationen vor, und der Verantwortliche prüfte die Aktualisierungen und nahm sie gemeinsam an.',
       aside: 'Das Beispiel ist bewusst einfach, damit Sie die Regel aus der Quelle durch die Spezifikationen und die Anweisungen für die Coding-Agenten verfolgen können. Echte Projekte können viele Dokumente, sich überschneidende Regeln, Ausnahmen und Entscheidungen verschiedener Verantwortlicher umfassen.',
       notice: [
-        'Der Posteingang belegte den geänderten Abschnitt nie und wurde trotzdem aktualisiert. Er hängt von der Routing-Engine ab, und der Agent folgte der Abhängigkeit.',
+        'Der Posteingang belegt Abschnitt 3.5 nicht und wurde trotzdem aktualisiert. Er hängt von der Routing-Engine ab, und der Agent folgte der Abhängigkeit.',
         'Drei weitere Pakete belegen den Abschnitt. Der Agent las sie, fand keinen Widerspruch und ließ sie, wie sie waren.',
-        'Der Verantwortliche nahm beide Entwürfe in einer Durchsicht an. Bis dahin wird nichts veröffentlicht.',
+        'Der Verantwortliche nahm beide Entwürfe in einer Durchsicht an. Auch dann wird nichts veröffentlicht, bis die Entwürfe freigegeben sind.',
         'Der Agent des Entwicklers las den freigegebenen Kontext, nicht das Dokument. Sein Plan belegt Abschnitt 3.5 und die Erinnerungsregel aus diesem Kontext.',
       ],
       addedRule: 'hinzugefügte Regel',

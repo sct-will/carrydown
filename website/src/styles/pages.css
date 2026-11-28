@@ -686,6 +686,14 @@
   font-size: 0.8rem;
   overflow-wrap: anywhere;
 }
+/* The path line as a link, when a tile's title opens a page on the site and the file is one step further. */
+.site .st-path a {
+  color: inherit;
+}
+.site .st-ext--path {
+  width: 0.9em;
+  height: 0.9em;
+}
 
 /* The preview: a mono label, then the excerpt as the file has it. */
 .site .st-label {

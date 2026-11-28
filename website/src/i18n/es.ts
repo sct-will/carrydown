@@ -368,7 +368,7 @@ export const es: Strings = {
       tiles: [
         {
           step: 'Paso 1',
-          title: 'Mire un ejemplo de plan terminado.',
+          title: 'Vea cómo el contexto de la verdad de referencia recorre un proyecto de ejemplo.',
           body: 'Un recorrido por lo que generó el agente, sin instalar nada.',
           command: '',
           note: '',
@@ -450,9 +450,10 @@ export const es: Strings = {
       },
     ],
     install: 'Instale carrydown',
-    installNote: 'Dos skills, un comando y luego sus propios documentos.',
+    installNote: 'Dos skills, un comando y luego los documentos de su proyecto para que su agente cree el plan y las especificaciones que usted revisará.',
     run: 'Ejecute el ejemplo con su agente de programación',
-    runNote: 'Ejecuta el skill de los ingenieros generado sobre el ejemplo y se detiene en un plan. Sin cuenta de GitHub ni token.',
+    runNote: 'Su agente de codificación usa el skill de proyecto generado para leer la especificación aprobada y las secciones de las fuentes citadas, y luego planifica cómo construir el elemento de trabajo. Se detiene después de darle ese plan, antes de escribir código.',
+    runNoteNeeds: 'No se necesita cuenta de GitHub ni token.',
     callout: 'Los seis artefactos de abajo son salida real de un agente de IA para el proyecto de ejemplo.',
     newTab: 'se abre en una pestaña nueva',
     previewsNote: 'Cada vista previa es un extracto real, un resumen o una versión abreviada señalados como tales, o la imagen publicada del tablero.',
@@ -467,14 +468,14 @@ export const es: Strings = {
     tiles: [
       {
         key: 'plan',
-        title: 'Vea el plan que aprobó el responsable',
+        title: 'Vea la página del plan que aprobó el responsable',
         value: 'Le permite revisar un calendario ajustado a sus personas y su tiempo: hitos, líneas de trabajo, responsables y fechas, con una razón escrita para cada hito.',
         what: 'Lo revisa como una página en su navegador y pide cambios en la conversación. El repositorio guarda solo identificadores y líneas de trabajo.',
         note: 'En un proyecto real, las respuestas sobre el equipo se quedan en la máquina del responsable. Este ejemplo publica respuestas ficticias.',
         notice: [
-          'Cada hito dice en una frase qué debe demostrar el equipo en conjunto, y el responsable puede exigirlo.',
-          'Una razón escrita para el orden. El enrutamiento y la bandeja de entrada son dos mitades de una misma capacidad, así que comparten hito.',
-          'Solo identificadores y líneas de trabajo. Los nombres y los días libres nunca llegan al repositorio.',
+          'Cada hito tiene una condición de paso de una frase que el responsable puede exigir, y una demostración conjunta de lo que muestra cada ingeniero.',
+          'Una razón escrita para cada hito. El enrutamiento y la bandeja de entrada son dos mitades de una misma capacidad, así que comparten hito.',
+          'Las personas aparecen solo como identificadores y líneas de trabajo. Los nombres completos, las habilidades y los días libres están en people.yaml, que un proyecto real mantiene privado.',
         ],
       },
       {
@@ -521,7 +522,7 @@ export const es: Strings = {
         note: '',
         notice: [
           'La sección «AI engineering notes» enlaza la especificación y el skill, y dice qué pedirle a su agente.',
-          'La línea «Ground truth» nombra las mismas secciones que la especificación.',
+          'La línea «Ground truth» nombra las mismas secciones que la cabecera de la especificación: 3.4, 3.5 y 7.1.',
           '«Depends on WI-01» enlaza la incidencia que esta espera.',
         ],
       },
@@ -532,7 +533,7 @@ export const es: Strings = {
         what: 'Agrupado por unidad de trabajo. Cada elemento de trabajo enlaza su especificación, el skill de los ingenieros y las secciones que cita.',
         note: '',
         notice: [
-          'Agrupado por unidad de trabajo, con sus fechas. La fila del hito está junto a sus elementos de trabajo.',
+          'En la imagen publicada, la tabla está agrupada por unidad de trabajo, con sus fechas, y la fila del hito está junto a sus elementos de trabajo.',
           'Track, Complete by y Checkpoint salen del plan. Nadie los escribió a mano.',
         ],
       },
@@ -544,9 +545,9 @@ export const es: Strings = {
       what: 'En este ejemplo, una regla nueva afectó al motor de enrutamiento y a la bandeja de entrada que depende de él. El agente propuso cambios en ambos borradores de especificación, y el responsable revisó y aceptó las actualizaciones juntas.',
       aside: 'El ejemplo es deliberadamente sencillo para que pueda seguir la regla de la fuente a través de las especificaciones y las instrucciones para los agentes de programación. Los proyectos reales pueden incluir muchos documentos, reglas que se solapan, excepciones y decisiones de distintos responsables.',
       notice: [
-        'La bandeja de entrada nunca citó la sección modificada y aun así se actualizó. Depende del motor de enrutamiento, y el agente siguió la dependencia.',
+        'La bandeja de entrada no cita la sección 3.5 y aun así se actualizó. Depende del motor de enrutamiento, y el agente siguió la dependencia.',
         'Otros tres elementos citan la sección. El agente los leyó, no encontró conflictos y los dejó como estaban.',
-        'El responsable aceptó ambos borradores en una sola revisión. No se publica nada hasta entonces.',
+        'El responsable aceptó ambos borradores en una sola revisión. Aun así, no se publica nada hasta que los borradores se liberan.',
         'El agente del ingeniero leyó el contexto aprobado, no el documento. Su plan cita la sección 3.5 y la regla del recordatorio de ese contexto.',
       ],
       addedRule: 'regla añadida',

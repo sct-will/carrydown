@@ -368,7 +368,7 @@ export const fr: Strings = {
       tiles: [
         {
           step: 'Étape 1',
-          title: 'Regarder un exemple de plan terminé.',
+          title: 'Voyez comment le contexte de la vérité de référence traverse un projet exemple.',
           body: 'Une visite guidée de ce que l’agent a généré, sans rien installer.',
           command: '',
           note: '',
@@ -450,9 +450,10 @@ export const fr: Strings = {
       },
     ],
     install: 'Installer carrydown',
-    installNote: 'Deux skills, une commande, puis vos propres documents.',
+    installNote: 'Deux skills, une commande, puis vos propres documents de projet pour que votre agent crée le plan et les spécifications que vous relirez.',
     run: 'Lancer l’exemple avec votre agent de codage',
-    runNote: 'Lance le skill des ingénieurs généré sur l’exemple et s’arrête à un plan. Ni compte GitHub ni jeton.',
+    runNote: 'Votre agent de codage utilise le skill de projet généré pour lire la spécification approuvée et les sections sources citées, puis planifie la réalisation de l’élément de travail. Il s’arrête après vous avoir donné ce plan, avant d’écrire du code.',
+    runNoteNeeds: 'Aucun compte GitHub ni jeton nécessaire.',
     callout: 'Les six artefacts ci-dessous sont de vraies sorties d’un agent d’IA pour le projet exemple.',
     newTab: 's’ouvre dans un nouvel onglet',
     previewsNote: 'Chaque aperçu est un extrait réel, un résumé ou un abrégé signalé comme tel, ou l’image publiée du tableau.',
@@ -467,14 +468,14 @@ export const fr: Strings = {
     tiles: [
       {
         key: 'plan',
-        title: 'Voir le plan approuvé par le responsable',
+        title: 'Voir la page du plan approuvée par le responsable',
         value: 'Vous relisez un calendrier ajusté à vos personnes et à votre temps : jalons, pistes, responsables et dates, avec une raison écrite pour chaque jalon.',
         what: 'Vous le relisez comme une page dans votre navigateur et demandez des changements dans la conversation. Le dépôt ne garde que les identifiants et les pistes.',
         note: 'Dans un vrai projet, les réponses sur l’équipe restent sur la machine du responsable. Cet exemple publie des réponses fictives.',
         notice: [
-          'Chaque jalon dit en une phrase ce que l’équipe doit démontrer ensemble. Le responsable peut s’y tenir.',
-          'Une raison écrite pour l’ordre. Le routage et la boîte de réception sont les deux moitiés d’une même capacité, donc ils partagent un jalon.',
-          'Identifiants et pistes seulement. Les noms et les jours d’absence n’atteignent jamais le dépôt.',
+          'Chaque jalon a un critère de passage en une phrase, que le responsable peut exiger, et une démonstration commune de ce que montre chaque ingénieur.',
+          'Une raison écrite pour chaque jalon. Le routage et la boîte de réception sont les deux moitiés d’une même capacité, donc ils partagent un jalon.',
+          'Les personnes n’apparaissent que par identifiant et piste. Les noms complets, les compétences et les jours d’absence sont dans people.yaml, qu’un vrai projet garde privé.',
         ],
       },
       {
@@ -521,7 +522,7 @@ export const fr: Strings = {
         note: '',
         notice: [
           'La section « AI engineering notes » renvoie à la spécification et au skill, et dit quoi demander à votre agent.',
-          'La ligne « Ground truth » nomme les mêmes sections que la spécification.',
+          'La ligne « Ground truth » nomme les mêmes sections que l’en-tête de la spécification : 3.4, 3.5 et 7.1.',
           '« Depends on WI-01 » renvoie au ticket que celui-ci attend.',
         ],
       },
@@ -532,7 +533,7 @@ export const fr: Strings = {
         what: 'Groupé par unité de travail. Chaque élément de travail renvoie à sa spécification, au skill des ingénieurs et aux sections qu’il cite.',
         note: '',
         notice: [
-          'Groupé par unité de travail, avec ses dates. La ligne du jalon se trouve avec ses éléments de travail.',
+          'Sur l’image publiée, la table est groupée par unité de travail, avec ses dates, et la ligne du jalon se trouve avec ses éléments de travail.',
           'Track, Complete by et Checkpoint viennent du plan. Personne ne les a saisis.',
         ],
       },
@@ -544,9 +545,9 @@ export const fr: Strings = {
       what: 'Dans cet exemple, une nouvelle règle concernait le moteur de routage et la boîte de réception qui en dépend. L’agent a proposé des changements aux deux brouillons de spécification, et le responsable a relu et accepté les mises à jour ensemble.',
       aside: 'L’exemple est volontairement simple pour que vous puissiez suivre la règle source à travers les spécifications et les instructions pour les agents de codage. Les vrais projets peuvent comporter de nombreux documents, des règles qui se recoupent, des exceptions et des décisions de différents responsables.',
       notice: [
-        'La boîte de réception n’a jamais cité la section modifiée et a pourtant été mise à jour. Elle dépend du moteur de routage, et l’agent a suivi la dépendance.',
+        'La boîte de réception ne cite pas la section 3.5 et a pourtant été mise à jour. Elle dépend du moteur de routage, et l’agent a suivi la dépendance.',
         'Trois autres éléments citent la section. L’agent les a lus, n’a trouvé aucun conflit et n’y a pas touché.',
-        'Le responsable a accepté les deux brouillons en une seule revue. Rien n’est publié avant.',
+        'Le responsable a accepté les deux brouillons en une seule revue. Même alors, rien n’est publié tant que les brouillons ne sont pas diffusés.',
         'L’agent de l’ingénieur a lu le contexte approuvé, pas le document. Son plan cite la section 3.5 et la règle de rappel tirées de ce contexte.',
       ],
       addedRule: 'règle ajoutée',

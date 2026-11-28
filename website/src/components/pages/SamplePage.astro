@@ -109,6 +109,7 @@ const [lede, ...body] = (s as Partial<typeof en.sample>).intro ?? en.sample.intr
           <div class="sample-act">
             <a class="sample-act__link" href="#run" data-event="sample-run">{s.run}<svg class="sample-next" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={nextIcon} /></a>
             <p class="sample-act__note">{s.runNote}</p>
+            <p class="sample-act__note">{s.runNoteNeeds}</p>
           </div>
         </div>
       </div>
@@ -128,10 +129,10 @@ const [lede, ...body] = (s as Partial<typeof en.sample>).intro ?? en.sample.intr
               <div class="st-text">
                 <span class="st-n" aria-hidden="true">{two(i + 1)}</span>
                 <h2 class="st-title">
-                  <a href={tile.href} target="_blank" rel="noopener">
+                  <a href={tile.href} target={tile.href.startsWith('/') ? undefined : '_blank'} rel={tile.href.startsWith('/') ? undefined : 'noopener'}>
                     {words.title}
-                    <span class="sr-only"> ({newTab})</span>
-                    <svg class="st-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={extIcon} />
+                    {!tile.href.startsWith('/') && <span class="sr-only"> ({newTab})</span>}
+                    <svg class="st-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={tile.href.startsWith('/') ? nextIcon : extIcon} />
                   </a>
                 </h2>
                 <p class="st-value">{words.value}</p>
@@ -150,7 +151,13 @@ const [lede, ...body] = (s as Partial<typeof en.sample>).intro ?? en.sample.intr
                     ))}
                   </ol>
                 </details>
-                <p class="st-path" lang={enLang}>{tile.path}</p>
+                {tile.fileHref ? (
+                  <p class="st-path" lang={enLang}>
+                    <a href={tile.fileHref} target="_blank" rel="noopener">{tile.path}<span class="sr-only"> ({newTab})</span><svg class="st-ext st-ext--path" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={extIcon} /></a>
+                  </p>
+                ) : (
+                  <p class="st-path" lang={enLang}>{tile.path}</p>
+                )}
               </div>
               <figure class="st-preview">
                 <figcaption class="st-label">{s.labels[tile.label as keyof typeof s.labels]}</figcaption>

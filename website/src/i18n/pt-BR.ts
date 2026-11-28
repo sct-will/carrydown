@@ -368,7 +368,7 @@ export const ptBR: Strings = {
       tiles: [
         {
           step: 'Passo 1',
-          title: 'Veja um exemplo de plano pronto.',
+          title: 'Veja como o contexto da verdade de referência percorre um projeto de exemplo.',
           body: 'Um passeio pelo que o agente gerou, sem instalar nada.',
           command: '',
           note: '',
@@ -450,9 +450,10 @@ export const ptBR: Strings = {
       },
     ],
     install: 'Instale o carrydown',
-    installNote: 'Dois skills, um comando e depois os seus próprios documentos.',
+    installNote: 'Dois skills, um comando e depois os documentos do seu projeto para que o agente crie o plano e as especificações que você vai revisar.',
     run: 'Execute o exemplo com o seu agente de programação',
-    runNote: 'Executa o skill dos engenheiros gerado sobre o exemplo e para num plano. Sem conta no GitHub nem token.',
+    runNote: 'Seu agente de codificação usa o skill de projeto gerado para ler a especificação aprovada e as seções das fontes citadas, e então planeja como construir o item de trabalho. Ele para depois de entregar esse plano, antes de escrever código.',
+    runNoteNeeds: 'Não precisa de conta do GitHub nem de token.',
     callout: 'Os seis artefatos abaixo são saída real de um agente de IA para o projeto de exemplo.',
     newTab: 'abre em uma nova aba',
     previewsNote: 'Cada prévia é um trecho real, um resumo ou uma versão abreviada identificados como tal, ou a imagem publicada do quadro.',
@@ -467,14 +468,14 @@ export const ptBR: Strings = {
     tiles: [
       {
         key: 'plan',
-        title: 'Veja o plano que o responsável aprovou',
+        title: 'Veja a página do plano que o responsável aprovou',
         value: 'Permite revisar um cronograma ajustado às suas pessoas e ao seu tempo: marcos, trilhas, responsáveis e datas, com uma razão escrita para cada marco.',
         what: 'Você o revisa como uma página no navegador e pede mudanças na conversa. O repositório guarda apenas identificadores e trilhas.',
         note: 'Num projeto real, as respostas sobre a equipe ficam na máquina do responsável. Este exemplo publica respostas fictícias.',
         notice: [
-          'Cada marco diz numa frase o que a equipe precisa demonstrar junta, e o responsável pode cobrar isso.',
-          'Uma razão escrita para a ordem. O roteamento e a caixa de entrada são duas metades de uma mesma capacidade, por isso dividem um marco.',
-          'Só identificadores e trilhas. Nomes e folgas nunca chegam ao repositório.',
+          'Cada marco tem um critério de passagem de uma frase, que o responsável pode cobrar, e uma demonstração conjunta do que cada engenheiro mostra.',
+          'Uma razão escrita para cada marco. O roteamento e a caixa de entrada são duas metades de uma mesma capacidade, por isso dividem um marco.',
+          'As pessoas aparecem só como identificadores e trilhas. Nomes completos, habilidades e folgas estão em people.yaml, que um projeto real mantém privado.',
         ],
       },
       {
@@ -521,7 +522,7 @@ export const ptBR: Strings = {
         note: '',
         notice: [
           'A seção “AI engineering notes” liga a especificação e o skill e diz o que pedir ao seu agente.',
-          'A linha “Ground truth” nomeia as mesmas seções da especificação.',
+          'A linha “Ground truth” nomeia as mesmas seções do cabeçalho da especificação: 3.4, 3.5 e 7.1.',
           '“Depends on WI-01” liga a issue pela qual esta espera.',
         ],
       },
@@ -532,7 +533,7 @@ export const ptBR: Strings = {
         what: 'Agrupado por unidade de trabalho. Cada item de trabalho liga sua especificação, o skill dos engenheiros e as seções que cita.',
         note: '',
         notice: [
-          'Agrupado por unidade de trabalho, com suas datas. A linha do marco fica junto dos seus itens de trabalho.',
+          'Na imagem publicada, a tabela está agrupada por unidade de trabalho, com suas datas, e a linha do marco fica junto dos seus itens de trabalho.',
           'Track, Complete by e Checkpoint vêm do plano. Ninguém os digitou.',
         ],
       },
@@ -544,9 +545,9 @@ export const ptBR: Strings = {
       what: 'Neste exemplo, uma regra nova afetou o motor de roteamento e a caixa de entrada que depende dele. O agente propôs mudanças nos dois rascunhos de especificação, e o responsável revisou e aceitou as atualizações juntas.',
       aside: 'O exemplo é deliberadamente simples para que você possa seguir a regra da fonte pelas especificações e pelas instruções para os agentes de programação. Projetos reais podem envolver muitos documentos, regras que se sobrepõem, exceções e decisões de diferentes responsáveis.',
       notice: [
-        'A caixa de entrada nunca citou a seção alterada e mesmo assim foi atualizada. Ela depende do motor de roteamento, e o agente seguiu a dependência.',
+        'A caixa de entrada não cita a seção 3.5 e mesmo assim foi atualizada. Ela depende do motor de roteamento, e o agente seguiu a dependência.',
         'Três outros itens citam a seção. O agente os leu, não achou conflito e os deixou como estavam.',
-        'O responsável aceitou os dois rascunhos numa única revisão. Nada é publicado antes disso.',
+        'O responsável aceitou os dois rascunhos numa única revisão. Mesmo assim, nada é publicado até os rascunhos serem liberados.',
         'O agente do engenheiro leu o contexto aprovado, não o documento. Seu plano cita a seção 3.5 e a regra do lembrete desse contexto.',
       ],
       addedRule: 'regra adicionada',

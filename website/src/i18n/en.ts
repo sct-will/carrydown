@@ -380,7 +380,7 @@ export const en = {
       tiles: [
         {
           step: 'Step 1',
-          title: 'Look at a sample finished plan.',
+          title: 'See how ground truth context carries through a sample project.',
           body: 'A walkthrough of what the agent generated, nothing to install.',
           command: '',
           /** A line after the body and the command. Empty shows nothing. */
@@ -470,9 +470,10 @@ export const en = {
     /** The panel beside the intro: the owner's install first, then the engineers' run at the end of the
      * page. Each action has one line saying what it gives and what it needs. */
     install: 'Install carrydown',
-    installNote: 'Two skills, one command, then your own documents.',
+    installNote: 'Two skills, one command, then your own project documents to have your agent create the plan and specifications for you to review.',
     run: 'Run the sample with your coding agent',
-    runNote: 'Runs the generated engineers’ skill on the sample and stops at a plan. No GitHub account or token.',
+    runNote: 'Your coding agent uses the generated project skill to read the approved specification and its cited source sections, then plan how to build the work item. It stops after giving you that plan, before writing any code.',
+    runNoteNeeds: 'No GitHub account or token needed.',
     /** The one line above the list, beside the generated mark. */
     callout: 'The six artifacts below are real output from an AI agent for the sample project.',
     /** Hidden text after each link that opens in a new tab, read by a screen reader. */
@@ -498,14 +499,14 @@ export const en = {
     tiles: [
       {
         key: 'plan',
-        title: 'View the plan the owner approved',
+        title: 'View the plan page the owner approved',
         value: 'Lets you review a schedule fitted to your people and your time: milestones, tracks, owners and dates, with a written reason for every milestone.',
         what: 'You review it as a page in your browser and ask for changes in the conversation. The repository keeps ids and tracks only.',
         note: 'In a real project the staffing answers stay on the owner’s machine. This sample publishes fictional ones.',
         notice: [
-          'Each milestone states what the team must demonstrate together, in one sentence the owner can hold it to.',
-          'A written reason for the order. Routing and the inbox are two halves of one capability, so they share a milestone.',
-          'Ids and tracks only. Names and days off never reach the repository.',
+          'Each milestone has a one-sentence gate the owner can hold it to, and a joint demonstration of what each engineer shows.',
+          'A written reason for every milestone. Routing and the inbox are two halves of one capability, so they share a milestone.',
+          'People appear as ids and tracks only. Full names, skills and days off are in people.yaml, which a real project keeps private.',
         ],
       },
       {
@@ -552,7 +553,7 @@ export const en = {
         note: '',
         notice: [
           'The AI engineering notes link the specification and the skill, and say what to tell your agent.',
-          'The ground truth line names the same sections as the specification.',
+          'The ground truth line names the same sections as the specification’s header: 3.4, 3.5 and 7.1.',
           'Depends on WI-01 links the issue this one waits for.',
         ],
       },
@@ -563,7 +564,7 @@ export const en = {
         what: 'Grouped by work unit. Each work item links its specification, the engineers’ skill and the sections it cites.',
         note: '',
         notice: [
-          'Grouped by work unit with its dates. The milestone row sits with its work items.',
+          'In the published image the table is grouped by work unit with its dates, and the milestone row sits with its work items.',
           'Track, complete-by and checkpoint come from the plan. Nobody typed them in.',
         ],
       },
@@ -578,9 +579,9 @@ export const en = {
       /** The small italic aside under the text, before the disclosure. */
       aside: 'The example is deliberately simple so you can trace the source rule through the specifications and instructions for the coding agents. Real projects may involve many documents, overlapping rules, exceptions and decisions from different owners.',
       notice: [
-        'The inbox never cited the changed section and was updated anyway. It depends on the routing engine, and the agent followed the dependency.',
+        'The inbox does not cite section 3.5 and was updated anyway. It depends on the routing engine, and the agent followed the dependency.',
         'Three other items cite the section. The agent read them, found no conflict and left them alone.',
-        'The owner accepted both drafts in one review. Nothing is published until then.',
+        'The owner accepted both drafts in one review. Even then nothing is published until the drafts are released.',
         'The engineer’s agent read the approved context, not the document. Its plan cites section 3.5 and the reminder rule from that context.',
       ],
       /** The label after the changed document's path in the preview. */

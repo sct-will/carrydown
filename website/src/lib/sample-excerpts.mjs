@@ -39,6 +39,7 @@
  *   label in `sample.labels`.
  * @property {string} [heading] A mono line at the top of the preview, verbatim from the source.
  * @property {Block[]} blocks
+ * @property {string} [fileHref] The file on GitHub when `href` opens a page on the site instead.
  */
 
 const sampleRepo = 'https://github.com/sct-will/carrydown-sample';
@@ -52,7 +53,9 @@ export const sampleRepoUrl = sampleRepo;
 export const tiles = [
   {
     key: 'plan',
-    href: `${sampleBlob}/docs/spec/plan.yaml`,
+    /** The plan page, rendered from the sample and hosted on the site; the path line opens the plan file. */
+    href: '/sample/plan-page/',
+    fileHref: `${sampleBlob}/docs/spec/plan.yaml`,
     path: 'docs/spec/plan.yaml',
     source: `${sampleRoot}/docs/spec/plan.yaml`,
     label: 'milestones',
