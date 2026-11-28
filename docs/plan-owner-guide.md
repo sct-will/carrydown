@@ -148,7 +148,7 @@ A release turns your approved plan and specifications into exact content and rec
 <details>
 <summary>What the agent runs for you on the yes answer</summary>
 
-Every command that writes is a dry run until `--apply`.
+What the agent runs; you do not type these. Every command that writes is a dry run until `--apply`.
 
 ```bash
 python3 scripts/release.py release --root .            # the preview and the lines to ask; writes nothing to the project or GitHub
@@ -165,7 +165,7 @@ The command reads the repository's numeric id with the GitHub token, derives the
 
 **When something changes.** A change to the plan, a specification or a source after approval needs a new preview and a new approval. The agent runs `release.py diff` to name the work items it touches. A private source edit is not visible to the engineers until you release again. The new request replaces the old one, the new receipt names the one it replaces, and the old receipt stays as superseded. Never edit a file under `docs/context/` or `docs/release/` by hand. To end a release, ask the agent to withdraw it, and give a reason. The withdrawn content can no longer be published, and nothing else changes with it.
 
-**What to tell the engineers.** They learn of a replacement or a withdrawal only when its receipt reaches the default branch they fetch, and an engineer working offline cannot learn of it until the next refresh. An engineer can work offline for the grace period in the receipt (7 days by default) after a successful refresh of that clone. Text already delivered, in a clone, a fork or an agent transcript, cannot be recalled. [The enterprise security questions](enterprise-security.md) give the plain-language limits to share with your security team.
+**What to tell the engineers.** They learn of a replacement or a withdrawal only when its receipt reaches the default branch they fetch, and an engineer working offline cannot learn of it until the next refresh. An engineer can work offline for the grace period in the receipt (7 days by default) after a successful refresh of that clone. A release has an expiry date only when you ask the agent to set one. From that date the release can no longer be published, and the engineers' check stops on its work items until you approve a new release. Text already delivered, in a clone, a fork or an agent transcript, cannot be recalled. [The enterprise security questions](enterprise-security.md) give the plain-language limits to share with your security team.
 
 <details>
 <summary>If you answered no: the private path</summary>

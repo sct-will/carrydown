@@ -106,30 +106,30 @@ export const de: Strings = {
       },
     ],
     differs:
-      'Spezifikationsgetriebene Entwicklung überlässt jede Spezifikation dem Entwickler, der sie schreibt. Die Qualität hängt davon ab, wer sie verfasst hat. Keine zwei Spezifikationen gleichen sich, und nichts verbindet sie. Sie driften auseinander, wenn sich das Projekt ändert. Carried-context development leitet jede Spezifikation aus derselben Faktengrundlage ab, prüft die Spezifikationen gemeinsam, belegt die Quellen und trägt jede freigegebene Änderung zu jedem Coding-Agenten. Context Engineering, ein Nachbar, bestimmt, was ein Modell in einem Schritt sieht; Carried Context bestimmt, was das ganze Projekt befolgen muss.',
+      'Spezifikationen können auseinanderdriften, wenn den Teams gemeinsame Quellenverweise und ein geprüfter Aktualisierungsprozess fehlen. Carried-context development verbindet vier Dinge: Jede Spezifikation zitiert Abschnitte derselben vereinbarten Faktengrundlage, der Plan-Verantwortliche prüft die verbundenen Spezifikationen gemeinsam für das ganze Projekt, die Übergabe an die Entwicklung gibt jedem Coding-Agenten seinen freigegebenen Kontext, und jede Änderung wird über eine freigegebene Aktualisierung weitergetragen. Context Engineering, ein Nachbar, bestimmt, was ein Modell in einem Schritt sieht; Carried Context bestimmt, was das ganze Projekt befolgen muss.',
     compare: {
       aspect: 'Merkmal',
       specDriven: 'Spezifikationsgetriebene Entwicklung',
       carried: 'Carried-context development',
       rows: [
-        ['Planungseinheit', 'Eine Aufgabe oder ein Feature', 'Das gesamte Projekt'],
+        ['Planungseinheit', 'Vom Arbeitsablauf des Teams bestimmt', 'Das gesamte Projekt'],
         ['Was weitergegeben wird', 'Die Spezifikation', 'Die Faktengrundlage, mit Abschnittsangabe'],
         [
           'Wenn sich die Quellen ändern',
-          'Die Spezifikation neu schreiben',
+          'Hängt vom Aktualisierungsprozess des Teams ab',
           'Eine Prüfung. Korrekturen der Entwickler bleiben erhalten',
         ],
         [
           'Wer die Spezifikation schreibt',
-          'Der Entwickler',
+          'Vom Arbeitsablauf des Teams bestimmt',
           'Vom KI-Agenten aus der Faktengrundlage abgeleitet, vom Plan-Verantwortlichen geprüft',
         ],
         [
           'Konsistenz zwischen Spezifikationen',
-          'Nicht erzwungen',
+          'Hängt von gemeinsamen Quellen und Prüfung ab',
           'Gemeinsam geprüft, jeder Beleg kontrolliert',
         ],
-        ['Wer entscheidet', 'Der Entwickler', 'Der Plan-Verantwortliche, die Entwickler, die Stakeholder'],
+        ['Wer entscheidet', 'Vom Team bestimmt', 'Der Plan-Verantwortliche, die Entwickler, die Stakeholder'],
       ],
     },
     reference: {
@@ -142,6 +142,12 @@ export const de: Strings = {
       bibtex: en.definition.cite.bibtex,
     },
     changelog: '1.0, November 2026. Erste Veröffentlichung.',
+    /** The two actions at the end of the page, before the footer. */
+    next: {
+      heading: 'Weiter',
+      seeSample: 'Das Beispiel ansehen',
+      install: 'carrydown installieren',
+    },
   },
 
   faq: {
@@ -165,7 +171,7 @@ export const de: Strings = {
         id: 'spec-driven',
         group: 'method',
         q: 'Was unterscheidet carried-context development von klassischer spezifikationsgetriebener Entwicklung?',
-        a: 'Bei spezifikationsgetriebener Entwicklung schreibt jeder Entwickler die Spezifikation für seine eigene Aufgabe. Die Qualität hängt davon ab, wer sie geschrieben hat, keine zwei Spezifikationen gleichen sich, und nichts hält sie zusammen, sobald sich das Projekt ändert. Carried-context development setzt eine Ebene höher an. Ihr KI-Agent leitet jede Spezifikation aus derselben vereinbarten Faktengrundlage ab und zitiert die Abschnitte, aus denen sie stammt. Der Plan-Verantwortliche prüft die Spezifikationen gemeinsam, bevor etwas veröffentlicht wird, und eine Prüfung validiert jedes Zitat aus einem frischen Klon. Ändert sich die Faktengrundlage, trägt eine einzige Durchsicht die freigegebene Änderung in jede Spezifikation, jedes Issue und jeden Coding-Agenten, statt dass jeder Entwickler seine eigene umschreibt.',
+        a: 'Spezifikationen können auseinanderdriften, wenn den Teams gemeinsame Quellenverweise und ein geprüfter Aktualisierungsprozess fehlen. Carried-context development verbindet beides für das ganze Projekt. Ihr KI-Agent leitet jede Spezifikation aus derselben vereinbarten Faktengrundlage ab und zitiert die Abschnitte, aus denen sie stammt. Der Plan-Verantwortliche prüft die verbundenen Spezifikationen gemeinsam, bevor etwas veröffentlicht wird, und eine Prüfung validiert jedes Zitat aus einem frischen Klon. Der Skill für die Entwickler gibt jedem Coding-Agenten den freigegebenen Kontext seines Arbeitspakets. Ändert sich die Faktengrundlage, trägt eine einzige Durchsicht die freigegebene Aktualisierung in jede Spezifikation, jedes Issue und jeden Coding-Agenten.',
         more: { label: 'Den direkten Vergleich auf der Definitionsseite ansehen.', href: '/definition/#differs' },
       },
       {
@@ -257,7 +263,7 @@ export const de: Strings = {
         id: 'cost',
         group: 'carrydown',
         q: 'Was kostet es an KI-Nutzung?',
-        a: 'Kosten meint hier die Modellnutzung Ihres Agenten, also den Text, den das KI-Modell liest und schreibt. Sie sind vom GitHub-Token getrennt. Die Planung liest die Dokumente und schreibt eine Spezifikation pro Arbeitspaket, daher wachsen ihre Kosten mit der Zahl der Arbeitspakete. Eine Aktualisierung liest das geänderte Material, einen kompakten Index aller Arbeitspakete und die vollständigen Spezifikationen der Kandidaten, die sie findet, und schreibt nur neu, was eine Korrektur braucht. Der Agent nennt die Größe dieses Index, bevor er bewertet. Die Zahlen sind Schätzungen, und eine weitreichende Regeländerung kann trotzdem weitreichendes Lesen erfordern. Wenn ein Entwickler ein Arbeitspaket beginnt, lädt der generierte Skill eine Spezifikation und die zitierten Abschnitte, nicht das ganze Dokument. Die Beschreibungen der beiden Skills bleiben kurz, damit sie in die Liste jeder Sitzung passen.',
+        a: 'Kosten meint hier die Modellnutzung Ihres Agenten, also den Text, den das KI-Modell liest und schreibt. Sie sind vom GitHub-Token getrennt. Die Planung liest die Dokumente und schreibt eine Spezifikation pro Arbeitspaket, daher wachsen ihre Kosten mit der Zahl der Dokumente und Arbeitspakete, und jede Aktualisierung kommt hinzu. Eine Aktualisierung liest das geänderte Material, einen kompakten Index aller Arbeitspakete und die vollständigen Spezifikationen der Kandidaten, die sie findet, und schreibt nur neu, was eine Korrektur braucht. Der Agent nennt die Größe dieses Index, bevor er bewertet. Die Zahlen sind Schätzungen, und eine weitreichende Regeländerung kann trotzdem weitreichendes Lesen erfordern. Wenn ein Entwickler ein Arbeitspaket beginnt, lädt der generierte Skill eine Spezifikation und die zitierten Abschnitte, nicht das ganze Dokument. Die Beschreibungen der beiden Skills bleiben kurz, damit sie in die Liste jeder Sitzung passen. Gemessene Kostenzahlen gibt es noch nicht.',
       },
       {
         id: 'does-not',
@@ -267,7 +273,7 @@ export const de: Strings = {
         /** The literal text --apply is set in a monospace face wherever it appears. */
         list: [
           'Es schreibt keinen Anwendungscode.',
-          'Jeder Schreibzugriff auf GitHub ist ein Probelauf, bis Sie --apply angeben.',
+          'Der Agent zeigt Ihnen für jeden Schreibzugriff auf GitHub einen Probelauf und fragt vor dem echten; Sie tippen nie einen Befehl.',
           'Es löscht nie Issues, Labels, Projekte oder Repositories.',
           'Der Aktualisierungsvergleich läuft auf Ihrem Rechner. Kein Netzwerk, kein Token, kein Modellaufruf.',
           'Eine Aktualisierung prüft die Arbeit, die sie beobachten kann, und meldet, was sie nicht beobachten konnte. Sie behauptet nicht, jedes betroffene Element zu finden.',

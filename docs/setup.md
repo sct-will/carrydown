@@ -1,8 +1,16 @@
 # Install carrydown and start your first plan
 
+## What this gives you, and what it asks
+
+- **What you get.** The plan page in your browser, one specification per work item, the GitHub issues and the project board, and the engineers' skill. [The sample walkthrough](https://carriedcontext.dev/sample/) shows each one.
+- **Who it suits.** New projects, and new phases of existing codebases. Converting a board already in flight is not supported today.
+- **What you need, and when.** To start: a coding agent and the installer's tools in [the short path](#the-short-path). Planning locally needs no GitHub token. To publish: a GitHub repository you can write to, permission to create issues and Projects, and a token. A board owned by your user account needs a classic token with the `repo` and `project` scopes. You save the token to a plain text file or paste it at a prompt in your own terminal, never in the chat, as [the token section](plan-owner-guide.md#the-token) shows. If some documents are confidential, an administrator in your organization sets up [the private path](organization-setup.md) first.
+- **The first useful result.** After the interview, a draft plan whose work items cite their source sections, which you review as a page in your browser.
+- **If you stop partway.** Open the same project folder in a new agent session and ask "What's next?". The agent tells you where the project stands. An unfinished update continues with "Resume the project update.", as [resume a project update](recovery.md#resume-a-project-update) shows.
+
 ## The short path
 
-1. **What you need.** A coding agent that supports Agent Skills, and Node.js 22.20 or later and Git for the one-line installer. To check them by hand, the steps for [macOS](#macos), [Windows](#windows) and [Linux](#linux) show the command for each. If you cannot install Node.js, use the [manual install](install-options.md#manual-install-without-nodejs). You do not need to install Python first: the skill checks Python and Git when it starts, and offers to install Python after your yes.
+1. **What you need.** A coding agent that supports Agent Skills, and Node.js 22.20 or later and Git for the one-line installer. To check them by hand, the steps for [macOS](#macos), [Windows](#windows) and [Linux](#linux) show the command for each. If you cannot install Node.js, use the [manual install](install-options.md#manual-install-without-nodejs). You do not need to install Python first: the skill checks Python and Git when it starts, and offers to install Python after your yes. Publishing needs a GitHub repository you can write to, permission to create issues and Projects, and a token when you publish; planning locally needs none of them.
 2. **Where you type the installer.** In your terminal, in your project folder, once. [Open your project folder](#open-your-project-folder) shows how. Choose both skills, your agent and the project scope, as [install the two skills](#install-the-two-skills) shows:
 
    ```bash

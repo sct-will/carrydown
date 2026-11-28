@@ -106,30 +106,30 @@ export const es: Strings = {
       },
     ],
     differs:
-      'El desarrollo guiado por especificaciones deja cada especificación al ingeniero que la escribe. La calidad depende de quién la escribió. No hay dos especificaciones iguales y nada las une. Se desvían a medida que el proyecto cambia. Carried-context development deriva cada especificación de la misma verdad de referencia, revisa las especificaciones en conjunto, cita las fuentes y lleva cada cambio aprobado a cada agente de programación. La ingeniería de contexto, una vecina, decide lo que ve un modelo en un paso; el contexto llevado decide lo que debe cumplir todo el proyecto.',
+      'Las especificaciones pueden desviarse cuando los equipos no tienen referencias de fuentes compartidas ni un proceso de actualización revisado. Carried-context development combina cuatro cosas: cada especificación cita secciones de la misma verdad de referencia acordada, el responsable del plan revisa en conjunto las especificaciones conectadas de todo el proyecto, el traspaso a ingeniería da a cada agente de programación su contexto aprobado, y cada cambio baja mediante una actualización aprobada. La ingeniería de contexto, una vecina, decide lo que ve un modelo en un paso; el contexto llevado decide lo que debe cumplir todo el proyecto.',
     compare: {
       aspect: 'Aspecto',
       specDriven: 'Desarrollo guiado por especificaciones',
       carried: 'Carried-context development',
       rows: [
-        ['Unidad de planificación', 'Una tarea o función', 'El proyecto completo'],
+        ['Unidad de planificación', 'Lo fija el flujo de trabajo del equipo', 'El proyecto completo'],
         ['Qué viaja', 'La especificación', 'La verdad de referencia, citada por sección'],
         [
           'Cuando cambian las fuentes',
-          'Reescribir la especificación',
+          'Depende del proceso de actualización del equipo',
           'Una revisión. Se conservan las correcciones de los ingenieros',
         ],
         [
           'Quién escribe la especificación',
-          'El ingeniero',
+          'Lo fija el flujo de trabajo del equipo',
           'Derivada por el agente de IA de la verdad de referencia, revisada por el responsable del plan',
         ],
         [
           'Coherencia entre especificaciones',
-          'Ninguna impuesta',
+          'Depende de las fuentes compartidas y la revisión',
           'Revisadas en conjunto, cada cita comprobada',
         ],
-        ['Quién decide', 'El desarrollador', 'El responsable del plan, los ingenieros, las partes interesadas'],
+        ['Quién decide', 'Lo fija el equipo', 'El responsable del plan, los ingenieros, las partes interesadas'],
       ],
     },
     reference: {
@@ -142,6 +142,12 @@ export const es: Strings = {
       bibtex: en.definition.cite.bibtex,
     },
     changelog: '1.0, noviembre de 2026. Primera publicación.',
+    /** The two actions at the end of the page, before the footer. */
+    next: {
+      heading: 'Siguiente',
+      seeSample: 'Ver el ejemplo',
+      install: 'Instalar carrydown',
+    },
   },
 
   faq: {
@@ -165,7 +171,7 @@ export const es: Strings = {
         id: 'spec-driven',
         group: 'method',
         q: '¿En qué se diferencia carried-context development del desarrollo guiado por especificaciones tradicional?',
-        a: 'En el desarrollo guiado por especificaciones, cada ingeniero escribe la especificación de su propia tarea. La calidad depende de quién la escribió, no hay dos especificaciones iguales y nada las mantiene unidas cuando el proyecto empieza a cambiar. Carried-context development empieza un nivel más arriba. Su agente de IA deriva cada especificación de la misma verdad de referencia acordada y cita las secciones de las que procede. El responsable del plan revisa las especificaciones en conjunto antes de publicar nada, y una comprobación valida cada cita desde un clon limpio. Cuando la verdad de referencia cambia, una sola revisión lleva el cambio aprobado a cada especificación, cada incidencia y cada agente de programación, en lugar de que cada ingeniero reescriba la suya.',
+        a: 'Las especificaciones pueden desviarse cuando los equipos no tienen referencias de fuentes compartidas ni un proceso de actualización revisado. Carried-context development combina ambas cosas para todo el proyecto. Su agente de IA deriva cada especificación de la misma verdad de referencia acordada y cita las secciones de las que procede. El responsable del plan revisa en conjunto las especificaciones conectadas antes de publicar nada, y una comprobación valida cada cita desde un clon limpio. El skill de los ingenieros da a cada agente de programación el contexto aprobado de su elemento de trabajo. Cuando la verdad de referencia cambia, una sola revisión lleva la actualización aprobada a cada especificación, cada incidencia y cada agente de programación.',
         more: { label: 'Ver la comparación lado a lado en la página de definición.', href: '/definition/#differs' },
       },
       {
@@ -257,7 +263,7 @@ export const es: Strings = {
         id: 'cost',
         group: 'carrydown',
         q: '¿Cuánto cuesta en uso de IA?',
-        a: 'Aquí el costo es el uso del modelo por parte de su agente, el texto que el modelo de IA lee y escribe. Es independiente del token de GitHub. La planificación lee los documentos y escribe una especificación por elemento de trabajo, así que su costo crece con el número de elementos. Una actualización lee el material cambiado, un índice compacto de todos los elementos de trabajo y las especificaciones completas de los candidatos que encuentra, y reescribe solo lo que necesita un parche. El agente informa del tamaño de ese índice antes de evaluar. Las cifras son estimaciones, y un cambio de regla amplio todavía puede requerir una lectura amplia. Cuando un ingeniero empieza un elemento de trabajo, el skill generado carga una especificación y las secciones citadas, no el documento completo. Las descripciones de los dos skills se mantienen breves para que quepan en la lista de cada sesión.',
+        a: 'Aquí el costo es el uso del modelo por parte de su agente, el texto que el modelo de IA lee y escribe. Es independiente del token de GitHub. La planificación lee los documentos y escribe una especificación por elemento de trabajo, así que su costo crece con el número de documentos y elementos, y cada actualización se suma. Una actualización lee el material cambiado, un índice compacto de todos los elementos de trabajo y las especificaciones completas de los candidatos que encuentra, y reescribe solo lo que necesita un parche. El agente informa del tamaño de ese índice antes de evaluar. Las cifras son estimaciones, y un cambio de regla amplio todavía puede requerir una lectura amplia. Cuando un ingeniero empieza un elemento de trabajo, el skill generado carga una especificación y las secciones citadas, no el documento completo. Las descripciones de los dos skills se mantienen breves para que quepan en la lista de cada sesión. Todavía no hay cifras de costo medidas.',
       },
       {
         id: 'does-not',
@@ -267,7 +273,7 @@ export const es: Strings = {
         /** The literal text --apply is set in a monospace face wherever it appears. */
         list: [
           'No escribe código de aplicación.',
-          'Cada escritura en GitHub es un ensayo hasta que usted pasa --apply.',
+          'El agente le muestra un ensayo de cada escritura en GitHub y pregunta antes de la real; usted nunca escribe un comando.',
           'Nunca borra incidencias, etiquetas, proyectos ni repositorios.',
           'La comparación de actualización se ejecuta en su equipo. Sin red, sin token, sin llamada a un modelo.',
           'Una actualización revisa el trabajo que puede observar e informa de lo que no pudo observar. No afirma encontrar cada elemento afectado.',

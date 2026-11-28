@@ -601,7 +601,9 @@ class OwnerJourneyTests(unittest.TestCase):
 
     def test_the_setup_guide_opens_with_the_short_path_and_the_start_phrase(self):
         lines = self.page("docs/setup.md").split("\n")
-        self.assertEqual(lines[2], "## The short path")
+        # Since 2026-11-28 a short block on what the guide gives and asks comes first, then the short path.
+        self.assertEqual(lines[2], "## What this gives you, and what it asks")
+        self.assertLess(lines.index("## The short path"), 12)
         start = next(n for n, line in enumerate(lines, 1) if "Set up a project plan from these documents." in line)
         self.assertLess(start, 40)
         path = "\n".join(lines[:lines.index("## Helpful definitions")])
