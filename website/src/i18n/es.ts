@@ -20,6 +20,7 @@ export const es: Strings = {
     github: 'GitHub',
     docs: 'Docs',
     faq: 'FAQ',
+    sample: 'Ejemplo',
     accessibility: 'Declaración de accesibilidad',
     menu: 'Menú',
     docsMenu: 'Menú de docs',
@@ -324,14 +325,16 @@ export const es: Strings = {
     paragraph:
       'Carried-context development es un enfoque de desarrollo con agentes. Su equipo aporta los documentos del proyecto, los requisitos y las decisiones sobre personas y plazos. Su agente de IA usa esta verdad de referencia para crear un plan conectado, una especificación por cada elemento de trabajo e incidencias de GitHub que enlazan cada especificación y citan las secciones de los documentos en que se basa. Su agente de IA también genera un agent skill específico del proyecto que lleva la especificación, las decisiones que la sustentan y las secciones citadas hasta el agente de programación de cada ingeniero. Cuando cambia un documento, usted revisa una sola actualización.',
     buttons: {
-      try: 'Empiece aquí',
+      try: 'Instalar carrydown',
+      sample: 'Ver el ejemplo',
     },
-    sampleLink: 'Vea lo que un agente creó para un proyecto de ejemplo',
     /** A small line under the buttons. */
     license: 'Código abierto bajo Apache 2.0.',
     howHeading: 'Cómo funciona',
     /** The last sentence under How it works; the middle word is the link to the README section. */
     learnMore: { before: 'Más información ', link: 'aquí', after: '.' },
+    sideCarrydown:
+      'carrydown es la implementación de código abierto: dos Agent Skills que usted instala y un tercero que genera para sus ingenieros.',
     sideParagraphs: [
       'Cuando el proyecto cambia, su agente propone actualizaciones del trabajo afectado para que usted las apruebe.',
     ],
@@ -355,21 +358,23 @@ export const es: Strings = {
     carrydown: {
       heading: 'Pruébelo',
       intro:
-        'Hay más de una forma de implementar carried-context development. carrydown es la implementación de referencia: dos Agent Skills que usted instala, un tercero que genera para sus ingenieros y las comprobaciones que validan cada cita. Es de código abierto bajo Apache 2.0 y funciona con el agente de programación que su equipo ya usa.',
+        'carrydown es la implementación de referencia de código abierto de carried-context development: dos Agent Skills que usted instala, un tercero que genera para sus ingenieros y las comprobaciones que validan cada cita. Tiene licencia Apache 2.0 y funciona con el agente de programación que su equipo ya usa.',
       tiles: [
         {
           step: 'Paso 1',
           title: 'Mire un ejemplo de plan terminado.',
-          body: 'Un recorrido por lo que generó el agente, con un enlace a cada artefacto en GitHub.',
+          body: 'Un recorrido por lo que generó el agente, sin instalar nada.',
           command: '',
-          button: 'Vea lo que un agente creó para un proyecto de ejemplo',
+          note: '',
+          button: 'Ver el ejemplo',
         },
         {
           step: 'Paso 2',
           title: 'Ejecute carrydown en su proyecto.',
           body: 'Instale los dos skills de carrydown y luego diga',
           command: en.home.carrydown.tiles[1].command,
-          button: 'Guía de instalación',
+          note: 'Dos skills, un comando. La planificación local no necesita token de GitHub; el agente empieza la entrevista.',
+          button: 'Instalar carrydown',
         },
       ],
       stepsHeading: 'Su agente de IA le guía para usar carrydown en su proyecto',
@@ -390,8 +395,8 @@ export const es: Strings = {
           say: en.home.carrydown.steps[2].say,
         },
         {
-          who: 'Partes interesadas',
-          what: 'Informan de una fuente modificada o de una especificación que parece errónea. Una revisión, y la actualización aprobada se propaga.',
+          who: 'Responsable del plan',
+          what: 'Informa de una fuente modificada o de una especificación que parece errónea. Una revisión, y la actualización aprobada se propaga.',
           say: en.home.carrydown.steps[3].say,
         },
       ],

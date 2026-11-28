@@ -20,6 +20,7 @@ export const ja: Strings = {
     github: 'GitHub',
     docs: 'ドキュメント',
     faq: 'FAQ',
+    sample: 'サンプル',
     accessibility: 'アクセシビリティ声明',
     menu: 'メニュー',
     docsMenu: 'ドキュメントメニュー',
@@ -316,14 +317,16 @@ export const ja: Strings = {
     paragraph:
       'Carried-context development は、エージェント開発のアプローチです。チームは、プロジェクトの文書、要件、人や期限についての決定を用意します。AIエージェントはこのグラウンドトゥルースを使って、つながった計画、作業項目ごとの仕様、各仕様へのリンクと根拠となる文書セクションの引用を持つ GitHub イシューを作ります。AIエージェントはさらに、仕様、その背後にある決定、引用されたセクションを各エンジニアのコーディングエージェントへ届ける、プロジェクト専用のエージェントスキルも生成します。文書が変わったときは、ひとつの更新をレビューするだけです。',
     buttons: {
-      try: 'ここから始める',
+      try: 'carrydown をインストール',
+      sample: 'サンプルを見る',
     },
-    sampleLink: 'エージェントがサンプルプロジェクト向けに作成したものを見る',
     /** A small line under the buttons. */
     license: 'Apache 2.0 のオープンソースです。',
     howHeading: '仕組み',
     /** The last sentence under How it works; the middle word is the link to the README section. */
     learnMore: { before: '詳しくは', link: 'こちら', after: '。' },
+    sideCarrydown:
+      'carrydown はそのオープンソース実装です。インストールする二つの Agent Skills と、エンジニア向けに生成される三つ目で構成されます。',
     sideParagraphs: [
       'プロジェクトが変わると、エージェントは影響を受ける作業の更新を提案し、あなたの承認を求めます。',
     ],
@@ -347,21 +350,23 @@ export const ja: Strings = {
     carrydown: {
       heading: '試してみる',
       intro:
-        'Carried-context development の実装方法はひとつではありません。carrydown はそのリファレンス実装です。インストールする二つの Agent Skills、エンジニア向けに生成される三つ目、そしてすべての引用を検証するチェックで構成されます。Apache 2.0 のオープンソースで、チームがすでに使っているコーディングエージェントで動きます。',
+        'carrydown は carried-context development のオープンソースのリファレンス実装です。インストールする二つの Agent Skills、エンジニア向けに生成される三つ目、そしてすべての引用を検証するチェックで構成されます。Apache 2.0 ライセンスで提供され、チームがすでに使っているコーディングエージェントで動きます。',
       tiles: [
         {
           step: 'ステップ 1',
           title: '完成したサンプル計画を見る。',
-          body: 'エージェントが生成したものを順に紹介し、GitHub 上の各成果物へのリンクを添えています。',
+          body: 'エージェントが生成したものを順に紹介します。インストールは不要です。',
           command: '',
-          button: 'エージェントがサンプルプロジェクト向けに作成したものを見る',
+          note: '',
+          button: 'サンプルを見る',
         },
         {
           step: 'ステップ 2',
           title: '自分のプロジェクトで carrydown を実行する。',
           body: '二つの carrydown スキルをインストールして、次のように話しかけます',
           command: en.home.carrydown.tiles[1].command,
-          button: 'セットアップガイド',
+          note: '二つのスキル、一つのコマンド。ローカルでの計画に GitHub トークンは不要です。エージェントがインタビューを始めます。',
+          button: 'carrydown をインストール',
         },
       ],
       stepsHeading: 'AIエージェントが、あなたのプロジェクトで carrydown を使う手順を案内します',
@@ -382,7 +387,7 @@ export const ja: Strings = {
           say: en.home.carrydown.steps[2].say,
         },
         {
-          who: 'ステークホルダー',
+          who: 'プランオーナー',
           what: '出典の変更や、誤っていそうな仕様を知らせます。一度のレビューを経て、承認された更新が伝わります。',
           say: en.home.carrydown.steps[3].say,
         },

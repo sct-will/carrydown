@@ -227,17 +227,30 @@ body.site {
   gap: 12px;
   align-items: center;
 }
-/* The sample link under the button: a plain text link, 18 px below it. The padding and the matching
- * negative margin give it a 44 px tap target without moving the line. */
-.site .sample-link {
-  margin: 18px 0 0;
-  font-size: 17px;
-  line-height: 1.55;
+/* The hero row: the See the sample button and the install link beside it, 24 px apart. Scoped to the
+ * hero, since the sample page uses .actions too. */
+.site .hero-actions {
+  gap: 24px;
 }
-.site .sample-link a {
+/* The install link: a plain text link, centered on the button. The padding and the matching negative
+ * margin give it a 44 px tap target without moving the line. */
+.site .hero-actions .hero-link {
   display: inline-block;
   padding: 9px 0;
   margin: -9px 0;
+  font-size: 17px;
+  line-height: 1.55;
+}
+/* The arrow after the install link: the size and stroke of the tile-title icon on the sample page. */
+.site .link-ext {
+  width: 0.62em;
+  height: 0.62em;
+  margin-inline-start: 0.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .site .license {
   margin: 22px 0 0;
@@ -343,6 +356,11 @@ body.site {
 }
 .site .tile .mono {
   color: var(--paper);
+}
+/* A tile with a note: the body keeps its size, the note under it takes the space above the button. */
+.site .tile p.has-note {
+  flex: 0 0 auto;
+  margin-bottom: 10px;
 }
 .site .cd-sub {
   margin: 56px 0 10px;

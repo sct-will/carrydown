@@ -20,6 +20,7 @@ export const en = {
     github: 'GitHub',
     docs: 'Docs',
     faq: 'FAQ',
+    sample: 'Sample',
     accessibility: 'Accessibility statement',
     menu: 'Menu',
     /** The label of Starlight's docs sidebar button. It must differ from the site menu button. */
@@ -332,16 +333,20 @@ export const en = {
       'Your AI agent creates a connected plan and specifications from your agreed project documents. A project-specific skill directs each coding agent to read its approved spec and cited source sections before planning code.',
     paragraph:
       'Carried-context development is an approach to agentic development. Your team provides the project documents, the requirements and the decisions about people and deadlines. Your AI agent uses this ground truth to create a connected plan, a spec for every work item, and GitHub issues that link each spec and cite the document sections behind it. Your AI agent also generates a project-specific agent skill that carries the spec, the decisions behind the work and the cited sections to each engineer’s coding agent. When a document changes, you review one update.',
+    /** The hero's two actions. sample is the primary button, to the sample page; try is the text link
+     * beside it, to the setup guide. The FAQ page uses try for its install button too. */
     buttons: {
-      try: 'Start here',
+      try: 'Install carrydown',
+      sample: 'See the sample',
     },
-    /** The text link under the Start here button. It opens the sample page, as step 1 of Try it out does. */
-    sampleLink: 'See what an agent created for a sample project',
-    /** A small line under the Start here button and the sample link. */
+    /** A small line under the hero's two actions. */
     license: 'Open source under Apache 2.0.',
     howHeading: 'How it works',
     /** The last sentence under How it works; the middle word is the link to the README section. */
     learnMore: { before: 'Learn more ', link: 'here', after: '.' },
+    /** The line after the definition in the hero's side column. It names the product. */
+    sideCarrydown:
+      'carrydown is the open source implementation: two Agent Skills you install, and a third it generates for your engineers.',
     sideParagraphs: [
       'When the project changes, your agent proposes updates to the affected work for your approval.',
     ],
@@ -365,21 +370,24 @@ export const en = {
     carrydown: {
       heading: 'Try it out',
       intro:
-        'There is more than one way to implement carried-context development. carrydown is a reference implementation: two Agent Skills you install, a third it generates for your engineers, and the checks that validate every citation. It is open source under Apache 2.0 and works with the coding agent your team already uses.',
+        'carrydown is the open source reference implementation of carried-context development: two Agent Skills you install, a third it generates for your engineers, and the checks that validate every citation. It is licensed under Apache 2.0 and works with the coding agent your team already uses.',
       tiles: [
         {
           step: 'Step 1',
           title: 'Look at a sample finished plan.',
-          body: 'A walkthrough of what the agent generated, with a link to each artifact on GitHub.',
+          body: 'A walkthrough of what the agent generated, nothing to install.',
           command: '',
-          button: 'See what an agent created for a sample project',
+          /** A line after the body and the command. Empty shows nothing. */
+          note: '',
+          button: 'See the sample',
         },
         {
           step: 'Step 2',
           title: 'Run carrydown on your project.',
           body: 'Install the two carrydown skills, then say',
           command: '“Set up a project plan from these documents.”',
-          button: 'Setup guide',
+          note: 'Two skills, one command. Local planning needs no GitHub token; the agent begins the interview.',
+          button: 'Install carrydown',
         },
       ],
       stepsHeading: 'Your AI agent guides you through running carrydown on your project',
@@ -400,8 +408,8 @@ export const en = {
           say: '“Work on WI-03.”',
         },
         {
-          who: 'Stakeholders',
-          what: 'Report a changed source or a spec that seems wrong. One review, then the approved update carries down.',
+          who: 'Plan owner',
+          what: 'Reports a changed source or a specification that seems wrong. One review, then the approved update carries down.',
           say: '“This changed: …”',
         },
       ],

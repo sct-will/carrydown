@@ -20,6 +20,7 @@ export const de: Strings = {
     github: 'GitHub',
     docs: 'Doku',
     faq: 'FAQ',
+    sample: 'Beispiel',
     accessibility: 'Erklärung zur Barrierefreiheit',
     menu: 'Menü',
     docsMenu: 'Doku-Menü',
@@ -324,14 +325,16 @@ export const de: Strings = {
     paragraph:
       'Carried-context development ist ein Ansatz für agentische Entwicklung. Ihr Team liefert die Projektdokumente, die Anforderungen und die Entscheidungen zu Personen und Terminen. Ihr KI-Agent nutzt diese Faktengrundlage, um einen verbundenen Plan, eine Spezifikation für jedes Arbeitspaket und GitHub-Issues zu erstellen, die jede Spezifikation verlinken und die dahinterstehenden Dokumentabschnitte belegen. Ihr KI-Agent generiert außerdem einen projektspezifischen Agent Skill, der die Spezifikation, die Entscheidungen dahinter und die belegten Abschnitte zum Coding-Agenten jedes Entwicklers trägt. Wenn sich ein Dokument ändert, prüfen Sie eine einzige Aktualisierung.',
     buttons: {
-      try: 'Hier starten',
+      try: 'carrydown installieren',
+      sample: 'Beispiel ansehen',
     },
-    sampleLink: 'Sehen Sie, was ein Agent für ein Beispielprojekt erstellt hat',
     /** A small line under the buttons. */
     license: 'Open Source unter Apache 2.0.',
     howHeading: 'So funktioniert es',
     /** The last sentence under How it works; the middle word is the link to the README section. */
     learnMore: { before: 'Mehr dazu ', link: 'hier', after: '.' },
+    sideCarrydown:
+      'carrydown ist die Open-Source-Implementierung: zwei Agent Skills, die Sie installieren, und ein dritter, den sie für Ihre Entwickler generiert.',
     sideParagraphs: [
       'Wenn sich das Projekt ändert, legt Ihr Agent Aktualisierungen der betroffenen Arbeit zur Freigabe vor.',
     ],
@@ -355,21 +358,23 @@ export const de: Strings = {
     carrydown: {
       heading: 'Probieren Sie es aus',
       intro:
-        'Es gibt mehr als einen Weg, carried-context development umzusetzen. carrydown ist die Referenzimplementierung: zwei Agent Skills, die Sie installieren, ein dritter, den sie für Ihre Entwickler generiert, und die Prüfungen, die jeden Beleg validieren. Sie ist Open Source unter Apache 2.0 und arbeitet mit dem Coding-Agenten, den Ihr Team bereits nutzt.',
+        'carrydown ist die Open-Source-Referenzimplementierung von carried-context development: zwei Agent Skills, die Sie installieren, ein dritter, den sie für Ihre Entwickler generiert, und die Prüfungen, die jeden Beleg validieren. Sie steht unter der Apache-2.0-Lizenz und arbeitet mit dem Coding-Agenten, den Ihr Team bereits nutzt.',
       tiles: [
         {
           step: 'Schritt 1',
           title: 'Einen fertigen Beispielplan ansehen.',
-          body: 'Ein Rundgang durch das, was der Agent generiert hat, mit einem Link zu jedem Artefakt auf GitHub.',
+          body: 'Ein Rundgang durch das, was der Agent generiert hat, ohne Installation.',
           command: '',
-          button: 'Sehen Sie, was ein Agent für ein Beispielprojekt erstellt hat',
+          note: '',
+          button: 'Beispiel ansehen',
         },
         {
           step: 'Schritt 2',
           title: 'carrydown in Ihrem Projekt ausführen.',
           body: 'Installieren Sie die zwei carrydown-Skills und sagen Sie dann',
           command: en.home.carrydown.tiles[1].command,
-          button: 'Einrichtung',
+          note: 'Zwei Skills, ein Befehl. Lokale Planung braucht kein GitHub-Token; der Agent beginnt das Interview.',
+          button: 'carrydown installieren',
         },
       ],
       stepsHeading: 'Ihr KI-Agent führt Sie durch den Einsatz von carrydown in Ihrem Projekt',
@@ -390,8 +395,8 @@ export const de: Strings = {
           say: en.home.carrydown.steps[2].say,
         },
         {
-          who: 'Stakeholder',
-          what: 'Melden eine geänderte Quelle oder eine Spezifikation, die falsch scheint. Eine Prüfung, dann wird die freigegebene Aktualisierung hinuntergetragen.',
+          who: 'Plan-Verantwortlicher',
+          what: 'Meldet eine geänderte Quelle oder eine Spezifikation, die falsch scheint. Eine Prüfung, dann wird die freigegebene Aktualisierung hinuntergetragen.',
           say: en.home.carrydown.steps[3].say,
         },
       ],

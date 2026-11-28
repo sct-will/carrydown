@@ -20,6 +20,7 @@ export const ptBR: Strings = {
     github: 'GitHub',
     docs: 'Docs',
     faq: 'FAQ',
+    sample: 'Exemplo',
     accessibility: 'Declaração de acessibilidade',
     menu: 'Menu',
     docsMenu: 'Menu dos docs',
@@ -324,14 +325,16 @@ export const ptBR: Strings = {
     paragraph:
       'Carried-context development é uma abordagem de desenvolvimento com agentes. Sua equipe fornece os documentos do projeto, os requisitos e as decisões sobre pessoas e prazos. Seu agente de IA usa essa verdade de referência para criar um plano conectado, uma especificação para cada item de trabalho e issues do GitHub que ligam cada especificação e citam as seções de documentos por trás dela. Seu agente de IA também gera um agent skill específico do projeto que leva a especificação, as decisões por trás do trabalho e as seções citadas até o agente de programação de cada engenheiro. Quando um documento muda, você revisa uma única atualização.',
     buttons: {
-      try: 'Comece aqui',
+      try: 'Instalar o carrydown',
+      sample: 'Ver o exemplo',
     },
-    sampleLink: 'Veja o que um agente criou para um projeto de exemplo',
     /** A small line under the buttons. */
     license: 'Código aberto sob Apache 2.0.',
     howHeading: 'Como funciona',
     /** The last sentence under How it works; the middle word is the link to the README section. */
     learnMore: { before: 'Saiba mais ', link: 'aqui', after: '.' },
+    sideCarrydown:
+      'O carrydown é a implementação de código aberto: dois Agent Skills que você instala e um terceiro que ele gera para seus engenheiros.',
     sideParagraphs: [
       'Quando o projeto muda, seu agente propõe atualizações do trabalho afetado para a sua aprovação.',
     ],
@@ -355,21 +358,23 @@ export const ptBR: Strings = {
     carrydown: {
       heading: 'Experimente',
       intro:
-        'Há mais de uma forma de implementar carried-context development. O carrydown é a implementação de referência: dois Agent Skills que você instala, um terceiro que ele gera para seus engenheiros e as verificações que validam cada citação. É de código aberto sob Apache 2.0 e funciona com o agente de programação que sua equipe já usa.',
+        'O carrydown é a implementação de referência de código aberto de carried-context development: dois Agent Skills que você instala, um terceiro que ele gera para seus engenheiros e as verificações que validam cada citação. É licenciado sob Apache 2.0 e funciona com o agente de programação que sua equipe já usa.',
       tiles: [
         {
           step: 'Passo 1',
           title: 'Veja um exemplo de plano pronto.',
-          body: 'Um passeio pelo que o agente gerou, com um link para cada artefato no GitHub.',
+          body: 'Um passeio pelo que o agente gerou, sem instalar nada.',
           command: '',
-          button: 'Veja o que um agente criou para um projeto de exemplo',
+          note: '',
+          button: 'Ver o exemplo',
         },
         {
           step: 'Passo 2',
           title: 'Execute o carrydown no seu projeto.',
           body: 'Instale os dois skills do carrydown e então diga',
           command: en.home.carrydown.tiles[1].command,
-          button: 'Guia de instalação',
+          note: 'Dois skills, um comando. O planejamento local não precisa de token do GitHub; o agente começa a entrevista.',
+          button: 'Instalar o carrydown',
         },
       ],
       stepsHeading: 'Seu agente de IA orienta você ao usar o carrydown no seu projeto',
@@ -390,8 +395,8 @@ export const ptBR: Strings = {
           say: en.home.carrydown.steps[2].say,
         },
         {
-          who: 'Partes interessadas',
-          what: 'Informam uma fonte alterada ou uma especificação que parece errada. Uma revisão, e a atualização aprovada se propaga.',
+          who: 'Responsável pelo plano',
+          what: 'Informa uma fonte alterada ou uma especificação que parece errada. Uma revisão, e a atualização aprovada se propaga.',
           say: en.home.carrydown.steps[3].say,
         },
       ],

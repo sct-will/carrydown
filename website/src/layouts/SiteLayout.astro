@@ -50,5 +50,14 @@ const t = getStrings(locale);
       <slot />
     </main>
     <SiteFooter locale={locale} />
+    <script>
+      // Click counts for the funnel's actions: a link with data-event="name" is counted in GoatCounter
+      // as the event "event/name". Nothing is sent when GoatCounter is not loaded; no cookie is set.
+      document.addEventListener('click', (e) => {
+        const name = (e.target as Element).closest?.('[data-event]')?.getAttribute('data-event');
+        const gc = (window as { goatcounter?: { count?: (o: object) => void } }).goatcounter;
+        if (name && gc?.count) gc.count({ path: `event/${name}`, title: name, event: true });
+      });
+    </script>
   </body>
 </html>

@@ -20,6 +20,7 @@ export const zhCN: Strings = {
     github: 'GitHub',
     docs: '文档',
     faq: 'FAQ',
+    sample: '示例',
     accessibility: '无障碍声明',
     menu: '菜单',
     docsMenu: '文档菜单',
@@ -302,14 +303,16 @@ export const zhCN: Strings = {
     paragraph:
       'Carried-context development 是一种智能体开发方法。你的团队提供项目文档、需求，以及关于人员和截止日期的决策。你的 AI 代理以这些基准事实为依据，创建一份相互关联的计划、每个工作项的规格，以及链接各自规格并引用其背后文档章节的 GitHub issue。你的 AI 代理还会生成一个项目专用的 agent skill，把规格、工作背后的决策和所引用的章节传递给每位工程师的编码代理。文档发生变化时，你只需审阅一次更新。',
     buttons: {
-      try: '从这里开始',
+      try: '安装 carrydown',
+      sample: '查看示例',
     },
-    sampleLink: '查看代理为示例项目创建的内容',
     /** A small line under the buttons. */
     license: '以 Apache 2.0 开源。',
     howHeading: '工作原理',
     /** The last sentence under How it works; the middle word is the link to the README section. */
     learnMore: { before: '更多信息请看', link: '这里', after: '。' },
+    sideCarrydown:
+      'carrydown 是开源实现：你安装的两个 Agent Skills，以及它为你的工程师生成的第三个。',
     sideParagraphs: [
       '项目发生变化时，你的代理会对受影响的工作提出更新，交由你批准。',
     ],
@@ -333,21 +336,23 @@ export const zhCN: Strings = {
     carrydown: {
       heading: '试一试',
       intro:
-        '实现 Carried-context development 的方式不止一种。carrydown 是参考实现：你安装的两个 Agent Skills，它为你的工程师生成的第三个，以及验证每一处引用的检查。它以 Apache 2.0 开源，可与你的团队已经在用的编码代理配合使用。',
+        'carrydown 是 carried-context development 的开源参考实现：你安装的两个 Agent Skills，它为你的工程师生成的第三个，以及验证每一处引用的检查。它采用 Apache 2.0 许可，可与你的团队已经在用的编码代理配合使用。',
       tiles: [
         {
           step: '第 1 步',
           title: '看一份完成的示例计划。',
-          body: '逐一介绍代理生成的内容，并附上每个产物在 GitHub 上的链接。',
+          body: '逐一介绍代理生成的内容，无需安装任何东西。',
           command: '',
-          button: '查看代理为示例项目创建的内容',
+          note: '',
+          button: '查看示例',
         },
         {
           step: '第 2 步',
           title: '在你的项目上运行 carrydown。',
           body: '安装两个 carrydown skill，然后说',
           command: en.home.carrydown.tiles[1].command,
-          button: '安装指南',
+          note: '两个 skill，一条命令。本地规划不需要 GitHub 令牌；代理会开始访谈。',
+          button: '安装 carrydown',
         },
       ],
       stepsHeading: '你的 AI 代理引导你在项目中运行 carrydown',
@@ -368,7 +373,7 @@ export const zhCN: Strings = {
           say: en.home.carrydown.steps[2].say,
         },
         {
-          who: '利益相关方',
+          who: '计划负责人',
           what: '报告某个来源有变化，或某份规格似乎有误。一次审阅之后，获批的更新向下传递。',
           say: en.home.carrydown.steps[3].say,
         },

@@ -20,6 +20,7 @@ export const fr: Strings = {
     github: 'GitHub',
     docs: 'Docs',
     faq: 'FAQ',
+    sample: 'Exemple',
     accessibility: 'Déclaration d’accessibilité',
     menu: 'Menu',
     docsMenu: 'Menu des docs',
@@ -324,14 +325,16 @@ export const fr: Strings = {
     paragraph:
       'Carried-context development est une approche du développement agentique. Votre équipe fournit les documents du projet, les exigences et les décisions sur les personnes et les échéances. Votre agent d’IA s’appuie sur cette vérité de référence pour créer un plan connecté, une spécification pour chaque élément de travail et des tickets GitHub qui lient chaque spécification et citent les sections de documents sur lesquelles elle repose. Votre agent d’IA génère aussi un agent skill propre au projet, qui porte la spécification, les décisions qui la fondent et les sections citées jusqu’à l’agent de codage de chaque ingénieur. Quand un document change, vous relisez une seule mise à jour.',
     buttons: {
-      try: 'Commencer ici',
+      try: 'Installer carrydown',
+      sample: 'Voir l’exemple',
     },
-    sampleLink: 'Voyez ce qu’un agent a créé pour un projet exemple',
     /** A small line under the buttons. */
     license: 'Open source sous licence Apache 2.0.',
     howHeading: 'Comment ça marche',
     /** The last sentence under How it works; the middle word is the link to the README section. */
     learnMore: { before: 'En savoir plus ', link: 'ici', after: '.' },
+    sideCarrydown:
+      'carrydown en est l’implémentation open source : deux Agent Skills que vous installez, et un troisième qu’elle génère pour vos ingénieurs.',
     sideParagraphs: [
       'Quand le projet change, votre agent propose des mises à jour du travail concerné et les soumet à votre approbation.',
     ],
@@ -355,21 +358,23 @@ export const fr: Strings = {
     carrydown: {
       heading: 'Essayez-le',
       intro:
-        'Il y a plus d’une façon de mettre en œuvre carried-context development. carrydown en est l’implémentation de référence : deux Agent Skills que vous installez, un troisième qu’elle génère pour vos ingénieurs, et les contrôles qui valident chaque citation. Elle est open source sous Apache 2.0 et fonctionne avec l’agent de codage que votre équipe utilise déjà.',
+        'carrydown est l’implémentation de référence open source de carried-context development : deux Agent Skills que vous installez, un troisième qu’elle génère pour vos ingénieurs, et les contrôles qui valident chaque citation. Elle est distribuée sous licence Apache 2.0 et fonctionne avec l’agent de codage que votre équipe utilise déjà.',
       tiles: [
         {
           step: 'Étape 1',
           title: 'Regarder un exemple de plan terminé.',
-          body: 'Une visite guidée de ce que l’agent a généré, avec un lien vers chaque artefact sur GitHub.',
+          body: 'Une visite guidée de ce que l’agent a généré, sans rien installer.',
           command: '',
-          button: 'Voyez ce qu’un agent a créé pour un projet exemple',
+          note: '',
+          button: 'Voir l’exemple',
         },
         {
           step: 'Étape 2',
           title: 'Lancer carrydown sur votre projet.',
           body: 'Installez les deux skills carrydown, puis dites',
           command: en.home.carrydown.tiles[1].command,
-          button: 'Guide d’installation',
+          note: 'Deux skills, une commande. La planification locale ne demande aucun jeton GitHub ; l’agent commence l’entretien.',
+          button: 'Installer carrydown',
         },
       ],
       stepsHeading: 'Votre agent d’IA vous guide pour utiliser carrydown sur votre projet',
@@ -390,8 +395,8 @@ export const fr: Strings = {
           say: en.home.carrydown.steps[2].say,
         },
         {
-          who: 'Parties prenantes',
-          what: 'Signalent une source modifiée ou une spécification qui semble erronée. Une revue, puis la mise à jour approuvée descend.',
+          who: 'Responsable du plan',
+          what: 'Signale une source modifiée ou une spécification qui semble erronée. Une revue, puis la mise à jour approuvée descend.',
           say: en.home.carrydown.steps[3].say,
         },
       ],

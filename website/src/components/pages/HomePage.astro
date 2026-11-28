@@ -14,8 +14,9 @@ const { locale = 'en' } = Astro.props;
 const t = getStrings(locale);
 const h = t.home;
 const c = h.carrydown;
-// The product name in the intro links to Start here: the text is split on it and it is put back as a link.
-const introParts = c.intro.split('carrydown');
+// The arrow rule: a link that stays on the site carries the horizontal arrow, a link that leaves it
+// the diagonal one. Every arrow on this page points within the site.
+const arrowPath = 'M5 12h14M13 6l6 6-6 6';
 // The title is one sentence. The part the locale names in h1Emphasis is set in amber; a part that is
 // empty or not in the sentence leaves the title plain.
 const emphasis = h.h1Emphasis && h.h1.includes(h.h1Emphasis) ? h.h1Emphasis : '';
@@ -23,14 +24,15 @@ const h1Parts = emphasis ? h.h1.split(emphasis) : [h.h1];
 // Two-digit numbers for the numbered rows.
 const two = (n: number) => String(n).padStart(2, '0');
 
-// The way in: the Start here section of the docs' first page, and its How it works section. The reader
-// stays in the docs for the installation. The sample page walks through what the agent generated.
+// The two ways in: the sample page, which walks through what the agent generated, and the setup guide,
+// the one place a plan owner installs carrydown. The intro's link goes to the docs' How it works section.
 const sampleUrl = localePath(locale, '/sample/');
-const startHereUrl = `${localePath(locale, '/docs/')}#start-here`;
+const setupUrl = localePath(locale, '/docs/setup/');
 const howItWorksUrl = `${localePath(locale, '/docs/')}#how-it-works`;
-// Step 1 opens the sample page, like the link under the hero button; step 2 opens Start here, like
-// the hero button.
-const tileLinks = [sampleUrl, startHereUrl];
+// Step 1 opens the sample page, like the hero button; step 2 opens the setup guide, like the link
+// beside it. Each carries its analytics event name.
+const tileLinks = [sampleUrl, setupUrl];
+const tileEvents = ['try-see-sample', 'try-install'];
 const w = h.whatYouGet;
 ---
 
@@ -43,19 +45,20 @@ const w = h.whatYouGet;
           <h1 class="rise" style="--i: 0">
             <span class="h1-line">{h1Parts.map((part, i) => (<>{i > 0 && <em>{emphasis}</em>}{part}</>))}</span>
           </h1>
-          <div class="actions rise" style="--i: 2">
-            <a class="btn primary" href={startHereUrl}>
-              {h.buttons.try}
-              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"></path></svg></span>
+          <div class="actions hero-actions rise" style="--i: 2">
+            <a class="btn primary" href={sampleUrl} data-event="hero-see-sample">
+              {h.buttons.sample}
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d={arrowPath}></path></svg></span>
             </a>
+            <a class="hero-link" href={setupUrl} data-event="hero-install">{h.buttons.try}<svg class="link-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={arrowPath}></path></svg></a>
           </div>
-          <p class="sample-link rise" style="--i: 2"><a href={sampleUrl}>{h.sampleLink}</a></p>
           <p class="license rise" style="--i: 3">{h.license}</p>
         </div>
         <div class="hero-side">
           <p class="side-text rise" style="--i: 1">{h.definition}</p>
-          {h.sideParagraphs.map((text, i) => <p class="sub rise" style={`--i: ${i + 2}`}>{text}</p>)}
-          <div class="side-mark rise" style={`--i: ${h.sideParagraphs.length + 2}`}><Mark size={80} /></div>
+          <p class="sub rise" style="--i: 2">{h.sideCarrydown}</p>
+          {h.sideParagraphs.map((text, i) => <p class="sub rise" style={`--i: ${i + 3}`}>{text}</p>)}
+          <div class="side-mark rise" style={`--i: ${h.sideParagraphs.length + 3}`}><Mark size={80} /></div>
         </div>
       </div>
 
@@ -81,16 +84,17 @@ const w = h.whatYouGet;
   <section id="carrydown" class="on-pine">
     <div class="wrap">
       <div class="sec-head" data-reveal><svg class="sec-mark" viewBox="1.5 1.5 9 13" width="15.2" height="22" aria-hidden="true" focusable="false"><path d="M2.5 2.5L9.5 8L2.5 13.5"></path></svg><h2>{c.heading}</h2></div>
-      <p class="cd-intro">{introParts.map((part, i) => (<>{i > 0 && <a href={startHereUrl}>carrydown</a>}{part}</>))}</p>
+      <p class="cd-intro">{c.intro}</p>
       <div class="tiles">
         {c.tiles.map((tile, i) => (
           <div class="tile">
             <span class="n">{tile.step}</span>
             <h3>{tile.title}</h3>
-            <p>{tile.body}{tile.command && <>{' '}<span class="mono">{tile.command}</span></>}</p>
-            <a class:list={['btn', i === 1 ? 'primary' : 'secondary']} href={tileLinks[i]}>
+            <p class:list={[{ 'has-note': tile.note }]}>{tile.body}{tile.command && <>{' '}<span class="mono">{tile.command}</span></>}</p>
+            {tile.note && <p class="tile-note">{tile.note}</p>}
+            <a class:list={['btn', i === 1 ? 'primary' : 'secondary']} href={tileLinks[i]} data-event={tileEvents[i]}>
               {tile.button}
-              {i === 1 && <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"></path></svg></span>}
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d={arrowPath}></path></svg></span>
             </a>
           </div>
         ))}
