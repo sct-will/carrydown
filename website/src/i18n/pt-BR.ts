@@ -379,7 +379,7 @@ export const ptBR: Strings = {
           title: 'Execute o carrydown no seu projeto.',
           body: 'Instale os dois skills do carrydown e então diga',
           command: en.home.carrydown.tiles[1].command,
-          note: 'Dois skills, um comando. O planejamento local não precisa de token do GitHub; o agente começa a entrevista.',
+          note: 'Para projetos novos e novas fases de bases de código existentes. Dois skills, um comando. O planejamento local não precisa de token do GitHub; o agente começa a entrevista.',
           button: 'Instalar o carrydown',
         },
       ],

@@ -392,7 +392,7 @@ export const en = {
           title: 'Run carrydown on your project.',
           body: 'Install the two carrydown skills, then say',
           command: '“Set up a project plan from these documents.”',
-          note: 'Two skills, one command. Local planning needs no GitHub token; the agent begins the interview.',
+          note: 'For new projects and new phases of existing codebases. Two skills, one command. Local planning needs no GitHub token; the agent begins the interview.',
           button: 'Install carrydown',
         },
       ],

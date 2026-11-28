@@ -357,7 +357,7 @@ export const zhCN: Strings = {
           title: '在你的项目上运行 carrydown。',
           body: '安装两个 carrydown skill，然后说',
           command: en.home.carrydown.tiles[1].command,
-          note: '两个 skill，一条命令。本地规划不需要 GitHub 令牌；代理会开始访谈。',
+          note: '适用于新项目和现有代码库的新阶段。两个 skill，一条命令。本地规划不需要 GitHub 令牌；代理会开始访谈。',
           button: '安装 carrydown',
         },
       ],

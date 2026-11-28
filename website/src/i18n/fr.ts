@@ -379,7 +379,7 @@ export const fr: Strings = {
           title: 'Lancer carrydown sur votre projet.',
           body: 'Installez les deux skills carrydown, puis dites',
           command: en.home.carrydown.tiles[1].command,
-          note: 'Deux skills, une commande. La planification locale ne demande aucun jeton GitHub ; l’agent commence l’entretien.',
+          note: 'Pour les nouveaux projets et les nouvelles phases de bases de code existantes. Deux skills, une commande. La planification locale ne demande aucun jeton GitHub ; l’agent commence l’entretien.',
           button: 'Installer carrydown',
         },
       ],

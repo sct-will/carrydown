@@ -379,7 +379,7 @@ export const de: Strings = {
           title: 'carrydown in Ihrem Projekt ausführen.',
           body: 'Installieren Sie die zwei carrydown-Skills und sagen Sie dann',
           command: en.home.carrydown.tiles[1].command,
-          note: 'Zwei Skills, ein Befehl. Lokale Planung braucht kein GitHub-Token; der Agent beginnt das Interview.',
+          note: 'Für neue Projekte und neue Phasen bestehender Codebasen. Zwei Skills, ein Befehl. Lokale Planung braucht kein GitHub-Token; der Agent beginnt das Interview.',
           button: 'carrydown installieren',
         },
       ],

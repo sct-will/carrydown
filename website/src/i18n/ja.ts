@@ -371,7 +371,7 @@ export const ja: Strings = {
           title: '自分のプロジェクトで carrydown を実行する。',
           body: '二つの carrydown スキルをインストールして、次のように話しかけます',
           command: en.home.carrydown.tiles[1].command,
-          note: '二つのスキル、一つのコマンド。ローカルでの計画に GitHub トークンは不要です。エージェントがインタビューを始めます。',
+          note: '新しいプロジェクトと既存コードベースの新しいフェーズ向けです。二つのスキル、一つのコマンド。ローカルでの計画に GitHub トークンは不要です。エージェントがインタビューを始めます。',
           button: 'carrydown をインストール',
         },
       ],
