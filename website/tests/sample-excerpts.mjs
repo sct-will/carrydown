@@ -1,12 +1,13 @@
 // Every excerpt on the sample page is verbatim. For each fragment that src/lib/sample-excerpts.mjs
 // exports, this test finds it in the repository file it names and fails on any that is not there. A
 // fragment abridged with "…" is checked piece by piece. The issue excerpt is checked against the copy
-// of the issue body in tests/fixtures/issue-9.md, and the board image against docs/images/board.png.
+// of the issue body in tests/fixtures/issue-9.md, the board image against docs/images/board.png, and
+// every line quoted from the recorded run against tests/fixtures/recorded-run-2026-11-28.md.
 // It reads only repository files, so it needs no built site and no network.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { websiteDir } from './lib.mjs';
-import { tiles, change, trial, boardImage } from '../src/lib/sample-excerpts.mjs';
+import { tiles, change, trial, boardImage, recordedRun } from '../src/lib/sample-excerpts.mjs';
 
 const repo = join(websiteDir, '..');
 const cache = new Map();
@@ -99,9 +100,32 @@ trial.expectedTemplate.forEach((line) => expect(trial.expectedSource, line, 'exp
 const filled = trial.expectedTemplate.map((line) => line.slice(2, -1).replace('{tag}', 'WI-03').replace('{md_rel}', 'docs/context/wi-03.md'));
 if (JSON.stringify(filled) !== JSON.stringify(trial.expected)) failures.push(`the expected output differs from the check's success lines:\n    ${filled.join('\n    ')}`);
 checked += 1;
-// The installer line and the skill file are the sample skill's own.
-expect('sample/expense-approvals/docs/dev/skills/expense-approvals-dev/README.md', trial.commands[2].replace(' -a <your agent>', ' -a '), 'installer command');
-expect('sample/expense-approvals/docs/dev/skills/expense-approvals-dev/SKILL.md', 'name: expense-approvals-dev', 'skill file');
+// The skill file step 3 names is the sample skill's own.
+expect(`sample/expense-approvals/${trial.skillFile}`, 'name: expense-approvals-dev', 'skill file');
+
+// The recorded run. The fixture names its source, and every line the page quotes from the run is in it,
+// piece by piece where "…" marks a cut, and to the end of its line where nothing is cut.
+checked += 1;
+if (!read(recordedRun).startsWith('<!--') || !read(recordedRun).includes('commit e471c3603e50c6311895e519caf96fdc2b346ccb')) failures.push(`${recordedRun} does not start with its source note and the commit it ran on`);
+const quoteRun = (line, where) => {
+  line.split('…').forEach((p) => expect(recordedRun, p, where));
+  if (unabridgedEnd(line)) expectLineEnd(recordedRun, line.split('…').pop(), where);
+};
+// The steps are the run's: the clone and the folder, the no-install route, and the instruction to say
+// exactly as the agent was given it.
+expect(recordedRun, `1. \`${trial.commands[0]}\``, 'trial step 1');
+expect(recordedRun, `2. \`${trial.commands[1]}\``, 'trial step 2');
+expect(recordedRun, `read \`${trial.skillFile}\` and follow it`, 'trial step 3');
+checked += 1;
+if (trial.commands[2] !== `Read ${trial.skillFile} and follow it.`) failures.push(`trial step 3 is not the run's route: ${trial.commands[2]}`);
+expect(recordedRun, `act on this instruction exactly: "${trial.commands[3]}"`, 'trial step 4');
+trial.outputs.forEach((line, i) => line && quoteRun(line, `trial step ${i + 1} output`));
+// The done state: the check's lines are the template's, and each condition's evidence is the run's.
+checked += 1;
+if (JSON.stringify(trial.conditions[0]) !== JSON.stringify(trial.expected)) failures.push('the first condition does not show the check\'s success lines');
+trial.conditions.forEach((lines, i) => lines.forEach((line, j) => quoteRun(line, `condition ${i + 1} line ${j + 1}`)));
+// The change entry's last part: the engineer's agent's plan.
+change.agent.forEach((line, i) => quoteRun(line, `change agent line ${i + 1}`));
 
 if (failures.length) {
   for (const f of failures) console.error(`FAIL ${f}`);

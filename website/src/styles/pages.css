@@ -418,27 +418,85 @@
 }
 .site .sample-h1 {
   max-width: 15em;
-  margin: 14px 0 16px;
+  margin: 0 0 16px;
   font-size: 2.75rem;
 }
+/* The head row under the H1: the intro text on the left, the calls to action on the right, the top of
+ * the right column on the top of the lede. The grid follows the home hero's; the column is the measure.
+ * Under 900px it is one column, text then calls to action. */
+.site .sample-head {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  column-gap: 48px;
+  row-gap: 30px;
+  align-items: start;
+}
 .site .sample-lede {
-  max-width: 40rem;
+  max-width: none;
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.15rem;
+  line-height: 1.55;
 }
-.site .sample-actions {
-  gap: 12px 24px;
-  margin-top: 30px;
+/* The intro paragraphs after the lede: body text at the site's body size. */
+.site .sample-body {
+  margin-top: 18px;
 }
-.site .sample-ready {
+.site .sample-body p {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 1rem;
+  font-size: 17.5px;
+  line-height: 1.55;
 }
-.site .sample-ready a {
+.site .sample-body p + p {
+  margin-top: 18px;
+}
+/* The calls to action, stacked in a bone panel: the install button with its line, then a hairline,
+ * then the link to the trial with its line. */
+.site .sample-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  background: var(--bone);
+}
+.site .sample-act {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.site .sample-act + .sample-act {
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+}
+.site .sample-act__note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.site .sample-act__link {
   display: inline-block;
   padding: 10px 0;
   margin: -10px 0;
   font-weight: 600;
+  line-height: 1.4;
 }
+/* The horizontal arrow on a link that stays on the site, sized to the link's text. */
+.site .sample-next {
+  width: max(11px, 0.7em);
+  height: max(11px, 0.7em);
+  margin-inline-start: 0.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* The one-line callout: the generated mark and the sentence, on bone with an amber rule. */
 .site .sample-callout {
   display: flex;
@@ -541,6 +599,15 @@
   color: var(--ink-soft);
   font-size: 0.97rem;
   line-height: 1.55;
+}
+/* The change entry's aside under its text: small, italic, no border. */
+.site .st-aside {
+  max-width: 56ch;
+  margin: 0 0 10px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.5;
 }
 .site .st-note {
   max-width: 56ch;
@@ -778,7 +845,40 @@
   font-size: 0.75rem;
 }
 
-/* The trial: the four steps as hairline rows on pine, each with its command and a Copy button. */
+/* The engineer's agent, the last part of the change preview: under a hairline, the plan's lines on a
+ * paper panel like the cards above it, then the recorded line and the sentence on what awaits release. */
+.site .st-agent {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+}
+.site .st-agent__plan {
+  padding: 10px 12px;
+  border: 1px solid var(--hairline);
+  border-inline-start: 3px solid var(--amber-stroke);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.site .st-agent__plan p {
+  margin: 0;
+}
+.site .st-agent__plan p + p {
+  margin-top: 4px;
+}
+.site .st-agent__honesty {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+/* The trial: the four steps as hairline rows on pine, each with its command and a Copy button, the
+ * result to look for and where to look when it does not appear. */
 .site section.sample-run {
   padding: 84px 0;
 }
@@ -857,11 +957,70 @@
   color: var(--paper);
   overflow-wrap: anywhere;
 }
-.site .run-see {
+.site .run-out {
+  grid-column: 2;
+  display: block;
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+.site .run-help {
+  grid-column: 2;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.site .run-help a {
+  display: inline-block;
+  padding: 10px 0;
+  margin: -10px 0;
+}
+.site .run-see,
+.site .run-next {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);
   gap: 6px 16px;
-  margin: 24px 0 0;
+  margin: 28px 0 0;
+}
+/* The three conditions, each a short line over its evidence. */
+.site .run-conds {
+  grid-column: 2;
+  display: grid;
+  gap: 14px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.site .run-cond {
+  display: grid;
+  grid-template-columns: 1.4em minmax(0, 1fr);
+  gap: 2px 8px;
+}
+.site .run-cond__n {
+  color: var(--ochre);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+}
+.site .run-cond__text {
+  margin: 0;
+  color: var(--paper);
+  font-weight: 600;
+}
+.site .run-cond .run-see__out {
+  grid-column: 2;
+}
+.site .run-done-note {
+  margin-top: 4px;
+}
+.site .run-next__actions {
+  grid-column: 2;
+  gap: 12px 28px;
+}
+.site .run-next__link {
+  display: inline-block;
+  padding: 10px 0;
+  margin: -10px 0;
+  font-weight: 600;
 }
 .site .run-see__label {
   grid-column: 2;
@@ -902,6 +1061,9 @@
   }
 }
 @media (max-width: 899.98px) {
+  .site .sample-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .site .st,
   .site .st--change {
     grid-template-columns: minmax(0, 1fr);
@@ -938,7 +1100,8 @@
     padding: 56px 0;
   }
   .site .run-step,
-  .site .run-see {
+  .site .run-see,
+  .site .run-next {
     grid-template-columns: 32px minmax(0, 1fr);
     gap: 6px 12px;
   }
@@ -966,7 +1129,9 @@
 .site .st-x-path,
 .site .run-cmd,
 .site .run-alt code,
-.site .run-see {
+.site .run-out,
+.site .run-see,
+.site .st-agent__plan {
   hyphens: manual;
   overflow-wrap: anywhere;
 }

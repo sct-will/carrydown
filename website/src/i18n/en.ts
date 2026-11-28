@@ -442,17 +442,35 @@ export const en = {
   sample: {
     title: 'A sample project, carried-context development',
     description:
-      'A fictional expense approvals project: the company, the people and the dates are invented, and nothing is implemented. The owner supplied one architecture document and two staffing files, reviewed the plan and approved it.',
+      'Inspect a fictional expense approvals project before installing anything. One architecture document of about 3,000 words carried into a plan, specifications, approved context, the engineers’ skill, issues and a board.',
     eyebrow: 'The sample',
     h1: 'See how ground truth context carries through a sample project.',
-    lede: 'A fictional expense approvals project: the company, the people and the dates are invented, and nothing is implemented. The owner supplied one architecture document and two staffing files, reviewed the plan and approved it.',
-    /** The primary button. It moves to the trial at the end of the page. */
-    primary: 'Run the sample on your machine',
-    /** The line beside the button: plain text, then the link to the setup guide. */
-    ready: 'Ready to start?',
-    readyLink: 'Run carrydown on your project',
+    /** The two paragraphs under the H1. The first is set as the lede. A paragraph is a string, or a
+     * sentence with one link in it: the text before, the link's words and target, the text after. */
+    intro: [
+      {
+        before: 'You can inspect this ',
+        link: 'fictional expense-approvals project',
+        href: 'https://github.com/sct-will/carrydown/tree/main/sample/expense-approvals',
+        after: ' before installing anything. The company, team and dates are invented. In the sample, employees submit expense reports with receipts. Approval follows spending limits and reporting lines, with no self-approval and delegates for absent approvers. The service sends notifications, keeps an uneditable audit trail for seven years and exports approved expenses to finance each night.',
+      },
+      {
+        before: 'In this example, the ground truth source context is one ',
+        link: 'architecture document',
+        href: 'https://github.com/sct-will/carrydown/blob/main/sample/expense-approvals/ground-truth/architecture.md',
+        after: ' of about 3,000 words. It includes requirements, design, company rules and their owners, user findings, interfaces and risks.',
+      },
+    ] as Array<string | { before: string; link: string; href: string; after: string }>,
+    /** The panel beside the intro: the owner's install first, then the engineers' run at the end of the
+     * page. Each action has one line saying what it gives and what it needs. */
+    install: 'Install carrydown',
+    installNote: 'Two skills, one command, then your own documents.',
+    run: 'Run the sample with your coding agent',
+    runNote: 'Runs the generated engineers’ skill on the sample and stops at a plan. No GitHub account or token.',
     /** The one line above the list, beside the generated mark. */
-    callout: 'All six artifacts listed below were AI generated during the carrydown workflow.',
+    callout: 'The six artifacts below are real output from an AI agent for the sample project.',
+    /** Hidden text after each link that opens in a new tab, read by a screen reader. */
+    newTab: 'opens in a new tab',
     /** The one sentence under the list of six. */
     previewsNote: 'Every preview is a real excerpt, a labeled summary or abridgment, or the board’s published image.',
     /** The summary of the disclosure under each tile's text. */
@@ -544,17 +562,20 @@ export const en = {
         ],
       },
     ],
-    /** The heading above the seventh tile. */
+    /** The heading above the change entry. */
     changeHeading: 'Agent generated artifacts are updated when changes occur.',
-    /** The seventh tile: one change followed through the project. */
+    /** The change entry: one change followed through the project, to the engineer's agent. */
     change: {
-      title: 'Follow one change through the project',
-      value: 'Lets you change the document and approve the update before anything is published, with the agent assessing the affected work for you.',
-      what: 'One rule was added to the document. The agent proposed updates to the routing engine and the dependent inbox, two draft specifications, and the owner accepted them in one review.',
+      title: 'See how one source change updates related work',
+      value: 'Your agent identifies the work that may be affected and brings the proposed updates together for your approval. You decide what changes and what gets published.',
+      what: 'In this example, a new rule affected the routing engine and its dependent inbox. The agent proposed changes to both draft specifications, and the owner reviewed and accepted the updates together.',
+      /** The small italic aside under the text, before the disclosure. */
+      aside: 'The example is deliberately simple so you can trace the source rule through the specifications and instructions for the coding agents. Real projects may involve many documents, overlapping rules, exceptions and decisions from different owners.',
       notice: [
         'The inbox never cited the changed section and was updated anyway. It depends on the routing engine, and the agent followed the dependency.',
         'Three other items cite the section. The agent read them, found no conflict and left them alone.',
         'The owner accepted both drafts in one review. Nothing is published until then.',
+        'The engineer’s agent read the approved context, not the document. Its plan cites section 3.5 and the reminder rule from that context.',
       ],
       /** The label after the changed document's path in the preview. */
       addedRule: 'added rule',
@@ -566,36 +587,48 @@ export const en = {
       ],
       /** The line under the preview. */
       status: 'Recorded local exercise · Accepted drafts awaiting release',
+      /** The last part of the preview: the engineer's agent acting on the released context, from the
+       * recorded run, and the sentence that keeps the accepted drafts' stopping point honest. */
+      agent: {
+        heading: 'What the engineer’s agent then does',
+        recorded: 'Recorded 28 November 2026 with one coding agent, from the released context.',
+        honesty: 'The accepted drafts above await release; once released, the same path carries the new rule to the agent.',
+      },
     },
-    /** The trial, a pine band at the end of the page. */
+    /** The trial, a pine band at the end of the page: the one route the recorded run took. */
     trial: {
-      heading: 'Run the sample on your machine',
+      heading: 'Run the sample with your coding agent',
       intro:
-        'Git, Python 3.9 or later, a coding agent that reads files and runs commands, and network access for the first check. No GitHub account or publishing token is needed for this public-sample trial.',
-      lead: 'Your own coding agent. No GitHub account or publishing token for this public-sample trial. The last line tells the agent to stop before any implementation.',
+        'Git, Python 3.9 or later, a coding agent that reads files and runs commands, and network access for the first check. No Node.js, no GitHub account and no token.',
+      lead: 'Nothing to install: your agent reads the engineers’ skill from the sample. The last line tells the agent to stop before any implementation.',
       /** The four steps, in order. `copyLabel` is the accessible name of the step's Copy button and
-       * names what it copies. The commands themselves are in sample-excerpts.mjs. */
+       * names what it copies; `expect` is the result to look for; `help` is the link to the
+       * troubleshooting entry for when it does not appear. The commands and the quoted output are in
+       * sample-excerpts.mjs. */
       steps: [
-        { label: 'Get the sample', copyLabel: 'Copy the clone command' },
-        { label: 'Work in that folder', copyLabel: 'Copy the folder command' },
-        { label: 'Load the engineers’ skill, one of two ways', copyLabel: 'Copy the install command' },
-        { label: 'Say this to the agent', copyLabel: 'Copy the sentence to say' },
+        { label: 'Get the sample', copyLabel: 'Copy the clone command', expect: 'Git creates the carrydown-sample folder and prints:', help: 'If Git is not found' },
+        { label: 'Work in that folder', copyLabel: 'Copy the folder command', expect: 'Your agent works in carrydown-sample, the folder the clone created.', help: 'If the agent works in another folder' },
+        { label: 'Point the agent at the engineers’ skill', copyLabel: 'Copy the sentence that loads the skill', expect: 'The agent reads the skill: what to run first and what to read.', help: 'If the agent does not find or follow the skill' },
+        { label: 'Say this to the agent', copyLabel: 'Copy the sentence to say', expect: 'The agent runs the check first:', help: 'If the check prints an error or does not start' },
       ],
       /** The note under step 2. */
       folderNote: 'Open the same folder in your coding agent as its working folder.',
-      /** The note under step 3: the installer's needs, then the other way, around the skill's path. */
-      installNote: 'The installer needs Node.js 22.20 or later; start a new agent session afterward.',
-      readInstead: { before: 'Or, with no installation, ask the agent to read', after: 'and follow it.' },
       /** The visible text of every Copy button, and what it says for a moment after a copy. */
       copy: 'Copy',
       copied: 'Copied',
       /** Read out after a copy, or when the browser refuses it. */
       copyOk: 'Copied to the clipboard.',
       copyFail: 'Could not copy. Select the text and copy it.',
-      expected: 'Expected output when the check passes',
-      /** The two help links under the trial, to the troubleshooting page. */
-      installHelp: 'Installation problems',
-      checkHelp: 'If the check does not pass',
+      /** The done state: the three conditions, each over its evidence from the recorded run. */
+      done: 'When it worked',
+      conditions: ['The check passed.', 'The agent read the approved context, not the sources.', 'The plan cites section 3.5 and the reminder rule.'],
+      doneNote: 'Quoted from the recorded run of 28 November 2026 with one coding agent; “…” marks a cut. Your agent’s wording will differ.',
+      /** After the trial: the owner path, and the approved context the agent read. */
+      next: 'Next',
+      nextInstall: 'Install carrydown',
+      contextLink: 'Read the approved context the agent read',
+      /** The link to the troubleshooting entry for the installer route. */
+      installer: 'Load the skill with the installer instead',
     },
   },
 

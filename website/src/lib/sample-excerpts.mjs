@@ -195,19 +195,37 @@ export const change = {
     { id: 'WI-03', name: 'Approval routing engine' },
     { id: 'WI-04', name: 'Approver inbox and decisions' },
   ],
+  /** The last link of the chain: lines of the engineer's agent's plan in the recorded run, which read
+   * the released context. They cite section 3.5 and its reminder rule; "…" marks a cut. */
+  agent: [
+    'WI-03 Approval routing engine: plan only, no code written.',
+    'What the approved context requires (section 3.5, Routing)',
+    '- Rule 3: "A reminder goes to the current approver after 3 business days without a decision. …',
+    'Stopping here, before any implementation.',
+  ],
 };
 
-/** The trial: four steps, each a command or a sentence to copy, and the check's output when it passes
- * (templates/dev-skill/scripts/check_context.py, the success lines). */
+/** The recorded run of 28 November 2026: one coding agent ran the trial below by the no-install route.
+ * Every line the page quotes from it is verbatim in this fixture, and tests/sample-excerpts.mjs checks
+ * it there. */
+export const recordedRun = 'website/tests/fixtures/recorded-run-2026-11-28.md';
+
+/** The trial: four steps, each a command or a sentence to copy, by the one route the recorded run
+ * took. Step 3 loads the engineers' skill by reading it, so nothing is installed; step 4 is the run's
+ * instruction, verbatim. */
 export const trial = {
   commands: [
     'git clone https://github.com/sct-will/carrydown-sample.git',
     'cd carrydown-sample',
-    'npx skills add https://github.com/sct-will/carrydown-sample/tree/main/docs/dev/skills/expense-approvals-dev -a <your agent>',
+    'Read docs/dev/skills/expense-approvals-dev/SKILL.md and follow it.',
     'Work on WI-03. Give me the plan here and stop before any implementation.',
   ],
-  /** The file an agent reads when nothing is installed, named in step 3. */
+  /** The skill file step 3 names. */
   skillFile: 'docs/dev/skills/expense-approvals-dev/SKILL.md',
+  /** What each step shows when it worked, quoted from the recorded run: Git's line after the clone and
+   * the check the agent runs first. Empty where the step prints nothing of its own. */
+  outputs: ["Cloning into 'carrydown-sample'...", '', '', 'python3 docs/dev/skills/expense-approvals-dev/scripts/check_context.py WI-03'],
+  /** The check's first two lines when it passes (templates/dev-skill/scripts/check_context.py). */
   expected: ['carrydown: approved context for WI-03 is ready', 'Read docs/context/wi-03.md. Do not open docs/ground-truth/ or any source.'],
   /** Where the expected lines come from, and the WI-03 values that fill them. */
   expectedSource: 'templates/dev-skill/scripts/check_context.py',
@@ -215,4 +233,16 @@ export const trial = {
     'f"carrydown: approved context for {tag} is ready"',
     'f"Read {md_rel}. Do not open docs/ground-truth/ or any source."',
   ],
+  /** The done state: the evidence for each of the three conditions, from the recorded run. The first is
+   * the check's output above; the other two are lines of the agent's plan reply. "…" marks a cut. */
+  conditions: [
+    ['carrydown: approved context for WI-03 is ready', 'Read docs/context/wi-03.md. Do not open docs/ground-truth/ or any source.'],
+    ['- I read docs/context/wi-03.md and docs/spec/m2-route-to-approvers/wi-03-routing-engine.md. I did not open the ground truth or any source.'],
+    [
+      'What the approved context requires (section 3.5, Routing)',
+      '- The three business day rule versus the two-day note: the context\'s conflict resolution says "Reminders. The business analyst note asks for 2 business days (section 6.1 and 6.2 item 6). Section 3.5 says 3. Use 3." So the reminder is due after 3 business days, not 2. …',
+    ],
+  ],
+  /** The approved context the agent read, linked after the trial. */
+  contextHref: `${sampleBlob}/docs/context/wi-03.md`,
 };
