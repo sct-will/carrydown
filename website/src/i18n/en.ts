@@ -111,22 +111,22 @@ export const en = {
       },
     ],
     differs:
-      'Spec-driven development leaves each spec to the engineer writing it. Quality depends on who wrote it. No two specs match and nothing ties them together. They drift as the project changes. Carried-context development derives every spec from the same ground truth, reviews the specs together, cites the sources and carries every approved change to every coding agent. Context engineering, a neighbor, decides what a model sees in one step; carried context decides what the whole project must obey.',
+      'Specifications can drift when teams lack shared source references and a reviewed update process. Carried-context development combines four things: every specification cites sections of the same agreed ground truth, the plan owner reviews the connected specifications together for the whole project, the engineering handoff gives each coding agent its approved context, and every change carries down through an approved update. Context engineering, a neighbor, decides what a model sees in one step; carried context decides what the whole project must obey.',
     compare: {
       aspect: 'Aspect',
       specDriven: 'Spec-driven development',
       carried: 'Carried-context development',
       rows: [
-        ['Unit of planning', 'One task or feature', 'The whole project'],
+        ['Unit of planning', 'Set by the team’s workflow', 'The whole project'],
         ['What travels', 'The spec', 'The ground truth, cited by section'],
-        ['When the sources change', 'Rewrite the spec', 'One review. Engineer corrections kept'],
+        ['When the sources change', 'Depends on the team’s update process', 'One review. Engineer corrections kept'],
         [
           'Who writes the spec',
-          'The engineer',
+          'Set by the team’s workflow',
           'Derived by the AI agent from the ground truth, reviewed by the plan owner',
         ],
-        ['Consistency between specs', 'None enforced', 'Reviewed together, every citation checked'],
-        ['Who decides', 'The developer', 'The plan owner, the engineers, the stakeholders'],
+        ['Consistency between specs', 'Depends on shared sources and review', 'Reviewed together, every citation checked'],
+        ['Who decides', 'Set by the team', 'The plan owner, the engineers, the stakeholders'],
       ],
     },
     reference: {
@@ -145,6 +145,12 @@ export const en = {
 }`,
     },
     changelog: '1.0, November 2026. First publication.',
+    /** The two actions at the end of the page, before the footer. */
+    next: {
+      heading: 'Next',
+      seeSample: 'See the sample',
+      install: 'Install carrydown',
+    },
   },
 
   faq: {
@@ -172,7 +178,7 @@ export const en = {
         id: 'spec-driven',
         group: 'method',
         q: 'How is carried-context development different from traditional spec-driven development?',
-        a: 'In spec-driven development each engineer writes the spec for their own task. Quality depends on who wrote it, no two specs match, and nothing ties them together once the project starts to change. Carried-context development starts one level up. Your AI agent derives every spec from the same agreed ground truth and cites the sections each one came from. The plan owner reviews the specs together before anything is published, and a check validates every citation from a clean clone. When the ground truth changes, one review carries the approved change to every spec, issue and coding agent, instead of each engineer rewriting their own.',
+        a: 'Specifications can drift when teams lack shared source references and a reviewed update process. Carried-context development combines both for the whole project. Your AI agent derives every specification from the same agreed ground truth and cites the sections each one came from. The plan owner reviews the connected specifications together before anything is published, and a check validates every citation from a clean clone. The engineers’ skill gives each coding agent the approved context of its work item. When the ground truth changes, one review carries the approved update to every specification, issue and coding agent.',
         more: { label: 'See the side-by-side comparison on the definition page.', href: '/definition/#differs' },
       },
       {
@@ -264,7 +270,7 @@ export const en = {
         id: 'cost',
         group: 'carrydown',
         q: 'What does it cost in AI usage?',
-        a: 'Cost here means your agent’s model usage, the text the AI model reads and writes. It is separate from the GitHub token. Planning reads the documents and writes one spec per work item, so its cost grows with the number of items. An update reads the changed material, a compact index of every work item and the full specs of the candidates it finds, and rewrites only what needs a patch. The agent reports the size of that index before it assesses. The figures are estimates, and a broad rule change can still need broad reading. When an engineer starts a work item, the generated skill loads one spec and its cited sections, not the whole document. The two skill descriptions stay short so they fit in every session’s listing.',
+        a: 'Cost here means your agent’s model usage, the text the AI model reads and writes. It is separate from the GitHub token. Planning reads the documents and writes one spec per work item, so its cost grows with the number of documents and work items, and each update adds to it. An update reads the changed material, a compact index of every work item and the full specs of the candidates it finds, and rewrites only what needs a patch. The agent reports the size of that index before it assesses. The figures are estimates, and a broad rule change can still need broad reading. When an engineer starts a work item, the generated skill loads one spec and its cited sections, not the whole document. The two skill descriptions stay short so they fit in every session’s listing. No measured cost figures exist yet.',
       },
       {
         id: 'does-not',
@@ -274,7 +280,7 @@ export const en = {
         /** The literal text --apply is set in a monospace face wherever it appears. */
         list: [
           'It writes no application code.',
-          'Every GitHub write is a dry run until you pass --apply.',
+          'The agent shows you a dry run of every GitHub write and asks before the real one; you never type a command.',
           'It never deletes issues, labels, projects or repositories.',
           'The update comparison runs on your machine. No network, no token, no model call.',
           'An update checks the work it can observe and reports what it could not. It does not claim to find every affected item.',

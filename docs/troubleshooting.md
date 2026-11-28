@@ -86,6 +86,41 @@ carrydown's tests do not run inside a hosted agent, so confirm the fetch behavio
 
 The installer put the skill folders in your project. Run `npx skills remove`, or delete the skill folders. The files under `docs/` in your project are yours.
 
+## The sample trial
+
+[The trial on the sample walkthrough](https://carriedcontext.dev/sample/#run) runs the engineers' skill of the public sample on WI-03 and stops at a plan. It needs Git, Python 3.9 or later, a coding agent that reads files and runs commands, and network access for the first check. It needs no Node.js, no GitHub account and no token.
+
+### The clone fails
+
+Run `git --version`. If it prints no version, follow [Python or Git is missing](#python-or-git-is-missing). Otherwise check the network connection: the clone downloads from GitHub, and on a managed computer your support team can say whether GitHub is reachable. If the folder `carrydown-sample` already exists, clone into a new, empty folder.
+
+### The agent does not find or follow the skill file
+
+Open the `carrydown-sample` folder itself in the agent as its working folder, not the folder above it. Then ask the agent to read `docs/dev/skills/expense-approvals-dev/SKILL.md` and follow it, and say the trial's sentence again. If the agent starts to write code, stop it and repeat the end of the sentence: stop before any implementation.
+
+### The check prints an error
+
+The skill's first command is its check, `check_context.py WI-03` in the skill's `scripts/` folder. When it passes, it prints `carrydown: approved context for WI-03 is ready`. Otherwise it prints one message that starts with `carrydown:`, a second line that says why, and stops with one of these exit codes:
+
+- **10, no approved context.** The clone has no approved context for that id. Check that the id is WI-03, then clone again into a new folder.
+- **11, the approved context is stale.** A newer release replaced it, it was withdrawn or expired, or the check could not fetch the default branch and has no earlier refresh to rely on. On a first run this is usually the network: check the connection and run the check again.
+- **12, an obligation is not in the approved context.** The specification cites a section that its approved context does not hold, so a file in the clone changed. Clone again. Do not look for the source document.
+- **13, a restricted destination.** The work item is marked for a destination this project does not publish. The sample has none, so clone again, and report a bug if it persists.
+- **14, the specification does not match its release.** The specification differs from its approved text, or git cannot show the approved text. Undo your edits to it, which `git status` lists, or clone again.
+- **15, inputs from more than one release.** The approved files in the clone come from different releases. Pull the default branch, or clone again.
+
+A line `warning: freshness not confirmed; within offline grace` means the inputs passed but GitHub could not be reached. The trial can continue. If no line starts with `carrydown:`, Python is missing or older than 3.9, or the command was not found. The skill's preflight note, `references/preflight.md` in the skill folder, checks Python and asks before it installs anything. [Python or Git is missing](#python-or-git-is-missing) has the manual checks.
+
+### Install the engineers' skill instead
+
+Instead of asking the agent to read the skill file, you can install the skill with the skills installer. This route needs Node.js 22.20 or later, as [prepare your computer](setup.md#prepare-your-computer) shows. From the `carrydown-sample` folder, run:
+
+```bash
+npx skills add https://github.com/sct-will/carrydown-sample/tree/main/docs/dev/skills/expense-approvals-dev --agent <your agent>
+```
+
+Replace `<your agent>` with your agent's value in the [agent command list](install-options.md#choose-where-to-install): the word after `--agent` in its command. Start a new agent session in the same folder, then say the trial's sentence.
+
 ## Planning
 
 ### My agent does not pick up the right skill

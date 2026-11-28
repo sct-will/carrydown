@@ -105,30 +105,30 @@ export const fr: Strings = {
       },
     ],
     differs:
-      'Le développement piloté par les spécifications laisse chaque spécification à l’ingénieur qui l’écrit. La qualité dépend de son auteur. Deux spécifications ne se ressemblent pas et rien ne les relie. Elles dérivent au fil des changements du projet. Carried-context development dérive chaque spécification de la même vérité de référence, les revoit ensemble, cite les sources et porte chaque changement approuvé à chaque agent de codage. L’ingénierie de contexte, une voisine, décide de ce qu’un modèle voit en une étape ; le contexte porté décide de ce que le projet entier doit respecter.',
+      'Les spécifications peuvent dériver lorsque les équipes n’ont ni références de sources partagées ni processus de mise à jour revu. Carried-context development réunit quatre éléments : chaque spécification cite des sections de la même vérité de référence convenue, le responsable du plan revoit ensemble les spécifications reliées pour tout le projet, la passation à l’ingénierie donne à chaque agent de codage son contexte approuvé, et chaque changement est porté par une mise à jour approuvée. L’ingénierie de contexte, une voisine, décide de ce qu’un modèle voit en une étape ; le contexte porté décide de ce que le projet entier doit respecter.',
     compare: {
       aspect: 'Critère',
       specDriven: 'Développement piloté par les spécifications',
       carried: 'Carried-context development',
       rows: [
-        ['Unité de planification', 'Une tâche ou une fonctionnalité', 'Le projet entier'],
+        ['Unité de planification', 'Fixée par le mode de travail de l’équipe', 'Le projet entier'],
         ['Ce qui circule', 'La spécification', 'La vérité de référence, citée par section'],
         [
           'Quand les sources changent',
-          'Réécrire la spécification',
+          'Dépend du processus de mise à jour de l’équipe',
           'Une revue. Corrections des ingénieurs conservées',
         ],
         [
           'Qui écrit la spécification',
-          'L’ingénieur',
+          'Fixé par le mode de travail de l’équipe',
           'Dérivée par l’agent d’IA de la vérité de référence, relue par le responsable du plan',
         ],
         [
           'Cohérence entre les spécifications',
-          'Aucune imposée',
+          'Dépend des sources partagées et de la revue',
           'Revues ensemble, chaque citation vérifiée',
         ],
-        ['Qui décide', 'Le développeur', 'Le responsable du plan, les ingénieurs, les parties prenantes'],
+        ['Qui décide', 'Fixé par l’équipe', 'Le responsable du plan, les ingénieurs, les parties prenantes'],
       ],
     },
     reference: {
@@ -141,6 +141,12 @@ export const fr: Strings = {
       bibtex: en.definition.cite.bibtex,
     },
     changelog: '1.0, novembre 2026. Première publication.',
+    /** The two actions at the end of the page, before the footer. */
+    next: {
+      heading: 'Ensuite',
+      seeSample: 'Voir l’exemple',
+      install: 'Installer carrydown',
+    },
   },
 
   faq: {
@@ -164,7 +170,7 @@ export const fr: Strings = {
         id: 'spec-driven',
         group: 'method',
         q: 'En quoi carried-context development diffère-t-il du développement piloté par les spécifications classique ?',
-        a: 'Dans le développement piloté par les spécifications, chaque ingénieur écrit la spécification de sa propre tâche. La qualité dépend de qui l’a écrite, aucune spécification ne ressemble à une autre, et rien ne les relie dès que le projet change. Carried-context development part d’un niveau plus haut. Votre agent d’IA dérive chaque spécification de la même vérité de référence convenue et cite les sections dont elle vient. Le responsable du plan relit les spécifications ensemble avant toute publication, et une vérification valide chaque citation depuis un clone propre. Quand la vérité de référence change, une seule revue porte le changement approuvé dans chaque spécification, chaque ticket et chaque agent de codage, au lieu que chaque ingénieur réécrive la sienne.',
+        a: 'Les spécifications peuvent dériver lorsque les équipes n’ont ni références de sources partagées ni processus de mise à jour revu. Carried-context development réunit les deux pour tout le projet. Votre agent d’IA dérive chaque spécification de la même vérité de référence convenue et cite les sections dont elle vient. Le responsable du plan relit ensemble les spécifications reliées avant toute publication, et une vérification valide chaque citation depuis un clone propre. Le skill des ingénieurs donne à chaque agent de codage le contexte approuvé de son élément de travail. Quand la vérité de référence change, une seule revue porte la mise à jour approuvée dans chaque spécification, chaque ticket et chaque agent de codage.',
         more: { label: 'Voir la comparaison côte à côte sur la page de définition.', href: '/definition/#differs' },
       },
       {
@@ -256,7 +262,7 @@ export const fr: Strings = {
         id: 'cost',
         group: 'carrydown',
         q: 'Combien cela coûte-t-il en usage d’IA ?',
-        a: 'Le coût désigne ici l’usage du modèle par votre agent, c’est-à-dire le texte que le modèle d’IA lit et écrit. Il est distinct du jeton GitHub. La planification lit les documents et écrit une spécification par élément de travail, donc son coût croît avec le nombre d’éléments. Une mise à jour lit le contenu modifié, un index compact de tous les éléments de travail et les spécifications complètes des candidats qu’elle trouve, et ne réécrit que ce qui demande un correctif. L’agent indique la taille de cet index avant d’évaluer. Les chiffres sont des estimations, et un changement de règle étendu peut encore demander une lecture étendue. Quand un ingénieur commence un élément de travail, le skill généré charge une spécification et les sections citées, pas tout le document. Les descriptions des deux skills restent courtes pour tenir dans la liste de chaque session.',
+        a: 'Le coût désigne ici l’usage du modèle par votre agent, c’est-à-dire le texte que le modèle d’IA lit et écrit. Il est distinct du jeton GitHub. La planification lit les documents et écrit une spécification par élément de travail, donc son coût croît avec le nombre de documents et d’éléments, et chaque mise à jour s’y ajoute. Une mise à jour lit le contenu modifié, un index compact de tous les éléments de travail et les spécifications complètes des candidats qu’elle trouve, et ne réécrit que ce qui demande un correctif. L’agent indique la taille de cet index avant d’évaluer. Les chiffres sont des estimations, et un changement de règle étendu peut encore demander une lecture étendue. Quand un ingénieur commence un élément de travail, le skill généré charge une spécification et les sections citées, pas tout le document. Les descriptions des deux skills restent courtes pour tenir dans la liste de chaque session. Aucun chiffre de coût mesuré n’existe encore.',
       },
       {
         id: 'does-not',
@@ -266,7 +272,7 @@ export const fr: Strings = {
         /** The literal text --apply is set in a monospace face wherever it appears. */
         list: [
           'Il n’écrit aucun code d’application.',
-          'Chaque écriture sur GitHub est un essai à blanc tant que vous ne passez pas --apply.',
+          'L’agent vous montre un essai à blanc de chaque écriture sur GitHub et demande avant la vraie ; vous ne tapez jamais de commande.',
           'Il ne supprime jamais de tickets, d’étiquettes, de projets ni de dépôts.',
           'La comparaison de mise à jour s’exécute sur votre machine. Pas de réseau, pas de jeton, pas d’appel à un modèle.',
           'Une mise à jour vérifie le travail qu’elle peut observer et signale ce qu’elle n’a pas pu observer. Elle ne prétend pas trouver chaque élément concerné.',
