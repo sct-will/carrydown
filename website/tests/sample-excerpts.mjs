@@ -36,7 +36,7 @@ const expectLineEnd = (rel, needle, where) => {
   if (!file.includes(`${s}\n`) && !file.trimEnd().endsWith(s)) failures.push(`${where}: shown without "…" but its line in ${rel} goes on after:\n    ${s}`);
 };
 const unabridgedEnd = (text) => !text.replace(/[“”"]/g, '').trimEnd().endsWith('…');
-const abridgedLabels = new Set(['abridged', 'milestones']);
+const abridgedLabels = new Set(['abridged']);
 
 for (const tile of tiles) {
   // A path heading names the source file itself. The issue's heading is checked with its fixture below.

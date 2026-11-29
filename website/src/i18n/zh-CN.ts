@@ -430,19 +430,19 @@ export const zhCN: Strings = {
     install: '安装 carrydown',
     installNote: '两个 skill，一条命令，然后提供你自己的项目文档，让代理生成供你审阅的计划和规格。',
     run: '用你的编码代理运行示例',
-    runNote: '你的编码代理使用生成的项目 skill 读取已批准的规格及其引用的来源章节，然后规划如何完成该工作项。它在给出计划后停止，不会编写代码。',
-    runNoteNeeds: '不需要 GitHub 账号或令牌。',
+    runNote: '你的编码代理使用生成的项目 skill 读取已批准的规格及其引用的来源章节，然后在编写代码之前提出实施计划。不需要 GitHub 账号或令牌。',
     callout: '下面的六个产物，都是 AI 代理为示例项目生成的真实输出。',
     newTab: '在新标签页中打开',
-    previewsNote: '每个预览都是真实的摘录、标明的摘要或节选，或者是看板发布的图片。',
     notice: '值得注意',
     labels: {
-      milestones: '里程碑部分的摘录，理由有删节',
+      planPage: '计划页面，项目概览',
       excerpt: '摘录',
       abridged: '摘录，有删节',
       board: '看板发布的图片',
     },
     boardAlt: 'GitHub 上示例项目的表格视图，按工作单元分组。每组列出其工作项，带有 Track、Complete by 和 Checkpoint 列。',
+    /** The text alternative of the plan page capture. */
+    planPageAlt: '示例的计划页面：项目概览，包括来源、目标日期、关键路径以及五个里程碑及其日期和通过门槛。',
     tiles: [
       {
         key: 'plan',
@@ -560,8 +560,6 @@ export const zhCN: Strings = {
       doneNote: '引自 2026 年 11 月 28 日用一个编码代理记录的运行；“…”表示删节。你的代理措辞会有所不同。',
       next: '下一步',
       nextInstall: '安装 carrydown',
-      contextLink: '阅读代理读取的已批准上下文',
-      installer: '改用安装程序加载 skill',
     },
   },
 

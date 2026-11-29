@@ -452,19 +452,19 @@ export const ptBR: Strings = {
     install: 'Instale o carrydown',
     installNote: 'Dois skills, um comando e depois os documentos do seu projeto para que o agente crie o plano e as especificações que você vai revisar.',
     run: 'Execute o exemplo com o seu agente de programação',
-    runNote: 'Seu agente de codificação usa o skill de projeto gerado para ler a especificação aprovada e as seções das fontes citadas, e então planeja como construir o item de trabalho. Ele para depois de entregar esse plano, antes de escrever código.',
-    runNoteNeeds: 'Não precisa de conta do GitHub nem de token.',
+    runNote: 'Seu agente de codificação usa o skill de projeto gerado para ler as especificações aprovadas e as seções das fontes citadas, e então propõe um plano de implementação antes de escrever código. Não precisa de conta do GitHub nem de token.',
     callout: 'Os seis artefatos abaixo são saída real de um agente de IA para o projeto de exemplo.',
     newTab: 'abre em uma nova aba',
-    previewsNote: 'Cada prévia é um trecho real, um resumo ou uma versão abreviada identificados como tal, ou a imagem publicada do quadro.',
     notice: 'O que observar',
     labels: {
-      milestones: 'Trecho da seção de marcos, justificativa abreviada',
+      planPage: 'A página do plano, visão geral do projeto',
       excerpt: 'Trecho',
       abridged: 'Trecho abreviado',
       board: 'A imagem publicada do quadro',
     },
     boardAlt: 'A visualização em tabela do projeto de exemplo no GitHub, agrupada por unidade de trabalho. Cada grupo lista seus itens de trabalho com as colunas Track, Complete by e Checkpoint.',
+    /** The text alternative of the plan page capture. */
+    planPageAlt: 'A página do plano do exemplo: a visão geral do projeto com sua fonte, a data alvo, o caminho crítico e os cinco marcos com suas datas e critérios de passagem.',
     tiles: [
       {
         key: 'plan',
@@ -582,8 +582,6 @@ export const ptBR: Strings = {
       doneNote: 'Citado da execução registrada em 28 de novembro de 2026 com um agente de programação; “…” marca um corte. As palavras do seu agente serão diferentes.',
       next: 'Depois',
       nextInstall: 'Instale o carrydown',
-      contextLink: 'Leia o contexto aprovado que o agente leu',
-      installer: 'Carregue o skill com o instalador em vez disso',
     },
   },
 

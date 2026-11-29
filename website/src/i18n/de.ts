@@ -452,19 +452,19 @@ export const de: Strings = {
     install: 'carrydown installieren',
     installNote: 'Zwei Skills, ein Befehl, dann Ihre eigenen Projektdokumente, damit Ihr Agent den Plan und die Spezifikationen zu Ihrer Prüfung erstellt.',
     run: 'Das Beispiel mit Ihrem Coding-Agenten ausführen',
-    runNote: 'Ihr Coding-Agent nutzt den generierten Projekt-Skill, liest die genehmigte Spezifikation und die zitierten Quellabschnitte und plant dann die Umsetzung des Arbeitspakets. Er hält an, nachdem er Ihnen diesen Plan gegeben hat, bevor er Code schreibt.',
-    runNoteNeeds: 'Kein GitHub-Konto und kein Token nötig.',
+    runNote: 'Ihr Coding-Agent nutzt den generierten Projekt-Skill, liest die genehmigten Spezifikationen und die zitierten Quellabschnitte und schlägt dann einen Umsetzungsplan vor, bevor Code geschrieben wird. Kein GitHub-Konto und kein Token nötig.',
     callout: 'Die sechs Artefakte unten sind echte Ausgaben eines KI-Agenten für das Beispielprojekt.',
     newTab: 'öffnet in einem neuen Tab',
-    previewsNote: 'Jede Vorschau ist ein echter Auszug, eine gekennzeichnete Zusammenfassung oder Kürzung oder das veröffentlichte Bild des Boards.',
     notice: 'Worauf achten',
     labels: {
-      milestones: 'Auszug aus den Meilensteinen, Begründung gekürzt',
+      planPage: 'Die Planseite, Projektübersicht',
       excerpt: 'Auszug',
       abridged: 'Auszug, gekürzt',
       board: 'Das veröffentlichte Bild des Boards',
     },
     boardAlt: 'Die Tabellenansicht des Beispielprojekts auf GitHub, nach Arbeitseinheit gruppiert. Jede Gruppe listet ihre Arbeitspakete mit den Spalten Track, Complete by und Checkpoint.',
+    /** The text alternative of the plan page capture. */
+    planPageAlt: 'Die Planseite des Beispiels: die Projektübersicht mit ihrer Quelle, dem Zieltermin, dem kritischen Pfad und den fünf Meilensteinen mit Terminen und Toren.',
     tiles: [
       {
         key: 'plan',
@@ -582,8 +582,6 @@ export const de: Strings = {
       doneNote: 'Zitiert aus dem aufgezeichneten Lauf vom 28. November 2026 mit einem Coding-Agenten; „…“ markiert eine Kürzung. Die Worte Ihres Agenten werden abweichen.',
       next: 'Weiter',
       nextInstall: 'carrydown installieren',
-      contextLink: 'Den freigegebenen Kontext lesen, den der Agent las',
-      installer: 'Den Skill stattdessen mit dem Installationsprogramm laden',
     },
   },
 

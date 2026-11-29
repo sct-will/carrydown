@@ -452,19 +452,19 @@ export const es: Strings = {
     install: 'Instale carrydown',
     installNote: 'Dos skills, un comando y luego los documentos de su proyecto para que su agente cree el plan y las especificaciones que usted revisará.',
     run: 'Ejecute el ejemplo con su agente de programación',
-    runNote: 'Su agente de codificación usa el skill de proyecto generado para leer la especificación aprobada y las secciones de las fuentes citadas, y luego planifica cómo construir el elemento de trabajo. Se detiene después de darle ese plan, antes de escribir código.',
-    runNoteNeeds: 'No se necesita cuenta de GitHub ni token.',
+    runNote: 'Su agente de codificación usa el skill de proyecto generado para leer las especificaciones aprobadas y las secciones de las fuentes citadas, y luego propone un plan de implementación antes de escribir código. No se necesita cuenta de GitHub ni token.',
     callout: 'Los seis artefactos de abajo son salida real de un agente de IA para el proyecto de ejemplo.',
     newTab: 'se abre en una pestaña nueva',
-    previewsNote: 'Cada vista previa es un extracto real, un resumen o una versión abreviada señalados como tales, o la imagen publicada del tablero.',
     notice: 'Qué observar',
     labels: {
-      milestones: 'Extracto de la sección de hitos, justificación abreviada',
+      planPage: 'La página del plan, resumen del proyecto',
       excerpt: 'Extracto',
       abridged: 'Extracto abreviado',
       board: 'La imagen publicada del tablero',
     },
     boardAlt: 'La vista de tabla del proyecto de ejemplo en GitHub, agrupada por unidad de trabajo. Cada grupo lista sus elementos de trabajo con las columnas Track, Complete by y Checkpoint.',
+    /** The text alternative of the plan page capture. */
+    planPageAlt: 'La página del plan del ejemplo: el resumen del proyecto con su fuente, la fecha objetivo, la ruta crítica y los cinco hitos con sus fechas y condiciones de paso.',
     tiles: [
       {
         key: 'plan',
@@ -582,8 +582,6 @@ export const es: Strings = {
       doneNote: 'Citado de la ejecución registrada el 28 de noviembre de 2026 con un agente de programación; «…» marca un corte. Las palabras de su agente serán distintas.',
       next: 'Después',
       nextInstall: 'Instale carrydown',
-      contextLink: 'Lea el contexto aprobado que leyó el agente',
-      installer: 'Cargue el skill con el instalador en su lugar',
     },
   },
 

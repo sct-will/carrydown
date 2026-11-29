@@ -472,19 +472,17 @@ export const en = {
     install: 'Install carrydown',
     installNote: 'Two skills, one command, then your own project documents to have your agent create the plan and specifications for you to review.',
     run: 'Run the sample with your coding agent',
-    runNote: 'Your coding agent uses the generated project skill to read the approved specification and its cited source sections, then plan how to build the work item. It stops after giving you that plan, before writing any code.',
-    runNoteNeeds: 'No GitHub account or token needed.',
+    runNote: 'Your coding agent uses the generated project skill to read the approved specs and cited source sections, then proposes an implementation plan before writing code. No GitHub account or token needed.',
     /** The one line above the list, beside the generated mark. */
     callout: 'The six artifacts below are real output from an AI agent for the sample project.',
     /** Hidden text after each link that opens in a new tab, read by a screen reader. */
     newTab: 'opens in a new tab',
     /** The one sentence under the list of six. */
-    previewsNote: 'Every preview is a real excerpt, a labeled summary or abridgment, or the board’s published image.',
     /** The summary of the disclosure under each tile's text. */
     notice: 'What to notice',
     /** The visible label above each preview. Each tile names its label by key in sample-excerpts.mjs. */
     labels: {
-      milestones: 'Excerpt from the milestones section, rationale abridged',
+      planPage: 'The plan page, project overview',
       excerpt: 'Excerpt',
       abridged: 'Excerpt, abridged',
       board: 'The board’s published image',
@@ -492,6 +490,8 @@ export const en = {
     /** The text alternative of the board image. */
     boardAlt:
       'The sample project’s table view on GitHub, grouped by work unit. Each group lists its work items with Track, Complete by and Checkpoint columns.',
+    /** The text alternative of the plan page capture. */
+    planPageAlt: 'The sample’s plan page: the project overview with its source, the target date, the critical path and the five milestones with their dates and gates.',
     /** The six tiles, in the page's order. `key` matches a tile in sample-excerpts.mjs and is not
      * translated. The title is the link to the artifact on GitHub; `value` is the sentence in bold,
      * `what` the description under it, `note` a smaller note (empty means none), and `notice` the
@@ -633,9 +633,7 @@ export const en = {
       /** After the trial: the owner path, and the approved context the agent read. */
       next: 'Next',
       nextInstall: 'Install carrydown',
-      contextLink: 'Read the approved context the agent read',
       /** The link to the troubleshooting entry for the installer route. */
-      installer: 'Load the skill with the installer instead',
     },
   },
 

@@ -18,6 +18,7 @@ import { en } from '../../i18n/en';
 import { localePath } from '../../lib/paths';
 import { tiles, change, trial } from '../../lib/sample-excerpts.mjs';
 import board from '../../assets/sample/board.png';
+import planPage from '../../assets/sample/plan-page.png';
 import '../../styles/pages.css';
 
 interface Props {
@@ -36,8 +37,6 @@ const setupUrl = localePath(locale, '/docs/setup/');
 const troubleshootingUrl = localePath(locale, '/docs/troubleshooting/');
 // Where to look when a trial step does not show its result, one troubleshooting entry per step.
 const stepHelp = ['python-or-git-is-missing', 'the-sample-trial', 'the-agent-does-not-see-the-skills', 'the-sample-trial'].map((a) => `${troubleshootingUrl}#${a}`);
-// The installer route is not on this page; the troubleshooting entry for the trial describes it.
-const installerUrl = `${troubleshootingUrl}#the-sample-trial`;
 // A preview of the run's plan says it is abridged when one of its lines is cut.
 const agentAbridged = change.agent.some((line) => line.includes('…'));
 
@@ -109,7 +108,6 @@ const [lede, ...body] = (s as Partial<typeof en.sample>).intro ?? en.sample.intr
           <div class="sample-act">
             <a class="sample-act__link" href="#run" data-event="sample-run">{s.run}<svg class="sample-next" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={nextIcon} /></a>
             <p class="sample-act__note">{s.runNote}</p>
-            <p class="sample-act__note">{s.runNoteNeeds}</p>
           </div>
         </div>
       </div>
@@ -151,18 +149,12 @@ const [lede, ...body] = (s as Partial<typeof en.sample>).intro ?? en.sample.intr
                     ))}
                   </ol>
                 </details>
-                {tile.fileHref ? (
-                  <p class="st-path" lang={enLang}>
-                    <a href={tile.fileHref} target="_blank" rel="noopener">{tile.path}<span class="sr-only"> ({newTab})</span><svg class="st-ext st-ext--path" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={extIcon} /></a>
-                  </p>
-                ) : (
-                  <p class="st-path" lang={enLang}>{tile.path}</p>
-                )}
+                <p class="st-path" lang={enLang}>{tile.path}</p>
               </div>
               <figure class="st-preview">
                 <figcaption class="st-label">{s.labels[tile.label as keyof typeof s.labels]}</figcaption>
-                {tile.key === 'project' ? (
-                  <Image class="st-shot" src={board} alt={s.boardAlt} widths={[480, 960, 1440]} sizes="(min-width: 900px) 440px, calc(100vw - 32px)" />
+                {tile.key === 'project' || tile.key === 'plan' ? (
+                  <Image class="st-shot" src={tile.key === 'plan' ? planPage : board} alt={tile.key === 'plan' ? s.planPageAlt : s.boardAlt} widths={[480, 960, 1440]} sizes="(min-width: 900px) 440px, calc(100vw - 32px)" />
                 ) : (
                   <div class="st-x" lang={enLang}>
                     {tile.heading && <p class="st-x-path">{tile.heading}</p>}
@@ -227,7 +219,6 @@ const [lede, ...body] = (s as Partial<typeof en.sample>).intro ?? en.sample.intr
           ))
         }
       </div>
-      <p class="sample-previews">{s.previewsNote}</p>
     </div>
   </section>
 
@@ -347,14 +338,8 @@ const [lede, ...body] = (s as Partial<typeof en.sample>).intro ?? en.sample.intr
               {s.trial.nextInstall}
               <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" set:html={nextIcon} /></span>
             </a>
-            <a class="run-next__link" href={trial.contextHref} target="_blank" rel="noopener">
-              {s.trial.contextLink}
-              <span class="sr-only"> ({newTab})</span>
-              <svg class="sample-next" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={extIcon} />
-            </a>
           </div>
         </div>
-        <p class="run-foot"><a href={installerUrl}>{s.trial.installer}</a></p>
         <span class="sr-only" role="status" data-copy-status></span>
       </div>
     </div>

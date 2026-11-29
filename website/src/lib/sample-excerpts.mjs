@@ -39,7 +39,6 @@
  *   label in `sample.labels`.
  * @property {string} [heading] A mono line at the top of the preview, verbatim from the source.
  * @property {Block[]} blocks
- * @property {string} [fileHref] The file on GitHub when `href` opens a page on the site instead.
  */
 
 const sampleRepo = 'https://github.com/sct-will/carrydown-sample';
@@ -53,27 +52,13 @@ export const sampleRepoUrl = sampleRepo;
 export const tiles = [
   {
     key: 'plan',
-    /** The plan page, rendered from the sample and hosted on the site; the path line opens the plan file. */
+    // The plan page, rendered from the sample and hosted on the site. The preview is a capture of its
+    // project overview, src/assets/sample/plan-page.png, taken from that hosted page on 28 November 2026.
     href: '/sample/plan-page/',
-    fileHref: `${sampleBlob}/docs/spec/plan.yaml`,
-    path: 'docs/spec/plan.yaml',
+    path: 'review/plan-page.html',
     source: `${sampleRoot}/docs/spec/plan.yaml`,
-    label: 'milestones',
-    blocks: [
-      {
-        t: 'code',
-        lines: [
-          'milestones:',
-          '  - number: 2',
-          '    name: "Route to approvers"',
-          '    start: "2027-02-15"',
-          '    end: "2027-03-05"',
-          '    gate: "A submitted report reaches the right approvers in order and an approver decides it from the inbox."',
-          '    rationale: "Routing and the inbox are the two halves of one capability: a submitted report reaches its approvers and they decide it. …"',
-          '    joint_demonstration: "The Workflow engineer submits reports in each band of section 3.5 and shows the steps built for them. The Experience engineer approves one report as two approvers in turn from the inbox, and it reaches Approved only after the last step."',
-        ],
-      },
-    ],
+    label: 'planPage',
+    blocks: [],
   },
   {
     key: 'specification',
@@ -184,7 +169,7 @@ export const boardImage = 'website/src/assets/sample/board.png';
 export const change = {
   key: 'change',
   href: 'https://github.com/sct-will/carrydown/blob/main/docs/sample-run.md#10-an-update-after-planning',
-  path: 'docs/sample-run.md · 10. An update after planning',
+  path: 'docs/sample-run.md',
   source: 'docs/sample-run.md',
   /** The section the path names, checked in the source. */
   section: '## 10. An update after planning',
@@ -247,5 +232,4 @@ export const trial = {
     ],
   ],
   /** The approved context the agent read, linked after the trial. */
-  contextHref: `${sampleBlob}/docs/context/wi-03.md`,
 };

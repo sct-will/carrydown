@@ -686,14 +686,6 @@
   font-size: 0.8rem;
   overflow-wrap: anywhere;
 }
-/* The path line as a link, when a tile's title opens a page on the site and the file is one step further. */
-.site .st-path a {
-  color: inherit;
-}
-.site .st-ext--path {
-  width: 0.9em;
-  height: 0.9em;
-}
 
 /* The preview: a mono label, then the excerpt as the file has it. */
 .site .st-label {
@@ -720,11 +712,15 @@
   margin: 0;
 }
 .site .st-x-path {
-  margin: 0 0 6px;
+  margin: 0 0 10px;
   color: var(--ink-soft);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   overflow-wrap: anywhere;
+}
+/* The same gap under the path heading whatever follows it: a code block, a paragraph or a list. */
+.site .st-x-path + * {
+  margin-top: 0;
 }
 .site .st-x-code {
   margin: 0;

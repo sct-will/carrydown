@@ -452,19 +452,19 @@ export const fr: Strings = {
     install: 'Installer carrydown',
     installNote: 'Deux skills, une commande, puis vos propres documents de projet pour que votre agent crée le plan et les spécifications que vous relirez.',
     run: 'Lancer l’exemple avec votre agent de codage',
-    runNote: 'Votre agent de codage utilise le skill de projet généré pour lire la spécification approuvée et les sections sources citées, puis planifie la réalisation de l’élément de travail. Il s’arrête après vous avoir donné ce plan, avant d’écrire du code.',
-    runNoteNeeds: 'Aucun compte GitHub ni jeton nécessaire.',
+    runNote: 'Votre agent de codage utilise le skill de projet généré pour lire les spécifications approuvées et les sections sources citées, puis propose un plan de réalisation avant d’écrire du code. Aucun compte GitHub ni jeton nécessaire.',
     callout: 'Les six artefacts ci-dessous sont de vraies sorties d’un agent d’IA pour le projet exemple.',
     newTab: 's’ouvre dans un nouvel onglet',
-    previewsNote: 'Chaque aperçu est un extrait réel, un résumé ou un abrégé signalé comme tel, ou l’image publiée du tableau.',
     notice: 'À remarquer',
     labels: {
-      milestones: 'Extrait de la section des jalons, justification abrégée',
+      planPage: 'La page du plan, vue d’ensemble du projet',
       excerpt: 'Extrait',
       abridged: 'Extrait abrégé',
       board: 'L’image publiée du tableau',
     },
     boardAlt: 'La vue en tableau du projet exemple sur GitHub, groupée par unité de travail. Chaque groupe liste ses éléments de travail avec les colonnes Track, Complete by et Checkpoint.',
+    /** The text alternative of the plan page capture. */
+    planPageAlt: 'La page du plan de l’exemple : la vue d’ensemble du projet avec sa source, la date cible, le chemin critique et les cinq jalons avec leurs dates et leurs critères de passage.',
     tiles: [
       {
         key: 'plan',
@@ -582,8 +582,6 @@ export const fr: Strings = {
       doneNote: 'Cité de l’exécution enregistrée le 28 novembre 2026 avec un agent de codage ; « … » marque une coupure. Les mots de votre agent seront différents.',
       next: 'Ensuite',
       nextInstall: 'Installer carrydown',
-      contextLink: 'Lire le contexte approuvé que l’agent a lu',
-      installer: 'Charger plutôt le skill avec l’installateur',
     },
   },
 
