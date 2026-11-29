@@ -318,7 +318,7 @@ export const en = {
     ],
     notFinishedHeading: 'What is not finished',
     notFinished:
-      'Translations of the site are being reviewed by native speakers and go live one language at a time. The documentation pages are not translated yet. Each language shows the English page with a note. They are built from the repository’s Markdown, so their diagrams and screenshots are raster images with written descriptions.',
+      'Translations of the site have not been reviewed by native speakers at this time. The documentation pages are not translated yet. Each language shows the English page with a note. They are built from the repository’s Markdown, so their diagrams and screenshots are raster images with written descriptions.',
     contactHeading: 'Tell us about a problem',
     contactBefore:
       'If something on this site is hard to use with assistive technology, or you need the content in another form, write to ',

@@ -310,7 +310,7 @@ export const es: Strings = {
     ],
     notFinishedHeading: 'Lo que no está terminado',
     notFinished:
-      'Las traducciones del sitio las están revisando hablantes nativos y se publican un idioma cada vez. Las páginas de documentación aún no están traducidas. Cada idioma muestra la página en inglés con una nota. Se generan a partir del Markdown del repositorio, así que sus diagramas y capturas de pantalla son imágenes rasterizadas con una descripción escrita.',
+      'Las traducciones del sitio aún no han sido revisadas por hablantes nativos. Las páginas de documentación aún no están traducidas. Cada idioma muestra la página en inglés con una nota. Se generan a partir del Markdown del repositorio, así que sus diagramas y capturas de pantalla son imágenes rasterizadas con una descripción escrita.',
     contactHeading: 'Cuéntenos un problema',
     contactBefore:
       'Si algo en este sitio es difícil de usar con tecnología de apoyo, o necesita el contenido en otra forma, escriba a ',

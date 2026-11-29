@@ -310,7 +310,7 @@ export const fr: Strings = {
     ],
     notFinishedHeading: 'Ce qui n’est pas terminé',
     notFinished:
-      'Les traductions du site sont relues par des locuteurs natifs et sont mises en ligne une langue à la fois. Les pages de documentation ne sont pas encore traduites. Chaque langue affiche la page anglaise avec une note. Elles sont générées à partir du Markdown du dépôt, si bien que leurs schémas et captures d’écran sont des images matricielles accompagnées d’une description écrite.',
+      'Les traductions du site n’ont pas encore été relues par des locuteurs natifs. Les pages de documentation ne sont pas encore traduites. Chaque langue affiche la page anglaise avec une note. Elles sont générées à partir du Markdown du dépôt, si bien que leurs schémas et captures d’écran sont des images matricielles accompagnées d’une description écrite.',
     contactHeading: 'Signalez-nous un problème',
     contactBefore:
       'Si quelque chose sur ce site est difficile à utiliser avec une technologie d’assistance, ou si vous avez besoin du contenu sous une autre forme, écrivez à ',

@@ -731,7 +731,11 @@
   font-size: 0.75rem;
   overflow-wrap: anywhere;
 }
-/* The same gap under the path heading whatever follows it: a code block, a paragraph or a list. */
+/* The same gap under the path heading whatever follows it: a code block, a paragraph or a list. The
+ * selector outranks `.site .st-x p`, which would otherwise zero the heading's margin. */
+.site .st-x .st-x-path {
+  margin: 0 0 10px;
+}
 .site .st-x-path + * {
   margin-top: 0;
 }
