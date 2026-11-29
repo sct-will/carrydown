@@ -319,7 +319,7 @@ const lines = [
   `> ${definition}`,
   '',
   // The site's own words, from the home page's Try it out section.
-  'This site defines carried-context development, an approach to agentic development, and documents carrydown, its reference implementation: two Agent Skills you install, a third it generates for your engineers, and the checks that validate every citation. carrydown is open source under Apache 2.0 and works with the coding agent your team already uses.',
+  'This site defines carried-context development, an approach to agentic development, and documents carrydown, its reference implementation: two Agent Skills you install, a third it generates for your engineers, and the checks that validate every citation. carrydown is open source under Apache 2.0 and works with any coding agent that supports Agent Skills, folders of instructions your agent loads; the setup guide lists them.',
   '',
   `The documentation links below go to the Markdown form of each page. [llms-full.txt](${origin}/llms-full.txt) holds the documentation and the site pages in one file, in the same order.`,
   '',

@@ -23,6 +23,8 @@ All notable changes to this project are written here. The format follows Keep a 
 ### The plan page
 
 - **The plan owner reviews a page, not a YAML file.** `plan_page.py` writes the plan page into the private workspace from the plan, the people file, the specifications and the checker: the project overview, people and feasibility, the milestones, the work items with their acceptance criteria and sources, and the review findings. During an update it leads with what changed and what needs a decision. The planning skill writes it as soon as the draft exists and refreshes it after every change, and the owner asks for changes in the conversation. It is static HTML with no scripts and no external resources, and it never enters the repository.
+- **The plan page labels its two finish dates apart.** "Earliest finish from sizes alone" is a forward pass over the dependencies from the sizes and the allocation. "Critical path through the planned dates" is the longest dependency chain between planned completions, and its end is the plan's end date. The page says why they differ: the first pass does not serialize an owner's items, so the planned dates can end later. The plan owner guide's glossary says that the critical path sets the end date and that the earliest finish from sizes alone can be earlier.
+- **The sample carries its second-pass review report.** `sample/expense-approvals/docs/spec/plan-review.md` records the findings and risk, then the decisions, repairs and verification. It is a review only: every finding is marked not applied, and no repair changed a released specification. The hosted plan page links the report in the sample repository.
 
 ### Continuous integration
 

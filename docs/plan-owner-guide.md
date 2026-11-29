@@ -37,7 +37,7 @@ Engineers:
 | Start a work item | "Work on WI-03." |
 | Raise a specification problem | "This specification seems wrong because [explanation]." |
 
-The plan owner uses the two installed skills, engineers use the generated project skill, and stakeholders review milestone outcomes. If your agent does not pick up the right skill, name it:
+The plan owner uses the two installed skills, engineers use the engineers' skill that carrydown generates, and stakeholders review milestone outcomes. If your agent does not pick up the right skill, name it:
 
 > "Use carrydown-ground-truth to update this existing project."
 
