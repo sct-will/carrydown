@@ -586,17 +586,19 @@ class Page:
 
         times, chain = L.earliest_finish(plan) if self.staffed else ({}, [])
         if chain:
-            out.append("<h3>Earliest finish</h3>")
-            out.append(f"<p>Forward pass over the dependencies, from sizes and allocation: {' to '.join(self.item_ref(n) for n in chain)}, "
-                       f"ends {e(L.fmt_date(times[chain[-1]][1]))}. Owners are not serialized in this pass.</p>")
+            out.append("<h3>Earliest finish from sizes alone</h3>")
+            out.append(f"<p>Forward pass over the dependencies, from sizes and allocation, if nothing else constrained the dates: "
+                       f"{' to '.join(self.item_ref(n) for n in chain)}, ends {e(L.fmt_date(times[chain[-1]][1]))}. "
+                       "Owners are not serialized in this pass, so the planned dates can end later.</p>")
             rows = [[self.item_ref(n), e(L.fmt_date(times[n][0])), e(L.fmt_date(times[n][1])), e(f"about {L.needed_days(plan, self.items[n]):.1f}")]
                     for n in chain]
             out.append(self.table("Earliest finish chain", ["Item", "Earliest start", "Earliest finish", "Working days"], rows))
 
         if self.items:
             days, path = L.critical_path(plan)
-            out.append("<h3>Critical path</h3>")
-            out.append(f"<p>The longest dependency chain to the last item: {' to '.join(self.item_ref(n) for n in path)}, {days} calendar days.</p>")
+            out.append("<h3>Critical path through the planned dates</h3>")
+            out.append(f"<p>The longest dependency chain by calendar days between planned completions: {' to '.join(self.item_ref(n) for n in path)}, "
+                       f"{days} calendar days. Its end is the plan's end date, the one the target sentence compares.</p>")
             rows = [[self.item_ref(n), e(str(self.items[n]["label"])), e(str(self.items[n]["complete_by"])), self.who(self.items[n].get("owner"))] for n in path]
             out.append(self.table("Critical path items and owners", ["Item", "Label", "Complete by", "Owner"], rows))
 
