@@ -56,6 +56,10 @@ export const fr: Strings = {
   footer: {
     label: 'Pied de page',
     copyright: en.footer.copyright,
+
+    /** The footer's links to the enterprise security page and the troubleshooting page. */
+    security: 'Sécurité',
+    help: 'Obtenir de l’aide',
   },
 
   definition: {
@@ -197,7 +201,7 @@ export const fr: Strings = {
         id: 'what-is-carrydown',
         group: 'carrydown',
         q: 'Qu’est-ce que carrydown, et en quoi diffère-t-il de carried-context development ?',
-        a: 'Carried-context development est une approche du développement agentique. Carried-context development fait descendre la vérité de référence convenue par une équipe jusque dans le plan, chaque spécification, chaque ticket et les instructions de chaque agent de codage, avec citation par section, et la fait descendre à nouveau quand elle change. carrydown en est l’implémentation de référence : deux Agent Skills que vous installez ensemble avec une seule commande, un troisième qu’elle génère pour vos ingénieurs, et les contrôles qui valident chaque citation. Elle est open source sous Apache 2.0 et fonctionne avec l’agent de codage que votre équipe utilise déjà.',
+        a: 'Carried-context development est une approche du développement agentique. Carried-context development fait descendre la vérité de référence convenue par une équipe jusque dans le plan, chaque spécification, chaque ticket et les instructions de chaque agent de codage, avec citation par section, et la fait descendre à nouveau quand elle change. carrydown en est l’implémentation de référence : deux Agent Skills que vous installez ensemble avec une seule commande, un troisième qu’elle génère pour vos ingénieurs, et les contrôles qui valident chaque citation. Elle est open source sous Apache 2.0 et fonctionne avec tout agent de codage qui prend en charge les Agent Skills, des dossiers d’instructions que votre agent charge ; le guide d’installation les liste.',
         more: { label: 'Lire dans les docs comment cela fonctionne.', href: '/docs/#how-it-works' },
       },
       {
@@ -217,7 +221,7 @@ export const fr: Strings = {
         id: 'one-person',
         group: 'method',
         q: 'Carried-context development est-il fait pour un spike d’une seule personne ?',
-        a: 'Pas vraiment. La méthode paie quand plusieurs ingénieurs partagent des semaines de travail sur une architecture convenue et que des spécifications qui divergent coûtent du vrai temps. Pour un spike d’une seule personne, le plan, les spécifications et le tableau sont plus de structure que le travail n’en demande. Elle convient particulièrement bien aux équipes d’entreprise, où les règles de gouvernance, les normes d’ingénierie et le contexte de l’entreprise font partie de la vérité de référence et où plusieurs équipes construisent sur une même architecture. Utilisez-la quand une équipe confie du travail à des agents de codage et a besoin que chacun parte des mêmes décisions.',
+        a: 'Pas vraiment. La méthode paie quand plusieurs ingénieurs partagent des semaines de travail sur une architecture convenue et que des spécifications qui divergent coûtent du vrai temps. Pour un spike d’une seule personne, le plan, les spécifications et le tableau sont plus de structure que le travail n’en demande. Elle convient aux équipes où les règles de gouvernance, les normes d’ingénierie et le contexte de l’entreprise font partie de la vérité de référence, et où plus d’un ingénieur construit sur une même architecture. Utilisez-la quand une équipe confie du travail à des agents de codage et a besoin que chacun parte des mêmes décisions.',
       },
       {
         id: 'midway',
@@ -273,11 +277,11 @@ export const fr: Strings = {
         /** The literal text --apply is set in a monospace face wherever it appears. */
         list: [
           'Il n’écrit aucun code d’application.',
-          'L’agent vous montre un essai à blanc de chaque écriture sur GitHub et demande avant la vraie ; vous ne tapez jamais de commande.',
+          'L’agent vous montre un essai à blanc de chaque écriture sur GitHub et demande avant la vraie. Vous installez, répondez à l’entretien et approuvez ; l’agent exécute les commandes.',
           'Il ne supprime jamais de tickets, d’étiquettes, de projets ni de dépôts.',
-          'La comparaison de mise à jour s’exécute sur votre machine. Pas de réseau, pas de jeton, pas d’appel à un modèle.',
+          'Les scripts de comparaison de mise à jour s’exécutent sur votre machine : pas de réseau, pas de jeton et pas d’appel à un modèle de leur part. La lecture faite par votre agent utilise toujours son modèle.',
           'Une mise à jour vérifie le travail qu’elle peut observer et signale ce qu’elle n’a pas pu observer. Elle ne prétend pas trouver chaque élément concerné.',
-          'Les documents confidentiels restent sur votre machine, sauf si vous dites que tout le monde peut les voir.',
+          'Ce qui atteint le dépôt d’ingénierie, c’est ce que vous approuvez à la publication. Votre agent de codage lit vos documents dans votre session, selon son traitement habituel des données, pour la planification comme pour les mises à jour.',
           'Les noms, les jours d’absence et l’affectation restent dans un fichier privé, jamais dans le plan.',
           'Si vous arrêtez, vous gardez du Markdown brut et de simples tickets GitHub.',
         ],
@@ -288,6 +292,13 @@ export const fr: Strings = {
         q: 'Sous quelle licence carrydown est-il publié ?',
         a: 'Apache 2.0, pour les skills, les scripts et les modèles. Le dépôt porte la politique de sécurité, le journal des modifications et les réponses aux questions de sécurité courantes des entreprises, chacune étiquetée prise en charge, prise en charge avec prérequis ou prévue.',
         more: { label: 'Ouvrir le dépôt sur GitHub.', href: 'https://github.com/sct-will/carrydown' },
+      },
+      {
+        id: 'help',
+        group: 'carrydown',
+        q: 'Qui maintient carrydown, et où trouver de l’aide ?',
+        a: 'Will Scott, PhD maintient carrydown et ce site. En cas de problème, commencez par le guide de dépannage. S’il ne couvre pas le vôtre, ouvrez un ticket dans le dépôt. Signalez un problème de sécurité en privé, comme le décrit la politique de sécurité du dépôt, et non dans un ticket public.',
+        more: { label: 'Dépannage', href: '/docs/troubleshooting/' },
       },
     ],
   },
@@ -338,7 +349,7 @@ export const fr: Strings = {
     license: 'Open source sous licence Apache 2.0.',
     howHeading: 'Comment ça marche',
     /** The last sentence under How it works; the middle word is the link to the README section. */
-    learnMore: { before: 'En savoir plus ', link: 'ici', after: '.' },
+    learnMore: 'Lire dans les docs comment cela fonctionne.',
     sideCarrydown:
       'carrydown en est l’implémentation open source : deux Agent Skills que vous installez, et un troisième qu’elle génère pour vos ingénieurs.',
     sideParagraphs: [
@@ -364,7 +375,7 @@ export const fr: Strings = {
     carrydown: {
       heading: 'Essayez-le',
       intro:
-        'carrydown est l’implémentation de référence open source de carried-context development : deux Agent Skills que vous installez, un troisième qu’elle génère pour vos ingénieurs, et les contrôles qui valident chaque citation. Elle est distribuée sous licence Apache 2.0 et fonctionne avec l’agent de codage que votre équipe utilise déjà.',
+        'carrydown est l’implémentation de référence open source de carried-context development : deux Agent Skills que vous installez, un troisième qu’elle génère pour vos ingénieurs, et les contrôles qui valident chaque citation. Elle est distribuée sous licence Apache 2.0 et fonctionne avec tout agent de codage qui prend en charge les Agent Skills, des dossiers d’instructions que votre agent charge ; le guide d’installation les liste.',
       tiles: [
         {
           step: 'Étape 1',
@@ -406,7 +417,7 @@ export const fr: Strings = {
           say: en.home.carrydown.steps[3].say,
         },
       ],
-      reviewNote: 'Les parties prenantes, les responsables de projet et les responsables d’ingénierie assistent à chaque jalon et décident de la réussite ou de l’échec. La revue humaine fait explicitement partie de la méthode.',
+      reviewNote: 'Les parties prenantes assistent à chaque jalon et décident de la réussite ou de l’échec ; le responsable du plan tient le plan à jour. La revue humaine fait explicitement partie de la méthode.',
     },
     /** The What you get section: the outputs, summarized from the README's list. */
     whatYouGet: {
