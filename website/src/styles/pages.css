@@ -430,6 +430,19 @@
   column-gap: 48px;
   row-gap: 30px;
   align-items: start;
+  grid-template-areas:
+    'text actions'
+    'callout actions';
+}
+/* The callout sits under the text, beside the panel, so no gap opens when the panel is the taller. */
+.site .sample-text {
+  grid-area: text;
+}
+.site .sample-actions {
+  grid-area: actions;
+}
+.site .sample-callout {
+  grid-area: callout;
 }
 .site .sample-lede {
   max-width: none;
@@ -504,7 +517,7 @@
   gap: 12px;
   width: fit-content;
   max-width: 100%;
-  margin: 48px 0 0;
+  margin: 18px 0 0;
   padding: 12px 18px 12px 14px;
   border-inline-start: 4px solid var(--amber-stroke);
   background: var(--bone);
@@ -1067,6 +1080,10 @@
 @media (max-width: 899.98px) {
   .site .sample-head {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'text'
+      'actions'
+      'callout';
   }
   .site .st,
   .site .st--change {
