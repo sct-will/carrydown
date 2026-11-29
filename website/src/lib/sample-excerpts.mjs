@@ -184,19 +184,22 @@ export const change = {
     { id: 'WI-04', name: 'Approver inbox and decisions' },
   ],
   /** The last link of the chain: lines of the engineer's agent's plan in the recorded run, which read
-   * the released context. They cite section 3.5 and its reminder rule; "…" marks a cut. */
+   * the released context. They cite section 3.5 and its reminder rule; a "…" line marks the lines cut
+   * between them. Backticks and double asterisks are the reply's Markdown, set as code and bold. */
   agent: [
-    'WI-03 Approval routing engine: plan only, no code written.',
-    'What the approved context requires (section 3.5, Routing)',
-    '- Rule 3: "A reminder goes to the current approver after 3 business days without a decision. …',
-    'Stopping here, before any implementation.',
+    'Plan for WI-03, Approval routing engine',
+    '…',
+    "- Reminder after **3 business days**, escalation after 5 (section 3.5 rule 3). The approved context settles the conflict with the business analyst's 2 days: use 3.",
+    '…',
+    'I have stopped here. No implementation.',
   ],
 };
 
-/** The recorded run of 28 November 2026: one coding agent ran the trial below by the no-install route.
- * Every line the page quotes from it is verbatim in this fixture, and tests/sample-excerpts.mjs checks
- * it there. */
-export const recordedRun = 'website/tests/fixtures/recorded-run-2026-11-28.md';
+/** The recorded run b of 28 November 2026: one coding agent ran the trial below with exactly its four
+ * steps and no other guidance. Every line the page quotes from it is verbatim in this fixture, and
+ * tests/sample-excerpts.mjs checks it there. The first run of that day, which received added guidance,
+ * stays in tests/fixtures/recorded-run-2026-11-28.md as evidence and is no longer quoted. */
+export const recordedRun = 'website/tests/fixtures/recorded-run-2026-11-28-b.md';
 
 /** The trial: four steps, each a command or a sentence to copy, by the one route the recorded run
  * took. Step 3 loads the engineers' skill by reading it, so nothing is installed; step 4 is the run's
@@ -222,13 +225,14 @@ export const trial = {
     'f"Read {md_rel}. Do not open docs/ground-truth/ or any source."',
   ],
   /** The done state: the evidence for each of the three conditions, from the recorded run. The first is
-   * the check's output above; the other two are lines of the agent's plan reply. "…" marks a cut. */
+   * the check's output above, cut before its third line (baseline:); the other two are lines of the
+   * agent's plan reply. "…" marks a cut. Backticks and double asterisks are the reply's Markdown. */
   conditions: [
-    ['carrydown: approved context for WI-03 is ready', 'Read docs/context/wi-03.md. Do not open docs/ground-truth/ or any source.'],
-    ['- I read docs/context/wi-03.md and docs/spec/m2-route-to-approvers/wi-03-routing-engine.md. I did not open the ground truth or any source.'],
+    ['carrydown: approved context for WI-03 is ready', 'Read docs/context/wi-03.md. Do not open docs/ground-truth/ or any source.', '…'],
+    ['… I read the approved context `docs/context/wi-03.md` and the work item file `docs/spec/m2-route-to-approvers/wi-03-routing-engine.md`. I did not open `docs/ground-truth/` or any source.'],
     [
-      'What the approved context requires (section 3.5, Routing)',
-      '- The three business day rule versus the two-day note: the context\'s conflict resolution says "Reminders. The business analyst note asks for 2 business days (section 6.1 and 6.2 item 6). Section 3.5 says 3. Use 3." So the reminder is due after 3 business days, not 2. …',
+      '- `buildSteps(report, lookups)`: section 3.5 routing. …',
+      "- Reminder after **3 business days**, escalation after 5 (section 3.5 rule 3). The approved context settles the conflict with the business analyst's 2 days: use 3.",
     ],
   ],
   /** The approved context the agent read, linked after the trial. */

@@ -36,9 +36,12 @@ const two = (n: number) => String(n).padStart(2, '0');
 const setupUrl = localePath(locale, '/docs/setup/');
 const troubleshootingUrl = localePath(locale, '/docs/troubleshooting/');
 // Where to look when a trial step does not show its result, one troubleshooting entry per step.
-const stepHelp = ['python-or-git-is-missing', 'the-sample-trial', 'the-agent-does-not-see-the-skills', 'the-sample-trial'].map((a) => `${troubleshootingUrl}#${a}`);
+const stepHelp = ['python-or-git-is-missing', 'the-agent-does-not-find-or-follow-the-skill-file', 'the-agent-does-not-find-or-follow-the-skill-file', 'the-check-prints-an-error'].map((a) => `${troubleshootingUrl}#${a}`);
 // A preview of the run's plan says it is abridged when one of its lines is cut.
 const agentAbridged = change.agent.some((line) => line.includes('…'));
+// A line quoted from the run's reply keeps its Markdown: double asterisks set a run in bold, and
+// SampleText sets the backticked runs in code.
+const bold = (line: string) => line.split('**');
 
 type Block = (typeof tiles)[number]['blocks'][number];
 type Node =
@@ -279,7 +282,9 @@ const [lede, ...body] = (s as Partial<typeof en.sample>).intro ?? en.sample.intr
             <p class="st-label">{s.change.agent.heading}</p>
             <div class="st-agent__plan" lang={enLang}>
               {agentAbridged && <p class="st-x-path">{s.labels.abridged}</p>}
-              {change.agent.map((line) => <p>{line}</p>)}
+              {change.agent.map((line) => (
+                <p>{bold(line).map((part, k) => (k % 2 === 1 ? <strong><SampleText text={part} /></strong> : <SampleText text={part} />))}</p>
+              ))}
             </div>
             <p class="st-status">{s.change.agent.recorded}</p>
             <p class="st-agent__honesty">{s.change.agent.honesty}</p>
@@ -325,7 +330,7 @@ const [lede, ...body] = (s as Partial<typeof en.sample>).intro ?? en.sample.intr
               <li class="run-cond">
                 <span class="run-cond__n" aria-hidden="true">{i + 1}</span>
                 <p class="run-cond__text">{condition}</p>
-                <samp class="run-see__out" lang={enLang}>{trial.conditions[i].map((line, j) => (<>{j > 0 && <br />}{line}</>))}</samp>
+                <samp class="run-see__out" lang={enLang}>{trial.conditions[i].map((line, j) => (<>{j > 0 && <br />}{bold(line).map((part, k) => (k % 2 === 1 ? <strong><SampleText text={part} /></strong> : <SampleText text={part} />))}</>))}</samp>
               </li>
             ))}
           </ol>
@@ -333,6 +338,7 @@ const [lede, ...body] = (s as Partial<typeof en.sample>).intro ?? en.sample.intr
         </div>
         <div class="run-next">
           <p class="run-see__label">{s.trial.next}</p>
+          <p class="run-alt run-next__role">{s.trial.nextRole}</p>
           <div class="actions run-next__actions">
             <a class="btn primary" href={setupUrl}>
               {s.trial.nextInstall}
