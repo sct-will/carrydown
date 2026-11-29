@@ -429,7 +429,7 @@ export const en = {
       /** The word between a title and the path that follows it, where there is one. */
       inWord: 'in',
       items: [
-        { title: 'A plan you review as a page in your web browser', path: '', body: 'Milestones, tracks, owners and dates fitted to your people and time, with a load table and a critical path, and a reason for every milestone. The committed plan, docs/spec/plan.yaml, holds ids and tracks only.' },
+        { title: 'A plan page you review in your web browser', path: '', body: 'Milestones, tracks, owners and dates fitted to your people and time, with a load table and a critical path, and a reason for every milestone. The agent writes it as review/plan-page.html in your private workspace and refreshes it after every change. The plan committed to your repository holds ids and tracks only.' },
         { title: 'The engineer’s AI agent skill', path: '', body: 'Generated from your specifications and committed in your repository. An engineer starts a work item by naming it, for example “Work on [work item ID]”, and the coding agent reads that item’s specification and approved context before it touches code.' },
         { title: 'One specification per work item', path: '', body: 'The smallest piece of work an engineer can finish and show, citing its sections and checked against the plan on every pull request.' },
         { title: 'One approved context per work item', path: 'docs/context/', body: 'The exact source text the item cites and the decisions behind it, approved by you. The only part of your documents that reaches the engineers’ agents.' },

@@ -394,7 +394,7 @@ export const zhCN: Strings = {
       /** The word between a title and the path that follows it, where there is one. */
       inWord: '位于',
       items: [
-        { title: '一份你在网页浏览器中以页面形式审阅的计划', path: '', body: '里程碑、工作线、负责人和日期按你的人员和时间来安排，附带负荷表和关键路径，每个里程碑都写明理由。提交到仓库的计划 docs/spec/plan.yaml 只包含 ID 和工作线。' },
+        { title: '一份你在网页浏览器中审阅的计划页面', path: '', body: '里程碑、工作线、负责人和日期按你的人员和时间来安排，附带负荷表和关键路径，每个里程碑都写明理由。代理把它写成你私有工作区中的 review/plan-page.html，并在每次更改后刷新。提交到仓库的计划只包含 ID 和工作线。' },
         { title: '工程师的 AI 代理 skill', path: '', body: '由你的规格生成并提交到你的仓库。工程师通过点名来开始一个工作项，例如“Work on [work item ID]”，编码代理会先读取该工作项的规格和已批准的上下文。' },
         { title: '每个工作项一份规格', path: '', body: '工程师能够完成并展示的最小工作单元，引用其依据的章节，并在每次拉取请求时对照计划检查。' },
         { title: '每个工作项一份已批准的上下文', path: 'docs/context/', body: '工作项所引用章节的原文和背后的决策，由你批准。这是你的文档中唯一会到达工程师代理的部分。' },
