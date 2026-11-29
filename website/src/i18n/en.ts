@@ -62,6 +62,10 @@ export const en = {
   footer: {
     label: 'Footer',
     copyright: '© 2026-present Will Scott, PhD. Carried-context development. carrydown is Apache 2.0.',
+
+    /** The footer's links to the enterprise security page and the troubleshooting page. */
+    security: 'Security',
+    help: 'Get help',
   },
 
   definition: {
@@ -205,7 +209,7 @@ export const en = {
         id: 'what-is-carrydown',
         group: 'carrydown',
         q: 'What is carrydown and how does it differ from carried-context development?',
-        a: 'Carried-context development is an approach to agentic development. It carries a team’s agreed ground truth down into the plan, every specification, every issue and every coding agent’s instructions, cited by section, and carries it down again when the ground truth changes. carrydown is the reference implementation of that approach: two Agent Skills you install together with one command, a third it generates for your engineers, and the checks that validate every citation. It is open source under Apache 2.0 and works with the coding agent your team already uses. You work with your agent to turn your documents, team availability and deadlines into a connected plan. The agent writes a spec for every work item and creates the GitHub issues and project board once you approve. Each issue links to its spec, which cites the source sections behind the work.',
+        a: 'Carried-context development is an approach to agentic development. It carries a team’s agreed ground truth down into the plan, every specification, every issue and every coding agent’s instructions, cited by section, and carries it down again when the ground truth changes. carrydown is the reference implementation of that approach: two Agent Skills you install together with one command, a third it generates for your engineers, and the checks that validate every citation. It is open source under Apache 2.0 and works with any coding agent that supports Agent Skills, folders of instructions your agent loads; the setup guide lists them. You work with your agent to turn your documents, team availability and deadlines into a connected plan. The agent writes a spec for every work item and creates the GitHub issues and project board once you approve. Each issue links to its spec, which cites the source sections behind the work.',
         more: { label: 'Read how it works in the docs.', href: '/docs/#how-it-works' },
       },
       {
@@ -225,7 +229,7 @@ export const en = {
         id: 'one-person',
         group: 'method',
         q: 'Is carried-context development for a one-person spike?',
-        a: 'Not really. The method pays off when several engineers share weeks of work under an agreed architecture and specs that drift apart cost real time. For a one-person spike the plan, the specs and the board are more structure than the work needs. It is particularly well suited to enterprise teams, where governance rules, engineering standards and company context are part of the ground truth and several teams build on one architecture. Use it when a team hands work to coding agents and needs every one of them to start from the same decisions.',
+        a: 'Not really. The method pays off when several engineers share weeks of work under an agreed architecture and specs that drift apart cost real time. For a one-person spike the plan, the specs and the board are more structure than the work needs. It suits teams where governance rules, engineering standards and company context are part of the ground truth, and where more than one engineer builds on one architecture. Use it when a team hands work to coding agents and needs every one of them to start from the same decisions.',
       },
       {
         id: 'midway',
@@ -281,11 +285,11 @@ export const en = {
         /** The literal text --apply is set in a monospace face wherever it appears. */
         list: [
           'It writes no application code.',
-          'The agent shows you a dry run of every GitHub write and asks before the real one; you never type a command.',
+          'The agent shows you a dry run of every GitHub write and asks before the real one. You install, answer the interview and approve; the agent runs the commands.',
           'It never deletes issues, labels, projects or repositories.',
-          'The update comparison runs on your machine. No network, no token, no model call.',
+          'The update comparison scripts run on your machine: no network, no token and no model call of their own. Your agent’s reading still uses its model.',
           'An update checks the work it can observe and reports what it could not. It does not claim to find every affected item.',
-          'Confidential documents stay on your machine unless you say everyone may see them.',
+          'What reaches the engineering repository is what you approve at release. Your coding agent reads your documents in your session, under its usual data handling, for planning as well as for updates.',
           'Names, days off and allocation stay in a private file, never in the plan.',
           'If you stop, you keep plain Markdown and ordinary GitHub issues.',
         ],
@@ -296,6 +300,13 @@ export const en = {
         q: 'Which license does carrydown use?',
         a: 'Apache 2.0, for the skills, the scripts and the templates. The repository carries the security policy, the changelog and the answers to common enterprise security questions, each labeled supported, supported with prerequisites or planned.',
         more: { label: 'Open the repository on GitHub.', href: 'https://github.com/sct-will/carrydown' },
+      },
+      {
+        id: 'help',
+        group: 'carrydown',
+        q: 'Who maintains carrydown, and where do I get help?',
+        a: 'Will Scott, PhD maintains carrydown and this site. For a problem, start with the troubleshooting guide. If it does not cover yours, open an issue in the repository. Report a security problem privately, as the repository’s security policy describes, not in a public issue.',
+        more: { label: 'Troubleshooting', href: '/docs/troubleshooting/' },
       },
     ],
   },
@@ -348,8 +359,8 @@ export const en = {
     /** A small line under the hero's two actions. */
     license: 'Open source under Apache 2.0.',
     howHeading: 'How it works',
-    /** The last sentence under How it works; the middle word is the link to the README section. */
-    learnMore: { before: 'Learn more ', link: 'here', after: '.' },
+    /** The last sentence under How it works, the whole of it the link to the docs section. */
+    learnMore: 'Read how it works in the docs.',
     /** The line after the definition in the hero's side column. It names the product. */
     sideCarrydown:
       'carrydown is the open source implementation: two Agent Skills you install, and a third it generates for your engineers.',
@@ -376,7 +387,7 @@ export const en = {
     carrydown: {
       heading: 'Try it out',
       intro:
-        'carrydown is the open source reference implementation of carried-context development: two Agent Skills you install, a third it generates for your engineers, and the checks that validate every citation. It is licensed under Apache 2.0 and works with the coding agent your team already uses.',
+        'carrydown is the open source reference implementation of carried-context development: two Agent Skills you install, a third it generates for your engineers, and the checks that validate every citation. It is licensed under Apache 2.0 and works with any coding agent that supports Agent Skills, folders of instructions your agent loads; the setup guide lists them.',
       tiles: [
         {
           step: 'Step 1',
@@ -419,7 +430,7 @@ export const en = {
           say: '“This changed: …”',
         },
       ],
-      reviewNote: 'Stakeholders, project owners and engineering managers watch each milestone and decide pass or fail. Human-in-the-loop review is explicitly part of the method.',
+      reviewNote: 'Stakeholders watch each milestone and decide pass or fail; the plan owner keeps the plan current. Human-in-the-loop review is explicitly part of the method.',
     },
     /** The What you get section: the outputs, summarized from the README's list. */
     whatYouGet: {

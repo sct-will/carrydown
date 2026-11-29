@@ -56,6 +56,10 @@ export const es: Strings = {
   footer: {
     label: 'Pie de página',
     copyright: en.footer.copyright,
+
+    /** The footer's links to the enterprise security page and the troubleshooting page. */
+    security: 'Seguridad',
+    help: 'Obtener ayuda',
   },
 
   definition: {
@@ -197,7 +201,7 @@ export const es: Strings = {
         id: 'what-is-carrydown',
         group: 'carrydown',
         q: '¿Qué es carrydown y en qué se diferencia de carried-context development?',
-        a: 'Carried-context development es un enfoque de desarrollo con agentes. Carried-context development lleva la verdad de referencia acordada por un equipo hasta el plan, cada especificación, cada incidencia y las instrucciones de cada agente de programación, citada por sección, y la lleva de nuevo cuando cambia. carrydown es la implementación de referencia: dos Agent Skills que usted instala juntos con un solo comando, un tercero que genera para sus ingenieros y las comprobaciones que validan cada cita. Es de código abierto bajo Apache 2.0 y funciona con el agente de programación que su equipo ya usa.',
+        a: 'Carried-context development es un enfoque de desarrollo con agentes. Carried-context development lleva la verdad de referencia acordada por un equipo hasta el plan, cada especificación, cada incidencia y las instrucciones de cada agente de programación, citada por sección, y la lleva de nuevo cuando cambia. carrydown es la implementación de referencia: dos Agent Skills que usted instala juntos con un solo comando, un tercero que genera para sus ingenieros y las comprobaciones que validan cada cita. Es de código abierto bajo Apache 2.0 y funciona con cualquier agente de programación que admita Agent Skills, carpetas de instrucciones que su agente carga; la guía de instalación los enumera.',
         more: { label: 'Leer en la documentación cómo funciona.', href: '/docs/#how-it-works' },
       },
       {
@@ -217,7 +221,7 @@ export const es: Strings = {
         id: 'one-person',
         group: 'method',
         q: '¿Es carried-context development para un spike de una sola persona?',
-        a: 'No mucho. El método compensa cuando varios ingenieros comparten semanas de trabajo bajo una arquitectura acordada y las especificaciones que se separan cuestan tiempo real. Para un spike de una sola persona, el plan, las especificaciones y el tablero son más estructura de la que el trabajo necesita. Es especialmente adecuado para equipos de empresa, donde las reglas de gobernanza, los estándares de ingeniería y el contexto de la compañía forman parte de la verdad de referencia y varios equipos construyen sobre una misma arquitectura. Úselo cuando un equipo entrega trabajo a agentes de programación y necesita que todos partan de las mismas decisiones.',
+        a: 'No mucho. El método compensa cuando varios ingenieros comparten semanas de trabajo bajo una arquitectura acordada y las especificaciones que se separan cuestan tiempo real. Para un spike de una sola persona, el plan, las especificaciones y el tablero son más estructura de la que el trabajo necesita. Es adecuado para equipos donde las reglas de gobernanza, los estándares de ingeniería y el contexto de la compañía forman parte de la verdad de referencia, y donde más de un ingeniero construye sobre una misma arquitectura. Úselo cuando un equipo entrega trabajo a agentes de programación y necesita que todos partan de las mismas decisiones.',
       },
       {
         id: 'midway',
@@ -273,11 +277,11 @@ export const es: Strings = {
         /** The literal text --apply is set in a monospace face wherever it appears. */
         list: [
           'No escribe código de aplicación.',
-          'El agente le muestra un ensayo de cada escritura en GitHub y pregunta antes de la real; usted nunca escribe un comando.',
+          'El agente le muestra un ensayo de cada escritura en GitHub y pregunta antes de la real. Usted instala, responde a la entrevista y aprueba; el agente ejecuta los comandos.',
           'Nunca borra incidencias, etiquetas, proyectos ni repositorios.',
-          'La comparación de actualización se ejecuta en su equipo. Sin red, sin token, sin llamada a un modelo.',
+          'Los scripts de comparación de actualización se ejecutan en su equipo: sin red, sin token y sin llamada propia a un modelo. La lectura de su agente sigue usando su modelo.',
           'Una actualización revisa el trabajo que puede observar e informa de lo que no pudo observar. No afirma encontrar cada elemento afectado.',
-          'Los documentos confidenciales permanecen en su equipo salvo que usted diga que todos pueden verlos.',
+          'Lo que llega al repositorio de ingeniería es lo que usted aprueba en la publicación. Su agente de programación lee sus documentos en su sesión, con su tratamiento habitual de los datos, tanto para la planificación como para las actualizaciones.',
           'Los nombres, los días libres y la asignación quedan en un archivo privado, nunca en el plan.',
           'Si lo deja, conserva Markdown simple e incidencias normales de GitHub.',
         ],
@@ -288,6 +292,13 @@ export const es: Strings = {
         q: '¿Qué licencia usa carrydown?',
         a: 'Apache 2.0, para los skills, los scripts y las plantillas. El repositorio contiene la política de seguridad, el registro de cambios y las respuestas a las preguntas de seguridad habituales de las empresas, cada una etiquetada como admitida, admitida con requisitos previos o prevista.',
         more: { label: 'Abrir el repositorio en GitHub.', href: 'https://github.com/sct-will/carrydown' },
+      },
+      {
+        id: 'help',
+        group: 'carrydown',
+        q: '¿Quién mantiene carrydown y dónde consigo ayuda?',
+        a: 'Will Scott, PhD mantiene carrydown y este sitio. Ante un problema, empiece por la guía de solución de problemas. Si no cubre el suyo, abra una incidencia en el repositorio. Informe de un problema de seguridad en privado, como describe la política de seguridad del repositorio, no en una incidencia pública.',
+        more: { label: 'Solución de problemas', href: '/docs/troubleshooting/' },
       },
     ],
   },
@@ -338,7 +349,7 @@ export const es: Strings = {
     license: 'Código abierto bajo Apache 2.0.',
     howHeading: 'Cómo funciona',
     /** The last sentence under How it works; the middle word is the link to the README section. */
-    learnMore: { before: 'Más información ', link: 'aquí', after: '.' },
+    learnMore: 'Leer en la documentación cómo funciona.',
     sideCarrydown:
       'carrydown es la implementación de código abierto: dos Agent Skills que usted instala y un tercero que genera para sus ingenieros.',
     sideParagraphs: [
@@ -364,7 +375,7 @@ export const es: Strings = {
     carrydown: {
       heading: 'Pruébelo',
       intro:
-        'carrydown es la implementación de referencia de código abierto de carried-context development: dos Agent Skills que usted instala, un tercero que genera para sus ingenieros y las comprobaciones que validan cada cita. Tiene licencia Apache 2.0 y funciona con el agente de programación que su equipo ya usa.',
+        'carrydown es la implementación de referencia de código abierto de carried-context development: dos Agent Skills que usted instala, un tercero que genera para sus ingenieros y las comprobaciones que validan cada cita. Tiene licencia Apache 2.0 y funciona con cualquier agente de programación que admita Agent Skills, carpetas de instrucciones que su agente carga; la guía de instalación los enumera.',
       tiles: [
         {
           step: 'Paso 1',
@@ -406,7 +417,7 @@ export const es: Strings = {
           say: en.home.carrydown.steps[3].say,
         },
       ],
-      reviewNote: 'Las partes interesadas, los responsables del proyecto y los responsables de ingeniería ven cada hito y deciden si se supera o no. La revisión humana es explícitamente parte del método.',
+      reviewNote: 'Las partes interesadas ven cada hito y deciden si se supera o no; el responsable del plan mantiene el plan al día. La revisión humana es explícitamente parte del método.',
     },
     /** The What you get section: the outputs, summarized from the README's list. */
     whatYouGet: {

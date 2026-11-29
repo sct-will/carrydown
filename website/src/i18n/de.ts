@@ -56,6 +56,10 @@ export const de: Strings = {
   footer: {
     label: 'Fußbereich',
     copyright: en.footer.copyright,
+
+    /** The footer's links to the enterprise security page and the troubleshooting page. */
+    security: 'Sicherheit',
+    help: 'Hilfe erhalten',
   },
 
   definition: {
@@ -197,7 +201,7 @@ export const de: Strings = {
         id: 'what-is-carrydown',
         group: 'carrydown',
         q: 'Was ist carrydown, und was unterscheidet es von carried-context development?',
-        a: 'Carried-context development ist ein Ansatz für agentische Entwicklung. Carried-context development trägt die vereinbarte Faktengrundlage eines Teams hinunter in den Plan, in jede Spezifikation, jedes Issue und die Anweisungen jedes Coding-Agenten, mit Abschnittsangabe, und trägt sie erneut hinunter, wenn sich die Faktengrundlage ändert. carrydown ist die Referenzimplementierung: zwei Agent Skills, die Sie zusammen mit einem Befehl installieren, ein dritter, den sie für Ihre Entwickler generiert, und die Prüfungen, die jeden Beleg validieren. Sie ist Open Source unter Apache 2.0 und arbeitet mit dem Coding-Agenten, den Ihr Team bereits nutzt.',
+        a: 'Carried-context development ist ein Ansatz für agentische Entwicklung. Carried-context development trägt die vereinbarte Faktengrundlage eines Teams hinunter in den Plan, in jede Spezifikation, jedes Issue und die Anweisungen jedes Coding-Agenten, mit Abschnittsangabe, und trägt sie erneut hinunter, wenn sich die Faktengrundlage ändert. carrydown ist die Referenzimplementierung: zwei Agent Skills, die Sie zusammen mit einem Befehl installieren, ein dritter, den sie für Ihre Entwickler generiert, und die Prüfungen, die jeden Beleg validieren. Sie ist Open Source unter Apache 2.0 und arbeitet mit jedem Coding-Agenten, der Agent Skills unterstützt, Ordner mit Anweisungen, die Ihr Agent lädt; die Einrichtungsanleitung listet sie auf.',
         more: { label: 'In der Doku lesen, wie es funktioniert.', href: '/docs/#how-it-works' },
       },
       {
@@ -217,7 +221,7 @@ export const de: Strings = {
         id: 'one-person',
         group: 'method',
         q: 'Ist carried-context development für einen Ein-Personen-Spike gedacht?',
-        a: 'Eher nicht. Die Methode lohnt sich, wenn mehrere Entwickler über Wochen an einer vereinbarten Architektur arbeiten und auseinanderdriftende Spezifikationen echte Zeit kosten. Für einen Ein-Personen-Spike sind Plan, Spezifikationen und Board mehr Struktur, als die Arbeit braucht. Besonders gut passt sie zu Unternehmensteams, bei denen Governance-Regeln, Entwicklungsstandards und Unternehmenskontext Teil der Faktengrundlage sind und mehrere Teams auf einer Architektur aufbauen. Nutzen Sie sie, wenn ein Team Arbeit an Coding-Agenten übergibt und jeder davon von denselben Entscheidungen ausgehen muss.',
+        a: 'Eher nicht. Die Methode lohnt sich, wenn mehrere Entwickler über Wochen an einer vereinbarten Architektur arbeiten und auseinanderdriftende Spezifikationen echte Zeit kosten. Für einen Ein-Personen-Spike sind Plan, Spezifikationen und Board mehr Struktur, als die Arbeit braucht. Sie passt zu Teams, bei denen Governance-Regeln, Entwicklungsstandards und Unternehmenskontext Teil der Faktengrundlage sind und mehr als ein Entwickler auf einer Architektur aufbaut. Nutzen Sie sie, wenn ein Team Arbeit an Coding-Agenten übergibt und jeder davon von denselben Entscheidungen ausgehen muss.',
       },
       {
         id: 'midway',
@@ -273,11 +277,11 @@ export const de: Strings = {
         /** The literal text --apply is set in a monospace face wherever it appears. */
         list: [
           'Es schreibt keinen Anwendungscode.',
-          'Der Agent zeigt Ihnen für jeden Schreibzugriff auf GitHub einen Probelauf und fragt vor dem echten; Sie tippen nie einen Befehl.',
+          'Der Agent zeigt Ihnen für jeden Schreibzugriff auf GitHub einen Probelauf und fragt vor dem echten. Sie installieren, beantworten das Interview und geben frei; der Agent führt die Befehle aus.',
           'Es löscht nie Issues, Labels, Projekte oder Repositories.',
-          'Der Aktualisierungsvergleich läuft auf Ihrem Rechner. Kein Netzwerk, kein Token, kein Modellaufruf.',
+          'Die Skripte für den Aktualisierungsvergleich laufen auf Ihrem Rechner: kein Netzwerk, kein Token und kein eigener Modellaufruf. Das Lesen Ihres Agenten nutzt weiterhin sein Modell.',
           'Eine Aktualisierung prüft die Arbeit, die sie beobachten kann, und meldet, was sie nicht beobachten konnte. Sie behauptet nicht, jedes betroffene Element zu finden.',
-          'Vertrauliche Dokumente bleiben auf Ihrem Rechner, es sei denn, Sie sagen, dass alle sie sehen dürfen.',
+          'Was das Engineering-Repository erreicht, ist das, was Sie bei der Veröffentlichung freigeben. Ihr Coding-Agent liest Ihre Dokumente in Ihrer Sitzung, nach seinem üblichen Umgang mit Daten, bei der Planung ebenso wie bei Aktualisierungen.',
           'Namen, freie Tage und Zuteilung bleiben in einer privaten Datei, nie im Plan.',
           'Wenn Sie aufhören, behalten Sie reines Markdown und gewöhnliche GitHub-Issues.',
         ],
@@ -288,6 +292,13 @@ export const de: Strings = {
         q: 'Welche Lizenz hat carrydown?',
         a: 'Apache 2.0, für die Skills, die Skripte und die Vorlagen. Das Repository enthält die Sicherheitsrichtlinie, das Änderungsprotokoll und die Antworten auf häufige Sicherheitsfragen von Unternehmen, jede mit dem Vermerk unterstützt, unterstützt mit Voraussetzungen oder geplant.',
         more: { label: 'Das Repository auf GitHub öffnen.', href: 'https://github.com/sct-will/carrydown' },
+      },
+      {
+        id: 'help',
+        group: 'carrydown',
+        q: 'Wer pflegt carrydown, und wo bekomme ich Hilfe?',
+        a: 'Will Scott, PhD pflegt carrydown und diese Website. Bei einem Problem beginnen Sie mit der Anleitung zur Fehlerbehebung. Wenn sie Ihr Problem nicht abdeckt, eröffnen Sie ein Issue im Repository. Melden Sie ein Sicherheitsproblem vertraulich, wie es die Sicherheitsrichtlinie des Repositorys beschreibt, nicht in einem öffentlichen Issue.',
+        more: { label: 'Fehlerbehebung', href: '/docs/troubleshooting/' },
       },
     ],
   },
@@ -338,7 +349,7 @@ export const de: Strings = {
     license: 'Open Source unter Apache 2.0.',
     howHeading: 'So funktioniert es',
     /** The last sentence under How it works; the middle word is the link to the README section. */
-    learnMore: { before: 'Mehr dazu ', link: 'hier', after: '.' },
+    learnMore: 'In der Doku lesen, wie es funktioniert.',
     sideCarrydown:
       'carrydown ist die Open-Source-Implementierung: zwei Agent Skills, die Sie installieren, und ein dritter, den sie für Ihre Entwickler generiert.',
     sideParagraphs: [
@@ -364,7 +375,7 @@ export const de: Strings = {
     carrydown: {
       heading: 'Probieren Sie es aus',
       intro:
-        'carrydown ist die Open-Source-Referenzimplementierung von carried-context development: zwei Agent Skills, die Sie installieren, ein dritter, den sie für Ihre Entwickler generiert, und die Prüfungen, die jeden Beleg validieren. Sie steht unter der Apache-2.0-Lizenz und arbeitet mit dem Coding-Agenten, den Ihr Team bereits nutzt.',
+        'carrydown ist die Open-Source-Referenzimplementierung von carried-context development: zwei Agent Skills, die Sie installieren, ein dritter, den sie für Ihre Entwickler generiert, und die Prüfungen, die jeden Beleg validieren. Sie steht unter der Apache-2.0-Lizenz und arbeitet mit jedem Coding-Agenten, der Agent Skills unterstützt, Ordner mit Anweisungen, die Ihr Agent lädt; die Einrichtungsanleitung listet sie auf.',
       tiles: [
         {
           step: 'Schritt 1',
@@ -406,7 +417,7 @@ export const de: Strings = {
           say: en.home.carrydown.steps[3].say,
         },
       ],
-      reviewNote: 'Stakeholder, Projektverantwortliche und Engineering-Manager sehen sich jeden Meilenstein an und entscheiden über bestanden oder nicht bestanden. Die Prüfung durch Menschen ist ausdrücklich Teil der Methode.',
+      reviewNote: 'Die Stakeholder sehen sich jeden Meilenstein an und entscheiden über bestanden oder nicht bestanden; der Plan-Verantwortliche hält den Plan aktuell. Die Prüfung durch Menschen ist ausdrücklich Teil der Methode.',
     },
     /** The What you get section: the outputs, summarized from the README's list. */
     whatYouGet: {

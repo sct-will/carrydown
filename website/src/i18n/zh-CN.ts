@@ -56,6 +56,10 @@ export const zhCN: Strings = {
   footer: {
     label: '页脚',
     copyright: en.footer.copyright,
+
+    /** The footer's links to the enterprise security page and the troubleshooting page. */
+    security: '安全',
+    help: '获取帮助',
   },
 
   definition: {
@@ -178,7 +182,7 @@ export const zhCN: Strings = {
         id: 'what-is-carrydown',
         group: 'carrydown',
         q: '什么是 carrydown？它与 carried-context development 有什么不同？',
-        a: 'Carried-context development 是一种智能体开发方法。Carried-context development 把团队商定的基准事实向下传递到计划、每一份规格、每一个 issue 和每个编码代理的指令中，并按章节引用，当基准事实变化时再次向下传递。carrydown 是参考实现：你用一条命令一起安装的两个 Agent Skills，它为你的工程师生成的第三个，以及验证每一处引用的检查。它以 Apache 2.0 开源，可与你的团队已经在用的编码代理配合使用。',
+        a: 'Carried-context development 是一种智能体开发方法。Carried-context development 把团队商定的基准事实向下传递到计划、每一份规格、每一个 issue 和每个编码代理的指令中，并按章节引用，当基准事实变化时再次向下传递。carrydown 是参考实现：你用一条命令一起安装的两个 Agent Skills，它为你的工程师生成的第三个，以及验证每一处引用的检查。它以 Apache 2.0 开源，可与任何支持 Agent Skills（代理加载的指令文件夹）的编码代理配合使用；设置指南列出了这些代理。',
         more: { label: '在文档中阅读它如何工作。', href: '/docs/#how-it-works' },
       },
       {
@@ -198,7 +202,7 @@ export const zhCN: Strings = {
         id: 'one-person',
         group: 'method',
         q: 'Carried-context development 适合一个人做的 spike 吗？',
-        a: '不太适合。当多名工程师在商定的架构下共同承担数周的工作，而规格的偏离会真正耗费时间时，这个方法才划算。对于一个人做的 spike，计划、规格和看板的结构超出了工作的需要。它特别适合企业团队，那里的治理规则、工程标准和公司背景是基准事实的一部分，多个团队在同一个架构上构建。当团队把工作交给编码代理，并且需要每一个代理都从同样的决定出发时，再使用它。',
+        a: '不太适合。当多名工程师在商定的架构下共同承担数周的工作，而规格的偏离会真正耗费时间时，这个方法才划算。对于一个人做的 spike，计划、规格和看板的结构超出了工作的需要。它适合这样的团队：治理规则、工程标准和公司背景是基准事实的一部分，并且不止一名工程师在同一个架构上构建。当团队把工作交给编码代理，并且需要每一个代理都从同样的决定出发时，再使用它。',
       },
       {
         id: 'midway',
@@ -254,11 +258,11 @@ export const zhCN: Strings = {
         /** The literal text --apply is set in a monospace face wherever it appears. */
         list: [
           '它不编写应用程序代码。',
-          '代理会为每一次对 GitHub 的写入先展示试运行，并在真正写入前询问你；你从不需要输入命令。',
+          '代理会为每一次对 GitHub 的写入先展示试运行，并在真正写入前询问你。你负责安装、回答访谈并批准；命令由代理运行。',
           '它从不删除 issue、标签、项目或仓库。',
-          '更新比较在你的机器上运行。没有网络，没有令牌，也不调用模型。',
+          '更新比较脚本在你的机器上运行：脚本本身不使用网络、不使用令牌，也不调用模型。你的代理在阅读时仍会使用它的模型。',
           '更新会检查它能够观察到的工作，并报告无法观察到的部分。它不声称能找到每一个受影响的项目。',
-          '机密文档留在你的机器上，除非你说明所有人都可以查看。',
+          '进入工程仓库的，是你在发布时批准的内容。你的编码代理在你的会话中按其通常的数据处理方式读取你的文档，规划时和更新时都是如此。',
           '姓名、休假日和分配情况保存在私有文件中，绝不写入计划。',
           '如果你不再使用，仍然保留纯 Markdown 和普通的 GitHub issue。',
         ],
@@ -269,6 +273,13 @@ export const zhCN: Strings = {
         q: 'carrydown 采用什么许可证？',
         a: 'Apache 2.0，涵盖 skill、脚本和模板。仓库中有安全策略、更新日志，以及对企业常见安全问题的解答，每条解答都标注为已支持、有前提条件地支持或计划中。',
         more: { label: '在 GitHub 上打开仓库。', href: 'https://github.com/sct-will/carrydown' },
+      },
+      {
+        id: 'help',
+        group: 'carrydown',
+        q: '谁在维护 carrydown，我在哪里获得帮助？',
+        a: 'Will Scott, PhD 维护 carrydown 和本网站。遇到问题时，请先查看故障排除指南。如果其中没有涵盖你的问题，请在仓库中创建 issue。安全问题请按照仓库安全策略中的说明私下报告，不要发在公开的 issue 中。',
+        more: { label: '故障排除', href: '/docs/troubleshooting/' },
       },
     ],
   },
@@ -316,7 +327,7 @@ export const zhCN: Strings = {
     license: '以 Apache 2.0 开源。',
     howHeading: '工作原理',
     /** The last sentence under How it works; the middle word is the link to the README section. */
-    learnMore: { before: '更多信息请看', link: '这里', after: '。' },
+    learnMore: '在文档中阅读它如何工作。',
     sideCarrydown:
       'carrydown 是开源实现：你安装的两个 Agent Skills，以及它为你的工程师生成的第三个。',
     sideParagraphs: [
@@ -342,7 +353,7 @@ export const zhCN: Strings = {
     carrydown: {
       heading: '试一试',
       intro:
-        'carrydown 是 carried-context development 的开源参考实现：你安装的两个 Agent Skills，它为你的工程师生成的第三个，以及验证每一处引用的检查。它采用 Apache 2.0 许可，可与你的团队已经在用的编码代理配合使用。',
+        'carrydown 是 carried-context development 的开源参考实现：你安装的两个 Agent Skills，它为你的工程师生成的第三个，以及验证每一处引用的检查。它采用 Apache 2.0 许可，可与任何支持 Agent Skills（代理加载的指令文件夹）的编码代理配合使用；设置指南列出了这些代理。',
       tiles: [
         {
           step: '第 1 步',
@@ -384,7 +395,7 @@ export const zhCN: Strings = {
           say: en.home.carrydown.steps[3].say,
         },
       ],
-      reviewNote: '利益相关方、项目负责人和工程经理观看每个里程碑并决定通过与否。人工审核是这一方法明确的一部分。',
+      reviewNote: '利益相关方观看每个里程碑并决定通过与否；计划负责人让计划保持最新。人工审核是这一方法明确的一部分。',
     },
     /** The What you get section: the outputs, summarized from the README's list. */
     whatYouGet: {
