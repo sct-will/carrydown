@@ -457,13 +457,13 @@ export const en = {
       {
         before: 'You can inspect this ',
         link: 'fictional expense-approvals project',
-        href: 'https://github.com/sct-will/carrydown/tree/main/sample/expense-approvals',
-        after: ' before installing anything. The company, team and dates are invented. In the sample, employees submit expense reports with receipts. Approval follows spending limits and reporting lines, with no self-approval and delegates for absent approvers. The service sends notifications, keeps an uneditable audit trail for seven years and exports approved expenses to finance each night.',
+        href: 'https://github.com/sct-will/carrydown-sample',
+        after: ', planned with carrydown, before installing anything. The company, team and dates are invented. In the sample, employees submit expense reports with receipts. Approval follows spending limits and reporting lines, with no self-approval and delegates for absent approvers. The service sends notifications, keeps an uneditable audit trail for seven years and exports approved expenses to finance each night.',
       },
       {
         before: 'In this example, the ground truth source context is one ',
         link: 'architecture document',
-        href: 'https://github.com/sct-will/carrydown/blob/main/sample/expense-approvals/ground-truth/architecture.md',
+        href: 'https://github.com/sct-will/carrydown-sample/blob/main/ground-truth/architecture.md',
         after: ' of about 3,000 words. It includes requirements, design, company rules and their owners, user findings, interfaces and risks.',
       },
     ] as Array<string | { before: string; link: string; href: string; after: string }>,
@@ -472,7 +472,7 @@ export const en = {
     install: 'Install carrydown',
     installNote: 'Two skills, one command, then your own project documents to have your agent create the plan and specifications for you to review.',
     run: 'Run the sample with your coding agent',
-    runNote: 'Your coding agent uses the generated project skill to read the approved specs and cited source sections, then proposes an implementation plan before writing code. No GitHub account or token needed.',
+    runNote: 'Your coding agent uses the engineers’ skill carrydown generated, a folder of instructions it reads, to read the approved specs and their approved context, the cited source sections approved for engineers, then proposes an implementation plan before writing code. No GitHub account or token needed.',
     /** The one line above the list, beside the generated mark. */
     callout: 'The six artifacts below are real output from an AI agent for the sample project.',
     /** Hidden text after each link that opens in a new tab, read by a screen reader. */
@@ -507,6 +507,7 @@ export const en = {
           'Each milestone has a one-sentence gate the owner can hold it to, and a joint demonstration of what each engineer shows.',
           'A written reason for every milestone. Routing and the inbox are two halves of one capability, so they share a milestone.',
           'People appear as ids and tracks only. Full names, skills and days off are in people.yaml, which a real project keeps private.',
+          'The plan page links the second-pass review report the agent wrote after planning, the record it uses for repairs. In the sample, no repair changed a released specification.',
         ],
       },
       {
@@ -528,14 +529,14 @@ export const en = {
         what: 'With the decisions that settle conflicts between sources and what the text may be used for. A check verifies it before the agent plans.',
         note: '',
         notice: [
-          'Only the four sections WI-03 cites are here. Nothing else from the document.',
+          'Only the four sections WI-03 cites are here: the three in its header and 6.2 from its references. Nothing else from the document.',
           'A conflict and its settlement. Finance asked for 2 days, the document says 3, and the agent reads “use 3” instead of guessing.',
           'What the text may be used for: code and tests, not issue text.',
         ],
       },
       {
         key: 'skill',
-        title: 'View the agent skill that was generated',
+        title: 'View the engineers’ skill that was generated',
         value: 'Enables your engineers to start a work item with one sentence: a skill generated from your specifications and committed in your repository.',
         what: 'Installed once. “Work on WI-03” makes the coding agent check and read that item’s approved context and specification before touching code.',
         note: '',
@@ -593,13 +594,13 @@ export const en = {
         'Added acceptance criterion (summary; wording not printed)',
       ],
       /** The line under the preview. */
-      status: 'Recorded local exercise · Accepted drafts awaiting release',
+      status: 'Recorded local exercise · Accepted drafts awaiting the owner’s release, the approval of exactly what the engineers see',
       /** The last part of the preview: the engineer's agent acting on the released context, from the
        * recorded run, and the sentence that keeps the accepted drafts' stopping point honest. */
       agent: {
-        heading: 'What the engineer’s agent then does',
+        heading: 'What the engineer’s agent does with the current released context',
         recorded: 'Recorded 28 November 2026 with one coding agent, from the released context.',
-        honesty: 'The accepted drafts above await release; once released, the same path carries the new rule to the agent.',
+        honesty: 'The accepted drafts above await the owner’s release; once released, the same path carries the new rule to the agent.',
       },
     },
     /** The trial, a pine band at the end of the page: the one route the recorded run took. */
@@ -607,7 +608,7 @@ export const en = {
       heading: 'Run the sample with your coding agent',
       intro:
         'Git, Python 3.9 or later, a coding agent that reads files and runs commands, and network access for the first check. No Node.js, no GitHub account and no token.',
-      lead: 'Nothing to install: your agent reads the engineers’ skill from the sample. The last line tells the agent to stop before any implementation.',
+      lead: 'Nothing to install: your agent reads the engineers’ skill from the sample. It runs the skill carrydown generated for the engineers, not the owner’s planning and publishing skills. The last line tells the agent to stop before any implementation. The sample holds planning artifacts, not application code, so the plan may open by noting that WI-01 has not landed. That is consistent with a successful trial.',
       /** The four steps, in order. `copyLabel` is the accessible name of the step's Copy button and
        * names what it copies; `expect` is the result to look for; `help` is the link to the
        * troubleshooting entry for when it does not appear. The commands and the quoted output are in
@@ -629,9 +630,11 @@ export const en = {
       /** The done state: the three conditions, each over its evidence from the recorded run. */
       done: 'When it worked',
       conditions: ['The check passed.', 'The agent read the approved context, not the sources.', 'The plan cites section 3.5 and the reminder rule.'],
-      doneNote: 'Quoted from the recorded run of 28 November 2026 with one coding agent; “…” marks a cut. Your agent’s wording will differ.',
+      doneNote: 'Quoted from the recorded run of 28 November 2026 with one coding agent, given exactly these four steps; “…” marks a cut. Your agent’s wording will differ.',
       /** After the trial: the owner path, and the approved context the agent read. */
       next: 'Next',
+      /** The one sentence above the Next button: whose step the install is, and the engineer's. */
+      nextRole: 'On your team’s project, the plan owner runs carrydown and generates the engineers’ skill; each engineer installs it once.',
       nextInstall: 'Install carrydown',
       /** The link to the troubleshooting entry for the installer route. */
     },

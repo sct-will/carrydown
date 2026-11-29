@@ -2,7 +2,8 @@
 // exports, this test finds it in the repository file it names and fails on any that is not there. A
 // fragment abridged with "…" is checked piece by piece. The issue excerpt is checked against the copy
 // of the issue body in tests/fixtures/issue-9.md, the board image against docs/images/board.png, and
-// every line quoted from the recorded run against tests/fixtures/recorded-run-2026-11-28.md.
+// every line quoted from the recorded run against the fixture `recordedRun` names,
+// tests/fixtures/recorded-run-2026-11-28-b.md, the run given exactly the page's four steps.
 // It reads only repository files, so it needs no built site and no network.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -106,23 +107,28 @@ expect(`sample/expense-approvals/${trial.skillFile}`, 'name: expense-approvals-d
 // The recorded run. The fixture names its source, and every line the page quotes from the run is in it,
 // piece by piece where "…" marks a cut, and to the end of its line where nothing is cut.
 checked += 1;
-if (!read(recordedRun).startsWith('<!--') || !read(recordedRun).includes('commit e471c3603e50c6311895e519caf96fdc2b346ccb')) failures.push(`${recordedRun} does not start with its source note and the commit it ran on`);
+if (!read(recordedRun).startsWith('<!--') || !read(recordedRun).includes('specs/breakout-plan/implementation-try-buy/recorded-run/run-2026-11-28-b.md') || !read(recordedRun).includes('exactly the walkthrough\'s four steps and no other guidance')) failures.push(`${recordedRun} does not start with its source note: the run report it copies and that the run had only the page's four steps`);
 const quoteRun = (line, where) => {
   line.split('…').forEach((p) => expect(recordedRun, p, where));
   if (unabridgedEnd(line)) expectLineEnd(recordedRun, line.split('…').pop(), where);
 };
-// The steps are the run's: the clone and the folder, the no-install route, and the instruction to say
-// exactly as the agent was given it.
-expect(recordedRun, `1. \`${trial.commands[0]}\``, 'trial step 1');
-expect(recordedRun, `2. \`${trial.commands[1]}\``, 'trial step 2');
-expect(recordedRun, `read \`${trial.skillFile}\` and follow it`, 'trial step 3');
+// The steps are the run's, each exactly as the agent was given it: the clone, the folder, the sentence
+// that loads the skill and the sentence to say.
+expect(recordedRun, `Step 1, Get the sample: \`${trial.commands[0]}\``, 'trial step 1');
+expect(recordedRun, `Step 2, Work in that folder: \`${trial.commands[1]}\``, 'trial step 2');
+expect(recordedRun, `The visitor says: "${trial.commands[2]}"`, 'trial step 3');
 checked += 1;
 if (trial.commands[2] !== `Read ${trial.skillFile} and follow it.`) failures.push(`trial step 3 is not the run's route: ${trial.commands[2]}`);
-expect(recordedRun, `act on this instruction exactly: "${trial.commands[3]}"`, 'trial step 4');
+expect(recordedRun, `Step 4, Say this to the agent. The visitor says: "${trial.commands[3]}"`, 'trial step 4');
+expect(recordedRun, 'No other guidance was given.', 'trial guidance');
 trial.outputs.forEach((line, i) => line && quoteRun(line, `trial step ${i + 1} output`));
-// The done state: the check's lines are the template's, and each condition's evidence is the run's.
+// The done state: the check's lines are the template's, and each condition's evidence is the run's. The
+// first condition may end with a lone "…" line, the mark that the check printed more (its baseline: line).
 checked += 1;
-if (JSON.stringify(trial.conditions[0]) !== JSON.stringify(trial.expected)) failures.push('the first condition does not show the check\'s success lines');
+const shownCheck = trial.conditions[0].filter((line, j, all) => !(line === '…' && j === all.length - 1));
+if (JSON.stringify(shownCheck) !== JSON.stringify(trial.expected)) failures.push('the first condition does not show the check\'s success lines');
+checked += 1;
+if (trial.conditions[0].at(-1) === '…' && !read(recordedRun).includes(`${trial.expected.join('\n')}\nbaseline: `)) failures.push('the first condition marks a cut, but the run printed nothing after the two lines');
 trial.conditions.forEach((lines, i) => lines.forEach((line, j) => quoteRun(line, `condition ${i + 1} line ${j + 1}`)));
 // The change entry's last part: the engineer's agent's plan.
 change.agent.forEach((line, i) => quoteRun(line, `change agent line ${i + 1}`));
