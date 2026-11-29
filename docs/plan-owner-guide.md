@@ -37,7 +37,7 @@ Engineers:
 | Start a work item | "Work on WI-03." |
 | Raise a specification problem | "This specification seems wrong because [explanation]." |
 
-The plan owner uses the two installed skills, engineers use the generated project skill, and stakeholders review milestone outcomes. If your agent does not pick up the right skill, name it:
+The plan owner uses the two installed skills, engineers use the engineers' skill that carrydown generates, and stakeholders review milestone outcomes. If your agent does not pick up the right skill, name it:
 
 > "Use carrydown-ground-truth to update this existing project."
 
@@ -132,11 +132,11 @@ For an existing local plan, say "Review this plan with the second-pass prompt." 
 
 Review each generated specification with the agent before publishing. Check whether an engineer could start work from the file alone. Begin with "Why this work item exists" and "Acceptance criteria", then verify assumptions against any existing code the specification relies on. Request revisions as needed. The agent edits the files and runs the checker again.
 
-The checker compares every specification to the plan. It runs on your computer, and the agent can add it to continuous integration (CI, the automatic checks on every pull request). In CI it fails loudly: a red mark on any pull request that makes a specification disagree with the plan. Ask the agent to add the specification checker to CI. The agent runs `scaffold_spec.py --ci`, which writes the checking workflow, a pull request template with the `Work items:` and `Outside the plan:` lines, and the checker copy. Engineers fill those two lines in every pull request, and the workflow fails a pull request that names no work item and gives no reason.
+The checker compares every specification to the plan. It runs on your computer, and the agent can add it to continuous integration (CI, the automatic checks on every pull request). In CI it fails loudly: a red mark on any pull request that makes a specification disagree with the plan. Ask the agent to add the specification checker to CI. The agent then writes the checking workflow, a pull request template with the `Work items:` and `Outside the plan:` lines, and the checker copy. Engineers fill those two lines in every pull request, and the workflow fails a pull request that names no work item and gives no reason.
 
 ## Release what the engineers will see
 
-A release turns your approved plan and specifications into exact content and records your decision about it. Nothing reaches the repository or GitHub before that. The release is the first thing the agent does after you say "Put the plan on GitHub." and after the token is set up. **On the yes answer you answer one extra line, in the same prompt as the GitHub question you always answered.** The agent runs the rest, and you never type a command, a request id, a repository id, an audience or a destination. You decide. The agent shows the preview, runs the commands and reports what they print.
+A release turns your approved plan and specifications into exact content and records your decision about it. Nothing reaches the repository or GitHub before that. The release is the first thing the agent does after you say "Put the plan on GitHub." and after the token is set up. **On the yes answer you answer one extra line, in the same prompt as the GitHub question you always answered.** You answer and approve; the agent runs the commands. It never asks you to type a request id, a repository id, an audience or a destination. The exceptions are the optional prompt for the token in your own terminal, and a commit and push by your own team if you choose that. You decide. The agent shows the preview, runs the commands and reports what they print.
 
 **What you see on the yes answer.**
 
@@ -148,7 +148,7 @@ A release turns your approved plan and specifications into exact content and rec
 <details>
 <summary>What the agent runs for you on the yes answer</summary>
 
-Every command that writes is a dry run until `--apply`.
+What the agent runs; you do not type these. Every command that writes is a dry run until `--apply`.
 
 ```bash
 python3 scripts/release.py release --root .            # the preview and the lines to ask; writes nothing to the project or GitHub
@@ -163,9 +163,9 @@ The command reads the repository's numeric id with the GitHub token, derives the
 
 **What stops a release.** Credentials, private paths and staffing fields in an output can never be released. A copied passage from a restricted source, or a phrase your organization listed, can be released only with an exception you approve by name, and it appears in the preview. The renderer also stops for a Word marking that disagrees with your answer, and for hidden or tracked text you have not resolved.
 
-**When something changes.** A change to the plan, a specification or a source after approval needs a new preview and a new approval. The agent runs `release.py diff` to name the work items it touches. A private source edit is not visible to the engineers until you release again. The new request replaces the old one, the new receipt names the one it replaces, and the old receipt stays as superseded. Never edit a file under `docs/context/` or `docs/release/` by hand. To end a release, ask the agent to withdraw it, and give a reason. The withdrawn content can no longer be published, and nothing else changes with it.
+**When something changes.** A change to the plan, a specification or a source after approval needs a new preview and a new approval. The agent names the work items it touches. A private source edit is not visible to the engineers until you release again. The new request replaces the old one, the new receipt names the one it replaces, and the old receipt stays as superseded. Never edit a file under `docs/context/` or `docs/release/` by hand. To end a release, ask the agent to withdraw it, and give a reason. The withdrawn content can no longer be published, and nothing else changes with it.
 
-**What to tell the engineers.** They learn of a replacement or a withdrawal only when its receipt reaches the default branch they fetch, and an engineer working offline cannot learn of it until the next refresh. An engineer can work offline for the grace period in the receipt (7 days by default) after a successful refresh of that clone. Text already delivered, in a clone, a fork or an agent transcript, cannot be recalled. [The enterprise security questions](enterprise-security.md) give the plain-language limits to share with your security team.
+**What to tell the engineers.** They learn of a replacement or a withdrawal only when its receipt reaches the default branch they fetch, and an engineer working offline cannot learn of it until the next refresh. An engineer can work offline for the grace period in the receipt (7 days by default) after a successful refresh of that clone. A release has an expiry date only when you ask the agent to set one. From that date the release can no longer be published, and the engineers' check stops on its work items until you approve a new release. Text already delivered, in a clone, a fork or an agent transcript, cannot be recalled. [The enterprise security questions](enterprise-security.md) give the plain-language limits to share with your security team.
 
 <details>
 <summary>If you answered no: the private path</summary>
@@ -181,6 +181,7 @@ On this path a restricted work item that you marked with a summary is left out o
 You can draft and review locally before publishing. If permissions may take time, ask for them during the review. Before you publish, you need:
 
 - A GitHub repository, identified as `owner/repository`, and the branch that will hold the planning files.
+- If you planned in a fresh folder, create that repository yourself, add it as the folder's `origin` remote with that branch checked out, and make sure git can reach it from this computer. The agent does none of these, stops if git cannot reach the repository, and asks before it commits and pushes, as [open your project folder](setup.md#open-your-project-folder) describes.
 - Your approval of the plan. The release in the previous section happens after you say "Put the plan on GitHub." Publishing writes only what that release approved, and every publishing command checks the approval again before it writes.
 - Permission to create issues in that repository and a project board in the account or organization that will own it. On the yes answer the release creates the empty board when it does not exist yet, so you do not create it yourself.
 - The parent epic's issue number, if one exists, or approval to create one.
@@ -250,7 +251,7 @@ At the end of both stages, the agent shows the notice "Important: when the proje
 
 ## Hand the work to engineers
 
-The agent supplies a complete installation command for your project's generated skill. Send that command and the board link to the engineers. They install the generated skill once in their coding agents. Each starts an item by naming its identifier, for example "Work on [work item ID]". Their agent first runs the skill's check on the item's approved context, then reads the specification and that context, which holds the exact text of every source section the item cites, and applies the recorded decisions before planning code. It does not open the source documents. When the inputs are ready it prints a short block that includes a `baseline:` line, the release and specification digest the engineer started from. When the approved inputs changed since the engineer's last check, it also shows the approved delta: which files changed and the changed passages, so the engineer can reassess the plan. When the check cannot proceed it prints one of six plain messages and stops: no approved context for the item, the approved context is stale, the item cites an obligation that is not in its context, the item has a restricted destination that the project does not publish, the specification does not match its approved release, or the approved inputs come from more than one release. The engineers' README lists them with what to do. The check runs in the engineer's own checkout, so it is a convenience and an integrity check, not the control. The controls are your release process and the independent verifier on pull requests.
+The agent supplies a complete installation command for your project's generated skill. Send that command and the board link to the engineers. Engineers need a coding agent that supports Agent Skills, Git and Python 3.9 or later, and Node.js if they use the installer line; the skill's README lists the options. They install the generated skill once in their coding agents. Each starts an item by naming its identifier, for example "Work on [work item ID]". Their agent first runs the skill's check on the item's approved context, then reads the specification and that context, which holds the exact text of every source section the item cites, and applies the recorded decisions before planning code. It does not open the source documents. When the inputs are ready it prints a short block that includes a `baseline:` line, which identifies the approved release and the specification the engineer started from. When the approved inputs changed since the engineer's last check, it also shows the approved delta: which files changed and the changed passages, so the engineer can reassess the plan. When the check cannot proceed it prints one of six plain messages and stops: no approved context for the item, the approved context is stale, the item cites an obligation that is not in its context, the item has a restricted destination that the project does not publish, the specification does not match its approved release, or the approved inputs come from more than one release. The engineers' README lists them with what to do. The check runs in the engineer's own checkout, so it is a convenience and an integrity check, not the control. The controls are your release process and the independent verifier on pull requests.
 
 The engineers follow three rhythms:
 
@@ -375,19 +376,19 @@ Give the names, availability, dates or dependencies that changed. The agent upda
 
 > This changed: the source document has a new version at [path]. Render it again, identify the affected specifications and update the plan with me. Run the checker before we publish anything.
 
-Edit the source document rather than its rendered copy. The checker flags citations to sections that no longer exist; review the affected content with the agent as well. A valid section number alone does not prove that a specification still matches the revised document. carrydown records the content digest and version of each source. After you render the new version, `release.py preview` and `release.py diff` name the work items whose approved context would change, and the old release stays in force until you approve a new one. carrydown cannot see a change to a document's permissions in your own document system, so check that yourself whenever you change who may read a source.
+Edit the source document rather than its rendered copy. The checker flags citations to sections that no longer exist; review the affected content with the agent as well. A valid section number alone does not prove that a specification still matches the revised document. carrydown records the version of each source and a fingerprint of its content. After you render the new version, the agent's preview names the work items whose approved context would change, and the old release stays in force until you approve a new one. carrydown cannot see a change to a document's permissions in your own document system, so check that yourself whenever you change who may read a source.
 
 ### Reapprove or withdraw a release
 
 > Show me what changed since the active release, then prepare a new request.
 
-A new request replaces the active one in a single reviewed step. You can also approve the same content again, for example for another audience. That makes a new request with a fresh nonce and leaves every earlier approval and its history as it was. To stop a release, withdraw it with a reason code. The withdrawal is a reviewed state change too, and the receipt-only export publishes it without allowing any content to be published. See [the owner's release commands](organization-setup.md#step-7-the-owners-release-commands).
+A new request replaces the active one in a single reviewed step. You can also approve the same content again, for example for another audience. That makes a new request and leaves every earlier approval and its history as it was. To stop a release, withdraw it with a reason code. The withdrawal is a reviewed state change too, and the receipt-only export publishes it without allowing any content to be published. See [the owner's release commands](organization-setup.md#step-7-the-owners-release-commands).
 
 ### Publish an approved update
 
 > Show me a dry run to bring GitHub up to date with this approved plan. Include the existing issue bodies that need updating.
 
-Release the update first. The agent commits and pushes it after your yes, as in the GitHub step. The synchronization scripts match existing issues, add new items and leave existing bodies unchanged unless an update is requested. Ask the agent to show which bodies it would rewrite. Approve the issue and board updates after their previews. The ordinary sync does not delete issues or change issue titles. After a second-pass review, the separate `github_repair.py` command can preview and repair generated titles, the plan owner's assignment, track labels and parent links using the saved pre-repair plan. Human title changes and retired work require your decision. Read the [published-plan repair procedure](../skills/carrydown-plan-to-github/references/plan-review-repair.md) before applying it.
+Release the update first. The agent commits and pushes it after your yes, as in the GitHub step. The synchronization scripts match existing issues, add new items and leave existing bodies unchanged unless an update is requested. Ask the agent to show which bodies it would rewrite. Approve the issue and board updates after their previews. The ordinary sync does not delete issues or change issue titles. After a second-pass review, the agent can preview and repair, with a separate repair step, generated titles, the plan owner's assignment, track labels and parent links using the saved pre-repair plan. Human title changes and retired work require your decision. Read the [published-plan repair procedure](../skills/carrydown-plan-to-github/references/plan-review-repair.md) before applying it.
 
 If specifications or engineering conventions changed, the release regenerates the engineers' skill with the other approved files, so there is no separate step. Engineers whose installed copy does not follow their checkout install it again, as the engineers' README says.
 
@@ -409,7 +410,7 @@ For installation problems, use the [troubleshooting guide](troubleshooting.md#in
 - **Approved context.** One file per work item, `docs/context/<id>.md`, with the exact text of the source sections the item cites. You approve it for everyone who can read the repository.
 - **Baseline.** The approved release and specification an engineer started from. The engineers' check prints it.
 - **Checkpoint.** A dated integration check between the tracks, listed under `checkpoints` in `plan.yaml`. Each one runs a joint check, and each work item names the checkpoint it must be done by.
-- **Critical path.** The longest chain of items that depend on each other. It sets the earliest finish date.
+- **Critical path.** The longest chain of items that depend on each other, through the planned dates. It sets the plan's end date; the earliest finish from sizes alone can be earlier.
 - **Demonstration.** A meeting at the end of a work unit where the engineers show the stakeholders the milestone working, against criteria written in advance.
 - **Disposition.** The recorded outcome for one changed source passage or one engineer request, such as updated, no downstream impact, deferred or unresolved.
 - **Dry run.** A preview of what a command would do. It writes nothing. The agent shows you the dry run and asks before the real run writes anything.

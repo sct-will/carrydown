@@ -52,25 +52,13 @@ export const sampleRepoUrl = sampleRepo;
 export const tiles = [
   {
     key: 'plan',
-    href: `${sampleBlob}/docs/spec/plan.yaml`,
-    path: 'docs/spec/plan.yaml',
+    // The plan page, rendered from the sample and hosted on the site. The preview is a capture of its
+    // project overview, src/assets/sample/plan-page.png, taken from that hosted page on 28 November 2026.
+    href: '/sample/plan-page/',
+    path: 'review/plan-page.html',
     source: `${sampleRoot}/docs/spec/plan.yaml`,
-    label: 'milestones',
-    blocks: [
-      {
-        t: 'code',
-        lines: [
-          'milestones:',
-          '  - number: 2',
-          '    name: "Route to approvers"',
-          '    start: "2027-02-15"',
-          '    end: "2027-03-05"',
-          '    gate: "A submitted report reaches the right approvers in order and an approver decides it from the inbox."',
-          '    rationale: "Routing and the inbox are the two halves of one capability: a submitted report reaches its approvers and they decide it. …"',
-          '    joint_demonstration: "The Workflow engineer submits reports in each band of section 3.5 and shows the steps built for them. The Experience engineer approves one report as two approvers in turn from the inbox, and it reaches Approved only after the last step."',
-        ],
-      },
-    ],
+    label: 'planPage',
+    blocks: [],
   },
   {
     key: 'specification',
@@ -181,7 +169,7 @@ export const boardImage = 'website/src/assets/sample/board.png';
 export const change = {
   key: 'change',
   href: 'https://github.com/sct-will/carrydown/blob/main/docs/sample-run.md#10-an-update-after-planning',
-  path: 'docs/sample-run.md · 10. An update after planning',
+  path: 'docs/sample-run.md',
   source: 'docs/sample-run.md',
   /** The section the path names, checked in the source. */
   section: '## 10. An update after planning',
@@ -195,19 +183,40 @@ export const change = {
     { id: 'WI-03', name: 'Approval routing engine' },
     { id: 'WI-04', name: 'Approver inbox and decisions' },
   ],
+  /** The last link of the chain: lines of the engineer's agent's plan in the recorded run, which read
+   * the released context. They cite section 3.5 and its reminder rule; a "…" line marks the lines cut
+   * between them. Backticks and double asterisks are the reply's Markdown, set as code and bold. */
+  agent: [
+    'Plan for WI-03, Approval routing engine',
+    '…',
+    "- Reminder after **3 business days**, escalation after 5 (section 3.5 rule 3). The approved context settles the conflict with the business analyst's 2 days: use 3.",
+    '…',
+    'I have stopped here. No implementation.',
+  ],
 };
 
-/** The trial: four steps, each a command or a sentence to copy, and the check's output when it passes
- * (templates/dev-skill/scripts/check_context.py, the success lines). */
+/** The recorded run b of 28 November 2026: one coding agent ran the trial below with exactly its four
+ * steps and no other guidance. Every line the page quotes from it is verbatim in this fixture, and
+ * tests/sample-excerpts.mjs checks it there. The first run of that day, which received added guidance,
+ * stays in tests/fixtures/recorded-run-2026-11-28.md as evidence and is no longer quoted. */
+export const recordedRun = 'website/tests/fixtures/recorded-run-2026-11-28-b.md';
+
+/** The trial: four steps, each a command or a sentence to copy, by the one route the recorded run
+ * took. Step 3 loads the engineers' skill by reading it, so nothing is installed; step 4 is the run's
+ * instruction, verbatim. */
 export const trial = {
   commands: [
     'git clone https://github.com/sct-will/carrydown-sample.git',
     'cd carrydown-sample',
-    'npx skills add https://github.com/sct-will/carrydown-sample/tree/main/docs/dev/skills/expense-approvals-dev -a <your agent>',
+    'Read docs/dev/skills/expense-approvals-dev/SKILL.md and follow it.',
     'Work on WI-03. Give me the plan here and stop before any implementation.',
   ],
-  /** The file an agent reads when nothing is installed, named in step 3. */
+  /** The skill file step 3 names. */
   skillFile: 'docs/dev/skills/expense-approvals-dev/SKILL.md',
+  /** What each step shows when it worked, quoted from the recorded run: Git's line after the clone and
+   * the check the agent runs first. Empty where the step prints nothing of its own. */
+  outputs: ["Cloning into 'carrydown-sample'...", '', '', 'python3 docs/dev/skills/expense-approvals-dev/scripts/check_context.py WI-03'],
+  /** The check's first two lines when it passes (templates/dev-skill/scripts/check_context.py). */
   expected: ['carrydown: approved context for WI-03 is ready', 'Read docs/context/wi-03.md. Do not open docs/ground-truth/ or any source.'],
   /** Where the expected lines come from, and the WI-03 values that fill them. */
   expectedSource: 'templates/dev-skill/scripts/check_context.py',
@@ -215,4 +224,16 @@ export const trial = {
     'f"carrydown: approved context for {tag} is ready"',
     'f"Read {md_rel}. Do not open docs/ground-truth/ or any source."',
   ],
+  /** The done state: the evidence for each of the three conditions, from the recorded run. The first is
+   * the check's output above, cut before its third line (baseline:); the other two are lines of the
+   * agent's plan reply. "…" marks a cut. Backticks and double asterisks are the reply's Markdown. */
+  conditions: [
+    ['carrydown: approved context for WI-03 is ready', 'Read docs/context/wi-03.md. Do not open docs/ground-truth/ or any source.', '…'],
+    ['… I read the approved context `docs/context/wi-03.md` and the work item file `docs/spec/m2-route-to-approvers/wi-03-routing-engine.md`. I did not open `docs/ground-truth/` or any source.'],
+    [
+      '- `buildSteps(report, lookups)`: section 3.5 routing. …',
+      "- Reminder after **3 business days**, escalation after 5 (section 3.5 rule 3). The approved context settles the conflict with the business analyst's 2 days: use 3.",
+    ],
+  ],
+  /** The approved context the agent read, linked after the trial. */
 };

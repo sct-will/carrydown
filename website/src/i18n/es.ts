@@ -20,6 +20,7 @@ export const es: Strings = {
     github: 'GitHub',
     docs: 'Docs',
     faq: 'FAQ',
+    sample: 'Ejemplo',
     accessibility: 'Declaración de accesibilidad',
     menu: 'Menú',
     docsMenu: 'Menú de docs',
@@ -55,6 +56,10 @@ export const es: Strings = {
   footer: {
     label: 'Pie de página',
     copyright: en.footer.copyright,
+
+    /** The footer's links to the enterprise security page and the troubleshooting page. */
+    security: 'Seguridad',
+    help: 'Obtener ayuda',
   },
 
   definition: {
@@ -105,30 +110,30 @@ export const es: Strings = {
       },
     ],
     differs:
-      'El desarrollo guiado por especificaciones deja cada especificación al ingeniero que la escribe. La calidad depende de quién la escribió. No hay dos especificaciones iguales y nada las une. Se desvían a medida que el proyecto cambia. Carried-context development deriva cada especificación de la misma verdad de referencia, revisa las especificaciones en conjunto, cita las fuentes y lleva cada cambio aprobado a cada agente de programación. La ingeniería de contexto, una vecina, decide lo que ve un modelo en un paso; el contexto llevado decide lo que debe cumplir todo el proyecto.',
+      'Las especificaciones pueden desviarse cuando los equipos no tienen referencias de fuentes compartidas ni un proceso de actualización revisado. Carried-context development combina cuatro cosas: cada especificación cita secciones de la misma verdad de referencia acordada, el responsable del plan revisa en conjunto las especificaciones conectadas de todo el proyecto, el traspaso a ingeniería da a cada agente de programación su contexto aprobado, y cada cambio baja mediante una actualización aprobada. La ingeniería de contexto, una vecina, decide lo que ve un modelo en un paso; el contexto llevado decide lo que debe cumplir todo el proyecto.',
     compare: {
       aspect: 'Aspecto',
       specDriven: 'Desarrollo guiado por especificaciones',
       carried: 'Carried-context development',
       rows: [
-        ['Unidad de planificación', 'Una tarea o función', 'El proyecto completo'],
+        ['Unidad de planificación', 'Lo fija el flujo de trabajo del equipo', 'El proyecto completo'],
         ['Qué viaja', 'La especificación', 'La verdad de referencia, citada por sección'],
         [
           'Cuando cambian las fuentes',
-          'Reescribir la especificación',
+          'Depende del proceso de actualización del equipo',
           'Una revisión. Se conservan las correcciones de los ingenieros',
         ],
         [
           'Quién escribe la especificación',
-          'El ingeniero',
+          'Lo fija el flujo de trabajo del equipo',
           'Derivada por el agente de IA de la verdad de referencia, revisada por el responsable del plan',
         ],
         [
           'Coherencia entre especificaciones',
-          'Ninguna impuesta',
+          'Depende de las fuentes compartidas y la revisión',
           'Revisadas en conjunto, cada cita comprobada',
         ],
-        ['Quién decide', 'El desarrollador', 'El responsable del plan, los ingenieros, las partes interesadas'],
+        ['Quién decide', 'Lo fija el equipo', 'El responsable del plan, los ingenieros, las partes interesadas'],
       ],
     },
     reference: {
@@ -141,6 +146,12 @@ export const es: Strings = {
       bibtex: en.definition.cite.bibtex,
     },
     changelog: '1.0, noviembre de 2026. Primera publicación.',
+    /** The two actions at the end of the page, before the footer. */
+    next: {
+      heading: 'Siguiente',
+      seeSample: 'Ver el ejemplo',
+      install: 'Instalar carrydown',
+    },
   },
 
   faq: {
@@ -164,7 +175,7 @@ export const es: Strings = {
         id: 'spec-driven',
         group: 'method',
         q: '¿En qué se diferencia carried-context development del desarrollo guiado por especificaciones tradicional?',
-        a: 'En el desarrollo guiado por especificaciones, cada ingeniero escribe la especificación de su propia tarea. La calidad depende de quién la escribió, no hay dos especificaciones iguales y nada las mantiene unidas cuando el proyecto empieza a cambiar. Carried-context development empieza un nivel más arriba. Su agente de IA deriva cada especificación de la misma verdad de referencia acordada y cita las secciones de las que procede. El responsable del plan revisa las especificaciones en conjunto antes de publicar nada, y una comprobación valida cada cita desde un clon limpio. Cuando la verdad de referencia cambia, una sola revisión lleva el cambio aprobado a cada especificación, cada incidencia y cada agente de programación, en lugar de que cada ingeniero reescriba la suya.',
+        a: 'Las especificaciones pueden desviarse cuando los equipos no tienen referencias de fuentes compartidas ni un proceso de actualización revisado. Carried-context development combina ambas cosas para todo el proyecto. Su agente de IA deriva cada especificación de la misma verdad de referencia acordada y cita las secciones de las que procede. El responsable del plan revisa en conjunto las especificaciones conectadas antes de publicar nada, y una comprobación valida cada cita desde un clon limpio. El skill de los ingenieros da a cada agente de programación el contexto aprobado de su elemento de trabajo. Cuando la verdad de referencia cambia, una sola revisión lleva la actualización aprobada a cada especificación, cada incidencia y cada agente de programación.',
         more: { label: 'Ver la comparación lado a lado en la página de definición.', href: '/definition/#differs' },
       },
       {
@@ -190,7 +201,7 @@ export const es: Strings = {
         id: 'what-is-carrydown',
         group: 'carrydown',
         q: '¿Qué es carrydown y en qué se diferencia de carried-context development?',
-        a: 'Carried-context development es un enfoque de desarrollo con agentes. Carried-context development lleva la verdad de referencia acordada por un equipo hasta el plan, cada especificación, cada incidencia y las instrucciones de cada agente de programación, citada por sección, y la lleva de nuevo cuando cambia. carrydown es la implementación de referencia: dos Agent Skills que usted instala juntos con un solo comando, un tercero que genera para sus ingenieros y las comprobaciones que validan cada cita. Es de código abierto bajo Apache 2.0 y funciona con el agente de programación que su equipo ya usa.',
+        a: 'Carried-context development es un enfoque de desarrollo con agentes. Carried-context development lleva la verdad de referencia acordada por un equipo hasta el plan, cada especificación, cada incidencia y las instrucciones de cada agente de programación, citada por sección, y la lleva de nuevo cuando cambia. carrydown es la implementación de referencia: dos Agent Skills que usted instala juntos con un solo comando, un tercero que genera para sus ingenieros y las comprobaciones que validan cada cita. Es de código abierto bajo Apache 2.0 y funciona con cualquier agente de programación que admita Agent Skills, carpetas de instrucciones que su agente carga; la guía de instalación los enumera.',
         more: { label: 'Leer en la documentación cómo funciona.', href: '/docs/#how-it-works' },
       },
       {
@@ -210,7 +221,7 @@ export const es: Strings = {
         id: 'one-person',
         group: 'method',
         q: '¿Es carried-context development para un spike de una sola persona?',
-        a: 'No mucho. El método compensa cuando varios ingenieros comparten semanas de trabajo bajo una arquitectura acordada y las especificaciones que se separan cuestan tiempo real. Para un spike de una sola persona, el plan, las especificaciones y el tablero son más estructura de la que el trabajo necesita. Es especialmente adecuado para equipos de empresa, donde las reglas de gobernanza, los estándares de ingeniería y el contexto de la compañía forman parte de la verdad de referencia y varios equipos construyen sobre una misma arquitectura. Úselo cuando un equipo entrega trabajo a agentes de programación y necesita que todos partan de las mismas decisiones.',
+        a: 'No mucho. El método compensa cuando varios ingenieros comparten semanas de trabajo bajo una arquitectura acordada y las especificaciones que se separan cuestan tiempo real. Para un spike de una sola persona, el plan, las especificaciones y el tablero son más estructura de la que el trabajo necesita. Es adecuado para equipos donde las reglas de gobernanza, los estándares de ingeniería y el contexto de la compañía forman parte de la verdad de referencia, y donde más de un ingeniero construye sobre una misma arquitectura. Úselo cuando un equipo entrega trabajo a agentes de programación y necesita que todos partan de las mismas decisiones.',
       },
       {
         id: 'midway',
@@ -256,7 +267,7 @@ export const es: Strings = {
         id: 'cost',
         group: 'carrydown',
         q: '¿Cuánto cuesta en uso de IA?',
-        a: 'Aquí el costo es el uso del modelo por parte de su agente, el texto que el modelo de IA lee y escribe. Es independiente del token de GitHub. La planificación lee los documentos y escribe una especificación por elemento de trabajo, así que su costo crece con el número de elementos. Una actualización lee el material cambiado, un índice compacto de todos los elementos de trabajo y las especificaciones completas de los candidatos que encuentra, y reescribe solo lo que necesita un parche. El agente informa del tamaño de ese índice antes de evaluar. Las cifras son estimaciones, y un cambio de regla amplio todavía puede requerir una lectura amplia. Cuando un ingeniero empieza un elemento de trabajo, el skill generado carga una especificación y las secciones citadas, no el documento completo. Las descripciones de los dos skills se mantienen breves para que quepan en la lista de cada sesión.',
+        a: 'Aquí el costo es el uso del modelo por parte de su agente, el texto que el modelo de IA lee y escribe. Es independiente del token de GitHub. La planificación lee los documentos y escribe una especificación por elemento de trabajo, así que su costo crece con el número de documentos y elementos, y cada actualización se suma. Una actualización lee el material cambiado, un índice compacto de todos los elementos de trabajo y las especificaciones completas de los candidatos que encuentra, y reescribe solo lo que necesita un parche. El agente informa del tamaño de ese índice antes de evaluar. Las cifras son estimaciones, y un cambio de regla amplio todavía puede requerir una lectura amplia. Cuando un ingeniero empieza un elemento de trabajo, el skill generado carga una especificación y las secciones citadas, no el documento completo. Las descripciones de los dos skills se mantienen breves para que quepan en la lista de cada sesión. Todavía no hay cifras de costo medidas.',
       },
       {
         id: 'does-not',
@@ -266,11 +277,11 @@ export const es: Strings = {
         /** The literal text --apply is set in a monospace face wherever it appears. */
         list: [
           'No escribe código de aplicación.',
-          'Cada escritura en GitHub es un ensayo hasta que usted pasa --apply.',
+          'El agente le muestra un ensayo de cada escritura en GitHub y pregunta antes de la real. Usted instala, responde a la entrevista y aprueba; el agente ejecuta los comandos.',
           'Nunca borra incidencias, etiquetas, proyectos ni repositorios.',
-          'La comparación de actualización se ejecuta en su equipo. Sin red, sin token, sin llamada a un modelo.',
+          'Los scripts de comparación de actualización se ejecutan en su equipo: sin red, sin token y sin llamada propia a un modelo. La lectura de su agente sigue usando su modelo.',
           'Una actualización revisa el trabajo que puede observar e informa de lo que no pudo observar. No afirma encontrar cada elemento afectado.',
-          'Los documentos confidenciales permanecen en su equipo salvo que usted diga que todos pueden verlos.',
+          'Lo que llega al repositorio de ingeniería es lo que usted aprueba en la publicación. Su agente de programación lee sus documentos en su sesión, con su tratamiento habitual de los datos, tanto para la planificación como para las actualizaciones.',
           'Los nombres, los días libres y la asignación quedan en un archivo privado, nunca en el plan.',
           'Si lo deja, conserva Markdown simple e incidencias normales de GitHub.',
         ],
@@ -281,6 +292,13 @@ export const es: Strings = {
         q: '¿Qué licencia usa carrydown?',
         a: 'Apache 2.0, para los skills, los scripts y las plantillas. El repositorio contiene la política de seguridad, el registro de cambios y las respuestas a las preguntas de seguridad habituales de las empresas, cada una etiquetada como admitida, admitida con requisitos previos o prevista.',
         more: { label: 'Abrir el repositorio en GitHub.', href: 'https://github.com/sct-will/carrydown' },
+      },
+      {
+        id: 'help',
+        group: 'carrydown',
+        q: '¿Quién mantiene carrydown y dónde consigo ayuda?',
+        a: 'Will Scott, PhD mantiene carrydown y este sitio. Ante un problema, empiece por la guía de solución de problemas. Si no cubre el suyo, abra una incidencia en el repositorio. Informe de un problema de seguridad en privado, como describe la política de seguridad del repositorio, no en una incidencia pública.',
+        more: { label: 'Solución de problemas', href: '/docs/troubleshooting/' },
       },
     ],
   },
@@ -303,7 +321,7 @@ export const es: Strings = {
     ],
     notFinishedHeading: 'Lo que no está terminado',
     notFinished:
-      'Las traducciones del sitio las están revisando hablantes nativos y se publican un idioma cada vez. Las páginas de documentación aún no están traducidas. Cada idioma muestra la página en inglés con una nota. Se generan a partir del Markdown del repositorio, así que sus diagramas y capturas de pantalla son imágenes rasterizadas con una descripción escrita.',
+      'Las traducciones del sitio aún no han sido revisadas por hablantes nativos. Las páginas de documentación aún no están traducidas. Cada idioma muestra la página en inglés con una nota. Se generan a partir del Markdown del repositorio, así que sus diagramas y capturas de pantalla son imágenes rasterizadas con una descripción escrita.',
     contactHeading: 'Cuéntenos un problema',
     contactBefore:
       'Si algo en este sitio es difícil de usar con tecnología de apoyo, o necesita el contenido en otra forma, escriba a ',
@@ -324,14 +342,16 @@ export const es: Strings = {
     paragraph:
       'Carried-context development es un enfoque de desarrollo con agentes. Su equipo aporta los documentos del proyecto, los requisitos y las decisiones sobre personas y plazos. Su agente de IA usa esta verdad de referencia para crear un plan conectado, una especificación por cada elemento de trabajo e incidencias de GitHub que enlazan cada especificación y citan las secciones de los documentos en que se basa. Su agente de IA también genera un agent skill específico del proyecto que lleva la especificación, las decisiones que la sustentan y las secciones citadas hasta el agente de programación de cada ingeniero. Cuando cambia un documento, usted revisa una sola actualización.',
     buttons: {
-      try: 'Empiece aquí',
+      try: 'Instalar carrydown',
+      sample: 'Ver el ejemplo',
     },
-    sampleLink: 'Vea lo que un agente creó para un proyecto de ejemplo',
     /** A small line under the buttons. */
     license: 'Código abierto bajo Apache 2.0.',
     howHeading: 'Cómo funciona',
     /** The last sentence under How it works; the middle word is the link to the README section. */
-    learnMore: { before: 'Más información ', link: 'aquí', after: '.' },
+    learnMore: 'Leer en la documentación cómo funciona.',
+    sideCarrydown:
+      'carrydown es la implementación de código abierto: dos Agent Skills que usted instala y un tercero que genera para sus ingenieros.',
     sideParagraphs: [
       'Cuando el proyecto cambia, su agente propone actualizaciones del trabajo afectado para que usted las apruebe.',
     ],
@@ -355,21 +375,23 @@ export const es: Strings = {
     carrydown: {
       heading: 'Pruébelo',
       intro:
-        'Hay más de una forma de implementar carried-context development. carrydown es la implementación de referencia: dos Agent Skills que usted instala, un tercero que genera para sus ingenieros y las comprobaciones que validan cada cita. Es de código abierto bajo Apache 2.0 y funciona con el agente de programación que su equipo ya usa.',
+        'carrydown es la implementación de referencia de código abierto de carried-context development: dos Agent Skills que usted instala, un tercero que genera para sus ingenieros y las comprobaciones que validan cada cita. Tiene licencia Apache 2.0 y funciona con cualquier agente de programación que admita Agent Skills, carpetas de instrucciones que su agente carga; la guía de instalación los enumera.',
       tiles: [
         {
           step: 'Paso 1',
-          title: 'Mire un ejemplo de plan terminado.',
-          body: 'Un recorrido por lo que generó el agente, con un enlace a cada artefacto en GitHub.',
+          title: 'Vea cómo el contexto de la verdad de referencia recorre un proyecto de ejemplo.',
+          body: 'Un recorrido por lo que generó el agente, sin instalar nada.',
           command: '',
-          button: 'Vea lo que un agente creó para un proyecto de ejemplo',
+          note: '',
+          button: 'Ver el ejemplo',
         },
         {
           step: 'Paso 2',
           title: 'Ejecute carrydown en su proyecto.',
           body: 'Instale los dos skills de carrydown y luego diga',
           command: en.home.carrydown.tiles[1].command,
-          button: 'Guía de instalación',
+          note: 'Para proyectos nuevos y nuevas fases de bases de código existentes. Dos skills, un comando. La planificación local no necesita token de GitHub; el agente empieza la entrevista.',
+          button: 'Instalar carrydown',
         },
       ],
       stepsHeading: 'Su agente de IA le guía para usar carrydown en su proyecto',
@@ -390,12 +412,12 @@ export const es: Strings = {
           say: en.home.carrydown.steps[2].say,
         },
         {
-          who: 'Partes interesadas',
-          what: 'Informan de una fuente modificada o de una especificación que parece errónea. Una revisión, y la actualización aprobada se propaga.',
+          who: 'Responsable del plan',
+          what: 'Informa de una fuente modificada o de una especificación que parece errónea. Una revisión, y la actualización aprobada se propaga.',
           say: en.home.carrydown.steps[3].say,
         },
       ],
-      reviewNote: 'Las partes interesadas, los responsables del proyecto y los responsables de ingeniería ven cada hito y deciden si se supera o no. La revisión humana es explícitamente parte del método.',
+      reviewNote: 'Las partes interesadas ven cada hito y deciden si se supera o no; el responsable del plan mantiene el plan al día. La revisión humana es explícitamente parte del método.',
     },
     /** The What you get section: the outputs, summarized from the README's list. */
     whatYouGet: {
@@ -405,7 +427,7 @@ export const es: Strings = {
       /** The word between a title and the path that follows it, where there is one. */
       inWord: 'en',
       items: [
-        { title: 'Un plan que usted revisa como una página en su navegador web', path: '', body: 'Hitos, líneas de trabajo, responsables y fechas ajustados a sus personas y su tiempo, con una tabla de carga y una ruta crítica, y una razón escrita para cada hito. El plan confirmado en el repositorio, docs/spec/plan.yaml, contiene solo identificadores y líneas de trabajo.' },
+        { title: 'Una página del plan que usted revisa en su navegador web', path: '', body: 'Hitos, líneas de trabajo, responsables y fechas ajustados a sus personas y su tiempo, con una tabla de carga y una ruta crítica, y una razón escrita para cada hito. El agente la escribe como review/plan-page.html en su espacio de trabajo privado y la actualiza después de cada cambio. El plan confirmado en su repositorio contiene solo identificadores y líneas de trabajo.' },
         { title: 'El skill de agente de IA del ingeniero', path: '', body: 'Generado a partir de sus especificaciones y confirmado en su repositorio. Un ingeniero empieza un elemento de trabajo nombrándolo, por ejemplo «Work on [work item ID]», y el agente de programación lee primero la especificación y el contexto aprobado de ese elemento.' },
         { title: 'Una especificación por elemento de trabajo', path: '', body: 'La pieza de trabajo más pequeña que un ingeniero puede terminar y mostrar, que cita sus secciones y se comprueba contra el plan en cada pull request.' },
         { title: 'Un contexto aprobado por elemento de trabajo', path: 'docs/context/', body: 'El texto exacto de las secciones que cita el elemento y las decisiones que lo sustentan, aprobados por usted. La única parte de sus documentos que llega a los agentes de los ingenieros.' },
@@ -421,34 +443,51 @@ export const es: Strings = {
    * are in src/lib/sample-excerpts.mjs and stay in English. */
   sample: {
     title: 'Un proyecto de ejemplo, carried-context development',
-    description: 'Un proyecto ficticio de aprobación de gastos: la empresa, las personas y las fechas son inventadas, y no hay nada implementado. El responsable del plan aportó un documento de arquitectura y dos archivos sobre el equipo, revisó el plan y lo aprobó.',
+    description: 'Examine un proyecto ficticio de aprobación de gastos antes de instalar nada. Un documento de arquitectura de unas 3.000 palabras, llevado a un plan, especificaciones, contexto aprobado, el skill de los ingenieros, incidencias y un tablero.',
     eyebrow: 'El ejemplo',
     h1: 'Vea cómo el contexto de la verdad de referencia recorre un proyecto de ejemplo.',
-    lede: 'Un proyecto ficticio de aprobación de gastos: la empresa, las personas y las fechas son inventadas, y no hay nada implementado. El responsable del plan aportó un documento de arquitectura y dos archivos sobre el equipo, revisó el plan y lo aprobó.',
-    primary: 'Ejecute el ejemplo en su equipo',
-    ready: '¿Listo para empezar?',
-    readyLink: 'Ejecute carrydown en su proyecto',
-    callout: 'Los seis artefactos de la lista se generaron con IA durante el flujo de trabajo de carrydown.',
-    previewsNote: 'Cada vista previa es un extracto real, un resumen o una versión abreviada señalados como tales, o la imagen publicada del tablero.',
+    intro: [
+      {
+        before: 'Puede examinar este ',
+        link: 'proyecto ficticio de aprobación de gastos',
+        href: 'https://github.com/sct-will/carrydown-sample',
+        after: ', planificado con carrydown, antes de instalar nada. La empresa, el equipo y las fechas son inventados. En el ejemplo, los empleados envían informes de gastos con sus recibos. La aprobación sigue límites de gasto y líneas jerárquicas, sin autoaprobación y con delegados para los aprobadores ausentes. El servicio envía notificaciones, conserva un registro de auditoría no editable durante siete años y exporta cada noche a finanzas los gastos aprobados.',
+      },
+      {
+        before: 'En este ejemplo, el contexto fuente de referencia es un único ',
+        link: 'documento de arquitectura',
+        href: 'https://github.com/sct-will/carrydown-sample/blob/main/ground-truth/architecture.md',
+        after: ' de unas 3.000 palabras. Incluye requisitos, diseño, reglas de la empresa y sus responsables, hallazgos de usuarios, interfaces y riesgos.',
+      },
+    ],
+    install: 'Instale carrydown',
+    installNote: 'Dos skills, un comando y luego los documentos de su proyecto para que su agente cree el plan y las especificaciones que usted revisará.',
+    run: 'Ejecute el ejemplo con su agente de programación',
+    runNote: 'Su agente de codificación usa el skill de los ingenieros que generó carrydown, una carpeta de instrucciones que el agente lee, para leer las especificaciones aprobadas y su contexto aprobado, las secciones citadas de las fuentes aprobadas para los ingenieros, y luego propone un plan de implementación antes de escribir código. No se necesita cuenta de GitHub ni token.',
+    callout: 'Los seis artefactos de abajo son salida real de un agente de IA para el proyecto de ejemplo.',
+    newTab: 'se abre en una pestaña nueva',
     notice: 'Qué observar',
     labels: {
-      milestones: 'Extracto de la sección de hitos, justificación abreviada',
+      planPage: 'La página del plan, resumen del proyecto',
       excerpt: 'Extracto',
       abridged: 'Extracto abreviado',
       board: 'La imagen publicada del tablero',
     },
     boardAlt: 'La vista de tabla del proyecto de ejemplo en GitHub, agrupada por unidad de trabajo. Cada grupo lista sus elementos de trabajo con las columnas Track, Complete by y Checkpoint.',
+    /** The text alternative of the plan page capture. */
+    planPageAlt: 'La página del plan del ejemplo: el resumen del proyecto con su fuente, la fecha objetivo, la ruta crítica y los cinco hitos con sus fechas y condiciones de paso.',
     tiles: [
       {
         key: 'plan',
-        title: 'Vea el plan que aprobó el responsable',
+        title: 'Vea la página del plan que aprobó el responsable',
         value: 'Le permite revisar un calendario ajustado a sus personas y su tiempo: hitos, líneas de trabajo, responsables y fechas, con una razón escrita para cada hito.',
         what: 'Lo revisa como una página en su navegador y pide cambios en la conversación. El repositorio guarda solo identificadores y líneas de trabajo.',
         note: 'En un proyecto real, las respuestas sobre el equipo se quedan en la máquina del responsable. Este ejemplo publica respuestas ficticias.',
         notice: [
-          'Cada hito dice en una frase qué debe demostrar el equipo en conjunto, y el responsable puede exigirlo.',
-          'Una razón escrita para el orden. El enrutamiento y la bandeja de entrada son dos mitades de una misma capacidad, así que comparten hito.',
-          'Solo identificadores y líneas de trabajo. Los nombres y los días libres nunca llegan al repositorio.',
+          'Cada hito tiene una condición de paso de una frase que el responsable puede exigir, y una demostración conjunta de lo que muestra cada ingeniero.',
+          'Una razón escrita para cada hito. El enrutamiento y la bandeja de entrada son dos mitades de una misma capacidad, así que comparten hito.',
+          'Las personas aparecen solo como identificadores y líneas de trabajo. Los nombres completos, las habilidades y los días libres están en people.yaml, que un proyecto real mantiene privado.',
+          'La página del plan enlaza el informe de segunda revisión que el agente escribió después de planificar, el registro que usa para las correcciones. En el ejemplo, ninguna corrección cambió una especificación publicada.',
         ],
       },
       {
@@ -470,14 +509,14 @@ export const es: Strings = {
         what: 'Con las decisiones que resuelven conflictos entre fuentes y el uso permitido del texto. Una comprobación lo verifica antes de que el agente planifique.',
         note: '',
         notice: [
-          'Solo están las cuatro secciones que cita WI-03. Nada más del documento.',
+          'Solo están las cuatro secciones que cita WI-03: las tres de su encabezado y la 6.2 de sus referencias. Nada más del documento.',
           'Un conflicto y su resolución. Finanzas pidió 2 días, el documento dice 3, y el agente lee «use 3» en lugar de adivinar.',
           'El uso permitido del texto: código y pruebas, no texto de incidencias.',
         ],
       },
       {
         key: 'skill',
-        title: 'Vea el skill de agente que se generó',
+        title: 'Vea el skill de los ingenieros que se generó',
         value: 'Permite a sus ingenieros empezar un elemento de trabajo con una frase: un skill generado a partir de sus especificaciones y confirmado en su repositorio.',
         what: 'Se instala una vez. «Work on WI-03» hace que el agente de programación compruebe y lea el contexto aprobado y la especificación de ese elemento antes de tocar el código.',
         note: '',
@@ -495,7 +534,7 @@ export const es: Strings = {
         note: '',
         notice: [
           'La sección «AI engineering notes» enlaza la especificación y el skill, y dice qué pedirle a su agente.',
-          'La línea «Ground truth» nombra las mismas secciones que la especificación.',
+          'La línea «Ground truth» nombra las mismas secciones que la cabecera de la especificación: 3.4, 3.5 y 7.1.',
           '«Depends on WI-01» enlaza la incidencia que esta espera.',
         ],
       },
@@ -506,48 +545,56 @@ export const es: Strings = {
         what: 'Agrupado por unidad de trabajo. Cada elemento de trabajo enlaza su especificación, el skill de los ingenieros y las secciones que cita.',
         note: '',
         notice: [
-          'Agrupado por unidad de trabajo, con sus fechas. La fila del hito está junto a sus elementos de trabajo.',
+          'En la imagen publicada, la tabla está agrupada por unidad de trabajo, con sus fechas, y la fila del hito está junto a sus elementos de trabajo.',
           'Track, Complete by y Checkpoint salen del plan. Nadie los escribió a mano.',
         ],
       },
     ],
     changeHeading: 'Los artefactos que genera el agente se actualizan cuando algo cambia.',
     change: {
-      title: 'Siga un cambio a través del proyecto',
-      value: 'Le permite cambiar el documento y aprobar la actualización antes de que se publique nada. El agente evalúa por usted el trabajo afectado.',
-      what: 'Se añadió una regla al documento. El agente propuso actualizaciones del motor de enrutamiento y de la bandeja de entrada que depende de él, dos borradores de especificación, y el responsable los aceptó en una sola revisión.',
+      title: 'Vea cómo un cambio en la fuente actualiza el trabajo relacionado',
+      value: 'Su agente identifica el trabajo que puede verse afectado y reúne las actualizaciones propuestas para su aprobación. Usted decide qué cambia y qué se publica.',
+      what: 'En este ejemplo, una regla nueva afectó al motor de enrutamiento y a la bandeja de entrada que depende de él. El agente propuso cambios en ambos borradores de especificación, y el responsable revisó y aceptó las actualizaciones juntas.',
+      aside: 'El ejemplo es deliberadamente sencillo para que pueda seguir la regla de la fuente a través de las especificaciones y las instrucciones para los agentes de programación. Los proyectos reales pueden incluir muchos documentos, reglas que se solapan, excepciones y decisiones de distintos responsables.',
       notice: [
-        'La bandeja de entrada nunca citó la sección modificada y aun así se actualizó. Depende del motor de enrutamiento, y el agente siguió la dependencia.',
+        'La bandeja de entrada no cita la sección 3.5 y aun así se actualizó. Depende del motor de enrutamiento, y el agente siguió la dependencia.',
         'Otros tres elementos citan la sección. El agente los leyó, no encontró conflictos y los dejó como estaban.',
-        'El responsable aceptó ambos borradores en una sola revisión. No se publica nada hasta entonces.',
+        'El responsable aceptó ambos borradores en una sola revisión. Aun así, no se publica nada hasta que los borradores se liberan.',
+        'El agente del ingeniero leyó el contexto aprobado, no el documento. Su plan cita la sección 3.5 y la regla del recordatorio de ese contexto.',
       ],
       addedRule: 'regla añadida',
       items: [
         'Regla de contrato y criterio de aceptación añadidos (reproducidos)',
         'Criterio de aceptación añadido (resumen, texto no reproducido)',
       ],
-      status: 'Ejercicio local registrado · Borradores aceptados pendientes de publicación',
+      status: 'Ejercicio local registrado · Borradores aceptados pendientes de la publicación del responsable del plan, la aprobación de exactamente lo que ven los ingenieros',
+      agent: {
+        heading: 'Lo que hace el agente del ingeniero con el contexto publicado actual',
+        recorded: 'Registrado el 28 de noviembre de 2026 con un agente de programación, a partir del contexto publicado.',
+        honesty: 'Los borradores aceptados de arriba esperan la publicación del responsable del plan; una vez publicados, el mismo camino lleva la regla nueva hasta el agente.',
+      },
     },
     trial: {
-      heading: 'Ejecute el ejemplo en su equipo',
-      intro: 'Git, Python 3.9 o posterior, un agente de programación que lea archivos y ejecute comandos, y acceso a la red para la primera comprobación. Esta prueba con el ejemplo público no necesita cuenta de GitHub ni token de publicación.',
-      lead: 'Su propio agente de programación. Sin cuenta de GitHub ni token de publicación para esta prueba con el ejemplo público. La última línea le dice al agente que se detenga antes de cualquier implementación.',
+      heading: 'Ejecute el ejemplo con su agente de programación',
+      intro: 'Git, Python 3.9 o posterior, un agente de programación que lea archivos y ejecute comandos, y acceso a la red para la primera comprobación. Sin Node.js, sin cuenta de GitHub y sin token.',
+      lead: 'Nada que instalar: su agente lee el skill de los ingenieros desde el propio ejemplo. La prueba ejecuta el skill que carrydown generó para los ingenieros, no los skills de planificación y publicación del responsable del plan. La última línea le dice al agente que se detenga antes de cualquier implementación. El ejemplo contiene artefactos de planificación, no código de la aplicación, así que el plan puede empezar señalando que WI-01 no se ha incorporado. Eso es coherente con una prueba correcta.',
       steps: [
-        { label: 'Obtenga el ejemplo', copyLabel: 'Copiar el comando de clonado' },
-        { label: 'Trabaje en esa carpeta', copyLabel: 'Copiar el comando de la carpeta' },
-        { label: 'Cargue el skill de los ingenieros, de una de dos formas', copyLabel: 'Copiar el comando de instalación' },
-        { label: 'Dígale esto al agente', copyLabel: 'Copiar la frase que hay que decir' },
+        { label: 'Obtenga el ejemplo', copyLabel: 'Copiar el comando de clonado', expect: 'Git crea la carpeta carrydown-sample e imprime:', help: 'Si no se encuentra Git' },
+        { label: 'Trabaje en esa carpeta', copyLabel: 'Copiar el comando de la carpeta', expect: 'Su agente trabaja en carrydown-sample, la carpeta que creó el clonado.', help: 'Si el agente trabaja en otra carpeta' },
+        { label: 'Indique al agente el skill de los ingenieros', copyLabel: 'Copiar la frase que carga el skill', expect: 'El agente lee el skill: qué ejecutar primero y qué leer.', help: 'Si el agente no encuentra el skill o no lo sigue' },
+        { label: 'Dígale esto al agente', copyLabel: 'Copiar la frase que hay que decir', expect: 'El agente ejecuta primero la comprobación:', help: 'Si la comprobación muestra un error o no arranca' },
       ],
       folderNote: 'Abra la misma carpeta en su agente de programación como carpeta de trabajo.',
-      installNote: 'El instalador necesita Node.js 22.20 o posterior. Después, inicie una nueva sesión del agente.',
-      readInstead: { before: 'O, sin instalar nada, pida al agente que lea', after: 'y lo siga.' },
       copy: 'Copiar',
       copied: 'Copiado',
       copyOk: 'Copiado al portapapeles.',
       copyFail: 'No se pudo copiar. Seleccione el texto y cópielo.',
-      expected: 'Salida esperada cuando la comprobación pasa',
-      installHelp: 'Problemas de instalación',
-      checkHelp: 'Si la comprobación no pasa',
+      done: 'Cuando funcionó',
+      conditions: ['La comprobación pasó.', 'El agente leyó el contexto aprobado, no las fuentes.', 'El plan cita la sección 3.5 y la regla del recordatorio.'],
+      doneNote: 'Citado de la ejecución registrada el 28 de noviembre de 2026 con un agente de programación, que recibió exactamente estos cuatro pasos; «…» marca un corte. Las palabras de su agente serán distintas.',
+      next: 'Después',
+      nextRole: 'En el proyecto de su equipo, el responsable del plan ejecuta carrydown y genera el skill de los ingenieros; cada ingeniero lo instala una vez.',
+      nextInstall: 'Instale carrydown',
     },
   },
 

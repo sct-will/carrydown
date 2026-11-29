@@ -203,6 +203,19 @@ class PlanPageTests(unittest.TestCase):
             self.assertIn("  " + line, buf.getvalue())
             self.assertIn(line, text.replace("&#x27;", "'"))
 
+    def test_the_two_finish_computations_are_labeled_apart(self):
+        text = self.write_page()
+        doc = outline(text)
+        heads = [h[1] for h in doc.heads if h[0] == "h3" and h[2] == "people"]
+        self.assertIn("Earliest finish from sizes alone", heads)
+        self.assertIn("Critical path through the planned dates", heads)
+        self.assertNotIn("Earliest finish", heads)
+        self.assertNotIn("Critical path", heads)
+        self.assertIn("if nothing else constrained the dates", text)
+        self.assertIn("Owners are not serialized in this pass, so the planned dates can end later.", text)
+        self.assertIn("The longest dependency chain by calendar days between planned completions", text)
+        self.assertIn("Its end is the plan's end date, the one the target sentence compares.", text)
+
     def test_names_show_only_with_the_people_overlay(self):
         self.assertIn("Tamsin Hale", self.write_page())
         (self.ws / "people.yaml").unlink()

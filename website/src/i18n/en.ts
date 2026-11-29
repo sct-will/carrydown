@@ -20,6 +20,7 @@ export const en = {
     github: 'GitHub',
     docs: 'Docs',
     faq: 'FAQ',
+    sample: 'Sample',
     accessibility: 'Accessibility statement',
     menu: 'Menu',
     /** The label of Starlight's docs sidebar button. It must differ from the site menu button. */
@@ -61,6 +62,10 @@ export const en = {
   footer: {
     label: 'Footer',
     copyright: '© 2026-present Will Scott, PhD. Carried-context development. carrydown is Apache 2.0.',
+
+    /** The footer's links to the enterprise security page and the troubleshooting page. */
+    security: 'Security',
+    help: 'Get help',
   },
 
   definition: {
@@ -111,22 +116,22 @@ export const en = {
       },
     ],
     differs:
-      'Spec-driven development leaves each spec to the engineer writing it. Quality depends on who wrote it. No two specs match and nothing ties them together. They drift as the project changes. Carried-context development derives every spec from the same ground truth, reviews the specs together, cites the sources and carries every approved change to every coding agent. Context engineering, a neighbor, decides what a model sees in one step; carried context decides what the whole project must obey.',
+      'Specifications can drift when teams lack shared source references and a reviewed update process. Carried-context development combines four things: every specification cites sections of the same agreed ground truth, the plan owner reviews the connected specifications together for the whole project, the engineering handoff gives each coding agent its approved context, and every change carries down through an approved update. Context engineering, a neighbor, decides what a model sees in one step; carried context decides what the whole project must obey.',
     compare: {
       aspect: 'Aspect',
       specDriven: 'Spec-driven development',
       carried: 'Carried-context development',
       rows: [
-        ['Unit of planning', 'One task or feature', 'The whole project'],
+        ['Unit of planning', 'Set by the team’s workflow', 'The whole project'],
         ['What travels', 'The spec', 'The ground truth, cited by section'],
-        ['When the sources change', 'Rewrite the spec', 'One review. Engineer corrections kept'],
+        ['When the sources change', 'Depends on the team’s update process', 'One review. Engineer corrections kept'],
         [
           'Who writes the spec',
-          'The engineer',
+          'Set by the team’s workflow',
           'Derived by the AI agent from the ground truth, reviewed by the plan owner',
         ],
-        ['Consistency between specs', 'None enforced', 'Reviewed together, every citation checked'],
-        ['Who decides', 'The developer', 'The plan owner, the engineers, the stakeholders'],
+        ['Consistency between specs', 'Depends on shared sources and review', 'Reviewed together, every citation checked'],
+        ['Who decides', 'Set by the team', 'The plan owner, the engineers, the stakeholders'],
       ],
     },
     reference: {
@@ -145,6 +150,12 @@ export const en = {
 }`,
     },
     changelog: '1.0, November 2026. First publication.',
+    /** The two actions at the end of the page, before the footer. */
+    next: {
+      heading: 'Next',
+      seeSample: 'See the sample',
+      install: 'Install carrydown',
+    },
   },
 
   faq: {
@@ -172,7 +183,7 @@ export const en = {
         id: 'spec-driven',
         group: 'method',
         q: 'How is carried-context development different from traditional spec-driven development?',
-        a: 'In spec-driven development each engineer writes the spec for their own task. Quality depends on who wrote it, no two specs match, and nothing ties them together once the project starts to change. Carried-context development starts one level up. Your AI agent derives every spec from the same agreed ground truth and cites the sections each one came from. The plan owner reviews the specs together before anything is published, and a check validates every citation from a clean clone. When the ground truth changes, one review carries the approved change to every spec, issue and coding agent, instead of each engineer rewriting their own.',
+        a: 'Specifications can drift when teams lack shared source references and a reviewed update process. Carried-context development combines both for the whole project. Your AI agent derives every specification from the same agreed ground truth and cites the sections each one came from. The plan owner reviews the connected specifications together before anything is published, and a check validates every citation from a clean clone. The engineers’ skill gives each coding agent the approved context of its work item. When the ground truth changes, one review carries the approved update to every specification, issue and coding agent.',
         more: { label: 'See the side-by-side comparison on the definition page.', href: '/definition/#differs' },
       },
       {
@@ -198,7 +209,7 @@ export const en = {
         id: 'what-is-carrydown',
         group: 'carrydown',
         q: 'What is carrydown and how does it differ from carried-context development?',
-        a: 'Carried-context development is an approach to agentic development. It carries a team’s agreed ground truth down into the plan, every specification, every issue and every coding agent’s instructions, cited by section, and carries it down again when the ground truth changes. carrydown is the reference implementation of that approach: two Agent Skills you install together with one command, a third it generates for your engineers, and the checks that validate every citation. It is open source under Apache 2.0 and works with the coding agent your team already uses. You work with your agent to turn your documents, team availability and deadlines into a connected plan. The agent writes a spec for every work item and creates the GitHub issues and project board once you approve. Each issue links to its spec, which cites the source sections behind the work.',
+        a: 'Carried-context development is an approach to agentic development. It carries a team’s agreed ground truth down into the plan, every specification, every issue and every coding agent’s instructions, cited by section, and carries it down again when the ground truth changes. carrydown is the reference implementation of that approach: two Agent Skills you install together with one command, a third it generates for your engineers, and the checks that validate every citation. It is open source under Apache 2.0 and works with any coding agent that supports Agent Skills, folders of instructions your agent loads; the setup guide lists them. You work with your agent to turn your documents, team availability and deadlines into a connected plan. The agent writes a spec for every work item and creates the GitHub issues and project board once you approve. Each issue links to its spec, which cites the source sections behind the work.',
         more: { label: 'Read how it works in the docs.', href: '/docs/#how-it-works' },
       },
       {
@@ -218,7 +229,7 @@ export const en = {
         id: 'one-person',
         group: 'method',
         q: 'Is carried-context development for a one-person spike?',
-        a: 'Not really. The method pays off when several engineers share weeks of work under an agreed architecture and specs that drift apart cost real time. For a one-person spike the plan, the specs and the board are more structure than the work needs. It is particularly well suited to enterprise teams, where governance rules, engineering standards and company context are part of the ground truth and several teams build on one architecture. Use it when a team hands work to coding agents and needs every one of them to start from the same decisions.',
+        a: 'Not really. The method pays off when several engineers share weeks of work under an agreed architecture and specs that drift apart cost real time. For a one-person spike the plan, the specs and the board are more structure than the work needs. It suits teams where governance rules, engineering standards and company context are part of the ground truth, and where more than one engineer builds on one architecture. Use it when a team hands work to coding agents and needs every one of them to start from the same decisions.',
       },
       {
         id: 'midway',
@@ -264,7 +275,7 @@ export const en = {
         id: 'cost',
         group: 'carrydown',
         q: 'What does it cost in AI usage?',
-        a: 'Cost here means your agent’s model usage, the text the AI model reads and writes. It is separate from the GitHub token. Planning reads the documents and writes one spec per work item, so its cost grows with the number of items. An update reads the changed material, a compact index of every work item and the full specs of the candidates it finds, and rewrites only what needs a patch. The agent reports the size of that index before it assesses. The figures are estimates, and a broad rule change can still need broad reading. When an engineer starts a work item, the generated skill loads one spec and its cited sections, not the whole document. The two skill descriptions stay short so they fit in every session’s listing.',
+        a: 'Cost here means your agent’s model usage, the text the AI model reads and writes. It is separate from the GitHub token. Planning reads the documents and writes one spec per work item, so its cost grows with the number of documents and work items, and each update adds to it. An update reads the changed material, a compact index of every work item and the full specs of the candidates it finds, and rewrites only what needs a patch. The agent reports the size of that index before it assesses. The figures are estimates, and a broad rule change can still need broad reading. When an engineer starts a work item, the generated skill loads one spec and its cited sections, not the whole document. The two skill descriptions stay short so they fit in every session’s listing. No measured cost figures exist yet.',
       },
       {
         id: 'does-not',
@@ -274,11 +285,11 @@ export const en = {
         /** The literal text --apply is set in a monospace face wherever it appears. */
         list: [
           'It writes no application code.',
-          'Every GitHub write is a dry run until you pass --apply.',
+          'The agent shows you a dry run of every GitHub write and asks before the real one. You install, answer the interview and approve; the agent runs the commands.',
           'It never deletes issues, labels, projects or repositories.',
-          'The update comparison runs on your machine. No network, no token, no model call.',
+          'The update comparison scripts run on your machine: no network, no token and no model call of their own. Your agent’s reading still uses its model.',
           'An update checks the work it can observe and reports what it could not. It does not claim to find every affected item.',
-          'Confidential documents stay on your machine unless you say everyone may see them.',
+          'What reaches the engineering repository is what you approve at release. Your coding agent reads your documents in your session, under its usual data handling, for planning as well as for updates.',
           'Names, days off and allocation stay in a private file, never in the plan.',
           'If you stop, you keep plain Markdown and ordinary GitHub issues.',
         ],
@@ -289,6 +300,13 @@ export const en = {
         q: 'Which license does carrydown use?',
         a: 'Apache 2.0, for the skills, the scripts and the templates. The repository carries the security policy, the changelog and the answers to common enterprise security questions, each labeled supported, supported with prerequisites or planned.',
         more: { label: 'Open the repository on GitHub.', href: 'https://github.com/sct-will/carrydown' },
+      },
+      {
+        id: 'help',
+        group: 'carrydown',
+        q: 'Who maintains carrydown, and where do I get help?',
+        a: 'Will Scott, PhD maintains carrydown and this site. For a problem, start with the troubleshooting guide. If it does not cover yours, open an issue in the repository. Report a security problem privately, as the repository’s security policy describes, not in a public issue.',
+        more: { label: 'Troubleshooting', href: '/docs/troubleshooting/' },
       },
     ],
   },
@@ -311,7 +329,7 @@ export const en = {
     ],
     notFinishedHeading: 'What is not finished',
     notFinished:
-      'Translations of the site are being reviewed by native speakers and go live one language at a time. The documentation pages are not translated yet. Each language shows the English page with a note. They are built from the repository’s Markdown, so their diagrams and screenshots are raster images with written descriptions.',
+      'Translations of the site have not been reviewed by native speakers at this time. The documentation pages are not translated yet. Each language shows the English page with a note. They are built from the repository’s Markdown, so their diagrams and screenshots are raster images with written descriptions.',
     contactHeading: 'Tell us about a problem',
     contactBefore:
       'If something on this site is hard to use with assistive technology, or you need the content in another form, write to ',
@@ -332,16 +350,20 @@ export const en = {
       'Your AI agent creates a connected plan and specifications from your agreed project documents. A project-specific skill directs each coding agent to read its approved spec and cited source sections before planning code.',
     paragraph:
       'Carried-context development is an approach to agentic development. Your team provides the project documents, the requirements and the decisions about people and deadlines. Your AI agent uses this ground truth to create a connected plan, a spec for every work item, and GitHub issues that link each spec and cite the document sections behind it. Your AI agent also generates a project-specific agent skill that carries the spec, the decisions behind the work and the cited sections to each engineer’s coding agent. When a document changes, you review one update.',
+    /** The hero's two actions. sample is the primary button, to the sample page; try is the text link
+     * beside it, to the setup guide. The FAQ page uses try for its install button too. */
     buttons: {
-      try: 'Start here',
+      try: 'Install carrydown',
+      sample: 'See the sample',
     },
-    /** The text link under the Start here button. It opens the sample page, as step 1 of Try it out does. */
-    sampleLink: 'See what an agent created for a sample project',
-    /** A small line under the Start here button and the sample link. */
+    /** A small line under the hero's two actions. */
     license: 'Open source under Apache 2.0.',
     howHeading: 'How it works',
-    /** The last sentence under How it works; the middle word is the link to the README section. */
-    learnMore: { before: 'Learn more ', link: 'here', after: '.' },
+    /** The last sentence under How it works, the whole of it the link to the docs section. */
+    learnMore: 'Read how it works in the docs.',
+    /** The line after the definition in the hero's side column. It names the product. */
+    sideCarrydown:
+      'carrydown is the open source implementation: two Agent Skills you install, and a third it generates for your engineers.',
     sideParagraphs: [
       'When the project changes, your agent proposes updates to the affected work for your approval.',
     ],
@@ -365,21 +387,24 @@ export const en = {
     carrydown: {
       heading: 'Try it out',
       intro:
-        'There is more than one way to implement carried-context development. carrydown is a reference implementation: two Agent Skills you install, a third it generates for your engineers, and the checks that validate every citation. It is open source under Apache 2.0 and works with the coding agent your team already uses.',
+        'carrydown is the open source reference implementation of carried-context development: two Agent Skills you install, a third it generates for your engineers, and the checks that validate every citation. It is licensed under Apache 2.0 and works with any coding agent that supports Agent Skills, folders of instructions your agent loads; the setup guide lists them.',
       tiles: [
         {
           step: 'Step 1',
-          title: 'Look at a sample finished plan.',
-          body: 'A walkthrough of what the agent generated, with a link to each artifact on GitHub.',
+          title: 'See how ground truth context carries through a sample project.',
+          body: 'A walkthrough of what the agent generated, nothing to install.',
           command: '',
-          button: 'See what an agent created for a sample project',
+          /** A line after the body and the command. Empty shows nothing. */
+          note: '',
+          button: 'See the sample',
         },
         {
           step: 'Step 2',
           title: 'Run carrydown on your project.',
           body: 'Install the two carrydown skills, then say',
           command: '“Set up a project plan from these documents.”',
-          button: 'Setup guide',
+          note: 'For new projects and new phases of existing codebases. Two skills, one command. Local planning needs no GitHub token; the agent begins the interview.',
+          button: 'Install carrydown',
         },
       ],
       stepsHeading: 'Your AI agent guides you through running carrydown on your project',
@@ -400,12 +425,12 @@ export const en = {
           say: '“Work on WI-03.”',
         },
         {
-          who: 'Stakeholders',
-          what: 'Report a changed source or a spec that seems wrong. One review, then the approved update carries down.',
+          who: 'Plan owner',
+          what: 'Reports a changed source or a specification that seems wrong. One review, then the approved update carries down.',
           say: '“This changed: …”',
         },
       ],
-      reviewNote: 'Stakeholders, project owners and engineering managers watch each milestone and decide pass or fail. Human-in-the-loop review is explicitly part of the method.',
+      reviewNote: 'Stakeholders watch each milestone and decide pass or fail; the plan owner keeps the plan current. Human-in-the-loop review is explicitly part of the method.',
     },
     /** The What you get section: the outputs, summarized from the README's list. */
     whatYouGet: {
@@ -415,7 +440,7 @@ export const en = {
       /** The word between a title and the path that follows it, where there is one. */
       inWord: 'in',
       items: [
-        { title: 'A plan you review as a page in your web browser', path: '', body: 'Milestones, tracks, owners and dates fitted to your people and time, with a load table and a critical path, and a reason for every milestone. The committed plan, docs/spec/plan.yaml, holds ids and tracks only.' },
+        { title: 'A plan page you review in your web browser', path: '', body: 'Milestones, tracks, owners and dates fitted to your people and time, with a load table and a critical path, and a reason for every milestone. The agent writes it as review/plan-page.html in your private workspace and refreshes it after every change. The plan committed to your repository holds ids and tracks only.' },
         { title: 'The engineer’s AI agent skill', path: '', body: 'Generated from your specifications and committed in your repository. An engineer starts a work item by naming it, for example “Work on [work item ID]”, and the coding agent reads that item’s specification and approved context before it touches code.' },
         { title: 'One specification per work item', path: '', body: 'The smallest piece of work an engineer can finish and show, citing its sections and checked against the plan on every pull request.' },
         { title: 'One approved context per work item', path: 'docs/context/', body: 'The exact source text the item cites and the decisions behind it, approved by you. The only part of your documents that reaches the engineers’ agents.' },
@@ -434,24 +459,41 @@ export const en = {
   sample: {
     title: 'A sample project, carried-context development',
     description:
-      'A fictional expense approvals project: the company, the people and the dates are invented, and nothing is implemented. The owner supplied one architecture document and two staffing files, reviewed the plan and approved it.',
+      'Inspect a fictional expense approvals project before installing anything. One architecture document of about 3,000 words carried into a plan, specifications, approved context, the engineers’ skill, issues and a board.',
     eyebrow: 'The sample',
     h1: 'See how ground truth context carries through a sample project.',
-    lede: 'A fictional expense approvals project: the company, the people and the dates are invented, and nothing is implemented. The owner supplied one architecture document and two staffing files, reviewed the plan and approved it.',
-    /** The primary button. It moves to the trial at the end of the page. */
-    primary: 'Run the sample on your machine',
-    /** The line beside the button: plain text, then the link to the setup guide. */
-    ready: 'Ready to start?',
-    readyLink: 'Run carrydown on your project',
+    /** The two paragraphs under the H1. The first is set as the lede. A paragraph is a string, or a
+     * sentence with one link in it: the text before, the link's words and target, the text after. */
+    intro: [
+      {
+        before: 'You can inspect this ',
+        link: 'fictional expense-approvals project',
+        href: 'https://github.com/sct-will/carrydown-sample',
+        after: ', planned with carrydown, before installing anything. The company, team and dates are invented. In the sample, employees submit expense reports with receipts. Approval follows spending limits and reporting lines, with no self-approval and delegates for absent approvers. The service sends notifications, keeps an uneditable audit trail for seven years and exports approved expenses to finance each night.',
+      },
+      {
+        before: 'In this example, the ground truth source context is one ',
+        link: 'architecture document',
+        href: 'https://github.com/sct-will/carrydown-sample/blob/main/ground-truth/architecture.md',
+        after: ' of about 3,000 words. It includes requirements, design, company rules and their owners, user findings, interfaces and risks.',
+      },
+    ] as Array<string | { before: string; link: string; href: string; after: string }>,
+    /** The panel beside the intro: the owner's install first, then the engineers' run at the end of the
+     * page. Each action has one line saying what it gives and what it needs. */
+    install: 'Install carrydown',
+    installNote: 'Two skills, one command, then your own project documents to have your agent create the plan and specifications for you to review.',
+    run: 'Run the sample with your coding agent',
+    runNote: 'Your coding agent uses the engineers’ skill carrydown generated, a folder of instructions it reads, to read the approved specs and their approved context, the cited source sections approved for engineers, then proposes an implementation plan before writing code. No GitHub account or token needed.',
     /** The one line above the list, beside the generated mark. */
-    callout: 'All six artifacts listed below were AI generated during the carrydown workflow.',
+    callout: 'The six artifacts below are real output from an AI agent for the sample project.',
+    /** Hidden text after each link that opens in a new tab, read by a screen reader. */
+    newTab: 'opens in a new tab',
     /** The one sentence under the list of six. */
-    previewsNote: 'Every preview is a real excerpt, a labeled summary or abridgment, or the board’s published image.',
     /** The summary of the disclosure under each tile's text. */
     notice: 'What to notice',
     /** The visible label above each preview. Each tile names its label by key in sample-excerpts.mjs. */
     labels: {
-      milestones: 'Excerpt from the milestones section, rationale abridged',
+      planPage: 'The plan page, project overview',
       excerpt: 'Excerpt',
       abridged: 'Excerpt, abridged',
       board: 'The board’s published image',
@@ -459,6 +501,8 @@ export const en = {
     /** The text alternative of the board image. */
     boardAlt:
       'The sample project’s table view on GitHub, grouped by work unit. Each group lists its work items with Track, Complete by and Checkpoint columns.',
+    /** The text alternative of the plan page capture. */
+    planPageAlt: 'The sample’s plan page: the project overview with its source, the target date, the critical path and the five milestones with their dates and gates.',
     /** The six tiles, in the page's order. `key` matches a tile in sample-excerpts.mjs and is not
      * translated. The title is the link to the artifact on GitHub; `value` is the sentence in bold,
      * `what` the description under it, `note` a smaller note (empty means none), and `notice` the
@@ -466,14 +510,15 @@ export const en = {
     tiles: [
       {
         key: 'plan',
-        title: 'View the plan the owner approved',
+        title: 'View the plan page the owner approved',
         value: 'Lets you review a schedule fitted to your people and your time: milestones, tracks, owners and dates, with a written reason for every milestone.',
         what: 'You review it as a page in your browser and ask for changes in the conversation. The repository keeps ids and tracks only.',
         note: 'In a real project the staffing answers stay on the owner’s machine. This sample publishes fictional ones.',
         notice: [
-          'Each milestone states what the team must demonstrate together, in one sentence the owner can hold it to.',
-          'A written reason for the order. Routing and the inbox are two halves of one capability, so they share a milestone.',
-          'Ids and tracks only. Names and days off never reach the repository.',
+          'Each milestone has a one-sentence gate the owner can hold it to, and a joint demonstration of what each engineer shows.',
+          'A written reason for every milestone. Routing and the inbox are two halves of one capability, so they share a milestone.',
+          'People appear as ids and tracks only. Full names, skills and days off are in people.yaml, which a real project keeps private.',
+          'The plan page links the second-pass review report the agent wrote after planning, the record it uses for repairs. In the sample, no repair changed a released specification.',
         ],
       },
       {
@@ -495,14 +540,14 @@ export const en = {
         what: 'With the decisions that settle conflicts between sources and what the text may be used for. A check verifies it before the agent plans.',
         note: '',
         notice: [
-          'Only the four sections WI-03 cites are here. Nothing else from the document.',
+          'Only the four sections WI-03 cites are here: the three in its header and 6.2 from its references. Nothing else from the document.',
           'A conflict and its settlement. Finance asked for 2 days, the document says 3, and the agent reads “use 3” instead of guessing.',
           'What the text may be used for: code and tests, not issue text.',
         ],
       },
       {
         key: 'skill',
-        title: 'View the agent skill that was generated',
+        title: 'View the engineers’ skill that was generated',
         value: 'Enables your engineers to start a work item with one sentence: a skill generated from your specifications and committed in your repository.',
         what: 'Installed once. “Work on WI-03” makes the coding agent check and read that item’s approved context and specification before touching code.',
         note: '',
@@ -520,7 +565,7 @@ export const en = {
         note: '',
         notice: [
           'The AI engineering notes link the specification and the skill, and say what to tell your agent.',
-          'The ground truth line names the same sections as the specification.',
+          'The ground truth line names the same sections as the specification’s header: 3.4, 3.5 and 7.1.',
           'Depends on WI-01 links the issue this one waits for.',
         ],
       },
@@ -531,22 +576,25 @@ export const en = {
         what: 'Grouped by work unit. Each work item links its specification, the engineers’ skill and the sections it cites.',
         note: '',
         notice: [
-          'Grouped by work unit with its dates. The milestone row sits with its work items.',
+          'In the published image the table is grouped by work unit with its dates, and the milestone row sits with its work items.',
           'Track, complete-by and checkpoint come from the plan. Nobody typed them in.',
         ],
       },
     ],
-    /** The heading above the seventh tile. */
+    /** The heading above the change entry. */
     changeHeading: 'Agent generated artifacts are updated when changes occur.',
-    /** The seventh tile: one change followed through the project. */
+    /** The change entry: one change followed through the project, to the engineer's agent. */
     change: {
-      title: 'Follow one change through the project',
-      value: 'Lets you change the document and approve the update before anything is published, with the agent assessing the affected work for you.',
-      what: 'One rule was added to the document. The agent proposed updates to the routing engine and the dependent inbox, two draft specifications, and the owner accepted them in one review.',
+      title: 'See how one source change updates related work',
+      value: 'Your agent identifies the work that may be affected and brings the proposed updates together for your approval. You decide what changes and what gets published.',
+      what: 'In this example, a new rule affected the routing engine and its dependent inbox. The agent proposed changes to both draft specifications, and the owner reviewed and accepted the updates together.',
+      /** The small italic aside under the text, before the disclosure. */
+      aside: 'The example is deliberately simple so you can trace the source rule through the specifications and instructions for the coding agents. Real projects may involve many documents, overlapping rules, exceptions and decisions from different owners.',
       notice: [
-        'The inbox never cited the changed section and was updated anyway. It depends on the routing engine, and the agent followed the dependency.',
+        'The inbox does not cite section 3.5 and was updated anyway. It depends on the routing engine, and the agent followed the dependency.',
         'Three other items cite the section. The agent read them, found no conflict and left them alone.',
-        'The owner accepted both drafts in one review. Nothing is published until then.',
+        'The owner accepted both drafts in one review. Even then nothing is published until the drafts are released.',
+        'The engineer’s agent read the approved context, not the document. Its plan cites section 3.5 and the reminder rule from that context.',
       ],
       /** The label after the changed document's path in the preview. */
       addedRule: 'added rule',
@@ -557,37 +605,49 @@ export const en = {
         'Added acceptance criterion (summary; wording not printed)',
       ],
       /** The line under the preview. */
-      status: 'Recorded local exercise · Accepted drafts awaiting release',
+      status: 'Recorded local exercise · Accepted drafts awaiting the owner’s release, the approval of exactly what the engineers see',
+      /** The last part of the preview: the engineer's agent acting on the released context, from the
+       * recorded run, and the sentence that keeps the accepted drafts' stopping point honest. */
+      agent: {
+        heading: 'What the engineer’s agent does with the current released context',
+        recorded: 'Recorded 28 November 2026 with one coding agent, from the released context.',
+        honesty: 'The accepted drafts above await the owner’s release; once released, the same path carries the new rule to the agent.',
+      },
     },
-    /** The trial, a pine band at the end of the page. */
+    /** The trial, a pine band at the end of the page: the one route the recorded run took. */
     trial: {
-      heading: 'Run the sample on your machine',
+      heading: 'Run the sample with your coding agent',
       intro:
-        'Git, Python 3.9 or later, a coding agent that reads files and runs commands, and network access for the first check. No GitHub account or publishing token is needed for this public-sample trial.',
-      lead: 'Your own coding agent. No GitHub account or publishing token for this public-sample trial. The last line tells the agent to stop before any implementation.',
+        'Git, Python 3.9 or later, a coding agent that reads files and runs commands, and network access for the first check. No Node.js, no GitHub account and no token.',
+      lead: 'Nothing to install: your agent reads the engineers’ skill from the sample. It runs the skill carrydown generated for the engineers, not the owner’s planning and publishing skills. The last line tells the agent to stop before any implementation. The sample holds planning artifacts, not application code, so the plan may open by noting that WI-01 has not landed. That is consistent with a successful trial.',
       /** The four steps, in order. `copyLabel` is the accessible name of the step's Copy button and
-       * names what it copies. The commands themselves are in sample-excerpts.mjs. */
+       * names what it copies; `expect` is the result to look for; `help` is the link to the
+       * troubleshooting entry for when it does not appear. The commands and the quoted output are in
+       * sample-excerpts.mjs. */
       steps: [
-        { label: 'Get the sample', copyLabel: 'Copy the clone command' },
-        { label: 'Work in that folder', copyLabel: 'Copy the folder command' },
-        { label: 'Load the engineers’ skill, one of two ways', copyLabel: 'Copy the install command' },
-        { label: 'Say this to the agent', copyLabel: 'Copy the sentence to say' },
+        { label: 'Get the sample', copyLabel: 'Copy the clone command', expect: 'Git creates the carrydown-sample folder and prints:', help: 'If Git is not found' },
+        { label: 'Work in that folder', copyLabel: 'Copy the folder command', expect: 'Your agent works in carrydown-sample, the folder the clone created.', help: 'If the agent works in another folder' },
+        { label: 'Point the agent at the engineers’ skill', copyLabel: 'Copy the sentence that loads the skill', expect: 'The agent reads the skill: what to run first and what to read.', help: 'If the agent does not find or follow the skill' },
+        { label: 'Say this to the agent', copyLabel: 'Copy the sentence to say', expect: 'The agent runs the check first:', help: 'If the check prints an error or does not start' },
       ],
       /** The note under step 2. */
       folderNote: 'Open the same folder in your coding agent as its working folder.',
-      /** The note under step 3: the installer's needs, then the other way, around the skill's path. */
-      installNote: 'The installer needs Node.js 22.20 or later; start a new agent session afterward.',
-      readInstead: { before: 'Or, with no installation, ask the agent to read', after: 'and follow it.' },
       /** The visible text of every Copy button, and what it says for a moment after a copy. */
       copy: 'Copy',
       copied: 'Copied',
       /** Read out after a copy, or when the browser refuses it. */
       copyOk: 'Copied to the clipboard.',
       copyFail: 'Could not copy. Select the text and copy it.',
-      expected: 'Expected output when the check passes',
-      /** The two help links under the trial, to the troubleshooting page. */
-      installHelp: 'Installation problems',
-      checkHelp: 'If the check does not pass',
+      /** The done state: the three conditions, each over its evidence from the recorded run. */
+      done: 'When it worked',
+      conditions: ['The check passed.', 'The agent read the approved context, not the sources.', 'The plan cites section 3.5 and the reminder rule.'],
+      doneNote: 'Quoted from the recorded run of 28 November 2026 with one coding agent, given exactly these four steps; “…” marks a cut. Your agent’s wording will differ.',
+      /** After the trial: the owner path, and the approved context the agent read. */
+      next: 'Next',
+      /** The one sentence above the Next button: whose step the install is, and the engineer's. */
+      nextRole: 'On your team’s project, the plan owner runs carrydown and generates the engineers’ skill; each engineer installs it once.',
+      nextInstall: 'Install carrydown',
+      /** The link to the troubleshooting entry for the installer route. */
     },
   },
 

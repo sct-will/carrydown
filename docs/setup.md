@@ -1,8 +1,17 @@
 # Install carrydown and start your first plan
 
+## What this gives you, and what it asks
+
+- **What you get.** The plan page in your browser, one specification per work item, the GitHub issues and the project board, and the engineers' skill. [The sample walkthrough](https://carriedcontext.dev/sample/) shows each one.
+- **Who it suits.** New projects, and new phases of existing codebases. Converting a board already in flight is not supported today.
+- **What you need, and when.** To start: a coding agent and the installer's tools in [the short path](#the-short-path). Planning locally needs no GitHub token. To publish: a GitHub repository you can write to, permission to create issues and Projects, and a token. A board owned by your user account needs a classic token with the `repo` and `project` scopes. You save the token to a plain text file or paste it at a prompt in your own terminal, never in the chat, as [the token section](plan-owner-guide.md#the-token) shows. If some documents are confidential, an administrator in your organization sets up [the private path](organization-setup.md) first.
+- **The first useful result.** After the interview, a draft plan whose work items cite their source sections, which you review as a page in your browser.
+- **What it costs.** Your coding agent's model usage, which grows with your documents, work items and updates. No measured figures exist yet; [the FAQ](https://carriedcontext.dev/faq/#cost) names the drivers.
+- **If you stop partway.** Open the same project folder in a new agent session and ask "What's next?". The agent tells you where the project stands. An unfinished update continues with "Resume the project update.", as [resume a project update](recovery.md#resume-a-project-update) shows.
+
 ## The short path
 
-1. **What you need.** A coding agent that supports Agent Skills, and Node.js 22.20 or later and Git for the one-line installer. To check them by hand, the steps for [macOS](#macos), [Windows](#windows) and [Linux](#linux) show the command for each. If you cannot install Node.js, use the [manual install](install-options.md#manual-install-without-nodejs). You do not need to install Python first: the skill checks Python and Git when it starts, and offers to install Python after your yes.
+1. **What you need.** A coding agent that supports Agent Skills, and Node.js 22.20 or later and Git for the one-line installer. To check them by hand, the steps for [macOS](#macos), [Windows](#windows) and [Linux](#linux) show the command for each. If you cannot install Node.js, use the [manual install](install-options.md#manual-install-without-nodejs). You do not need to install Python first: the skill checks Python and Git when it starts, and offers to install Python after your yes. Publishing needs a GitHub repository you can write to, permission to create issues and Projects, and a token when you publish; planning locally needs none of them.
 2. **Where you type the installer.** In your terminal, in your project folder, once. [Open your project folder](#open-your-project-folder) shows how. Choose both skills, your agent and the project scope, as [install the two skills](#install-the-two-skills) shows:
 
    ```bash
@@ -194,6 +203,8 @@ Close and reopen your terminal and coding agent after installing software, then 
 Use an existing software project or create a dedicated folder for the plan.
 
 1. **Choose a folder.** To start fresh, use Finder on macOS, File Explorer on Windows or your Linux file manager to create a folder named `carrydown-plan` in Documents. If you already have a project, use that folder instead.
+
+   **If you plan in a fresh folder,** publication later needs a GitHub repository. Before you say "Put the plan on GitHub.", do three things yourself. Create the repository on GitHub if it does not exist yet. Add it as the folder's `origin` remote, with the branch that will hold the planning files checked out. Make sure git can reach it from this computer, through your credential helper, a key or your organization's single sign-on. The agent does none of these. When git cannot reach the repository, the agent stops and asks you to set up git access. Once git can reach it, the agent asks before it commits and pushes the released files. Planning locally needs none of this.
 2. **Open it in your coding agent.** Use the application's Open Folder or Open Project control. If your agent runs in a terminal, open a terminal in the folder and start the agent using its setup instructions.
 3. **Open a terminal in that folder.** If your application has a Terminal menu, open a new terminal there. Otherwise, open your system terminal, type `cd` followed by a space, then drag the project folder into the terminal. Keep the inserted path and its quoting, then press Enter. If dragging is unavailable, copy the folder's full path from your file manager and paste it after `cd `, with quotation marks around the path.
 4. **Check the location.** On macOS or Linux, run:
@@ -265,6 +276,8 @@ Before it renders or copies anything, the agent asks you one question:
 
 > Can everyone who can read this repository see all of these documents and your staffing notes?
 
+On either answer, two boundaries hold. What reaches the engineering repository is what you approve at release. Your coding agent reads your documents in your session, under its usual data handling, for planning as well as for updates.
+
 **If you can answer yes, you are done with this section.** That is the case for most teams. You work as before: the agent drafts in the repository, you keep the documents where they are or in an ignored `docs/source/` folder, and the only things that change are these. Your staffing notes go to a private file on your machine instead of the plan. Originals are optional in the project. When you put the plan on GitHub, you approve a short preview of what will be shared, in the same prompt as the GitHub question you already answer. Nothing else is required, and you can skip [organization setup](organization-setup.md), which is for the private path only.
 
 If you want a local copy of the documents on a yes answer, use `docs/source/` and add `docs/source/` to `.gitignore` before you copy anything into it. The agent adds that line when it scaffolds the plan, but not before. Read [the enterprise security questions](enterprise-security.md) if you are unsure what carrydown protects.
@@ -299,7 +312,7 @@ What this means in practice:
 
    Give the paths of the files to use. One file is fine.
 3. The agent inventories the files and reports how each will be processed. It identifies unreadable files and continues with readable sources. It stops only when none of the intended ground truth can be processed. It reports a file that is already inside the project folder. It does not call that file safe and does not delete it. It also checks the setup and requests approval if Git needs to be initialized. Initialization is local and does not upload the project.
-4. The first reply is `carrydown: interview, step 0 of 6`, and it asks the one question above. After your answer the agent creates the private workspace on your machine with owner-only permissions, and tells you where drafting will happen. On the no answer it also prints the commands that create the private staging repository. It does not run them.
+4. The reply that asks the question begins `carrydown: interview, step 0 of 6`; an inventory report or a Git question may come first. After your answer the agent creates the private workspace on your machine with owner-only permissions, and tells you where drafting will happen. On the no answer it also prints the commands that create the private staging repository. It does not run them.
 5. The interview continues. Replies identify the current step as `carrydown: interview, step N of 6`. Dates, team size and other constraints can remain undecided; the agent proposes assumptions for review. Staffing details you give in step 2 are saved to the private workspace.
    Skills and work preferences are optional. Supply them only when you want them to influence the proposed tracks and assignments. Missing or unclear staffing context does not stop planning.
 
@@ -313,7 +326,7 @@ To install for all your projects, name your agent in the command or install with
 
 ## Organization setup for private drafting
 
-Only for the private path, when some documents are not for everyone who can read the repository: your administrator follows [organization setup for private drafting](organization-setup.md). The private path needs shared pieces that an organization administrator installs once: a tooling repository with the independent verifier, a private staging repository for each project, and a GitHub App that reports two required checks. The plan owner then runs a doctor command that says which pieces are verified. Without the organization's part, the private path is not available, and carrydown says so before it uploads anything.
+Only for the private path, when some documents are not for everyone who can read the repository: your administrator follows [organization setup for private drafting](organization-setup.md). The private path needs shared pieces that an organization administrator installs once: a tooling repository with the independent verifier, a private staging repository for each project, and a GitHub App that reports two required checks. The agent then runs a check that says which pieces are verified. Without the organization's part, the private path is not available, and carrydown says so before it uploads anything.
 
 ## When something does not work
 

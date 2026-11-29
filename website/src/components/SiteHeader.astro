@@ -16,9 +16,10 @@ const t = getStrings(locale);
 const route = stripBase(Astro.url.pathname, [...locales]);
 const links = [
   { label: t.nav.definition, href: localePath(locale, '/definition/'), match: '/definition/' },
-  { label: t.nav.github, href: repoUrl, match: '' },
+  { label: t.nav.sample, href: localePath(locale, '/sample/'), match: '/sample/' },
   { label: t.nav.docs, href: localePath(locale, '/docs/'), match: '/docs/' },
   { label: t.nav.faq, href: localePath(locale, '/faq/'), match: '/faq/' },
+  { label: t.nav.github, href: repoUrl, match: '' },
 ];
 const isCurrent = (match: string) => match !== '' && route.startsWith(match);
 ---

@@ -48,9 +48,9 @@ The answer picks the path:
 | Where the documents can be | Where you keep them, or an ignored local `docs/source/`. | In your authorized document system, or in the workspace. Never copied into the project folder. |
 | Local files that are not committed | `.carrydown/local.yaml` (the pointer to your private workspace), `.carrydown/cache/` and `people.yaml`, all ignored by git. | The same. |
 | What you need beyond the two skills | Nothing. | The organization pieces in [organization setup for private drafting](organization-setup.md) and a private staging repository. |
-| Checks before you start | None. | `python3 scripts/workspace.py doctor --root .` (offline) and `python3 scripts/release.py doctor --root .` (live). Each prints a short table of what is verified, not verifiable or missing, and a missing item names its reason code. |
+| Checks before you start | None. | The agent runs two checks, one offline and one against GitHub, and shows you a short table from each of what is verified, not verifiable or missing. A missing item names its reason code. |
 
-If a document is already inside the project, the agent reports it and does not call it safe. `python3 scripts/release.py inventory --root .` lists tracked originals, renderings and staffing fields and whether they are in git history. An ignore rule keeps new files out of git and does not erase history. See [the enterprise security questions](enterprise-security.md).
+If a document is already inside the project, the agent reports it and does not call it safe. The agent lists tracked originals, renderings and staffing fields and whether they are in git history. An ignore rule keeps new files out of git and does not erase history. See [the enterprise security questions](enterprise-security.md).
 
 ## 1. Ground truth documents
 
@@ -70,7 +70,7 @@ Everything you answer here is saved to `people.yaml` in your private workspace. 
 
 | Ask yourself | Example | Default |
 | --- | --- | --- |
-| Who does the work? | Two engineers. | One to four people. |
+| Who does the work? | Two engineers. | If you give neither a team nor a target, the agent proposes two tracks at 100 percent and a derived date, and asks you to confirm. With a target and no team, it derives the capacity. |
 | Which track does each own? | Workflow and Experience. | One track each. |
 | Skills that should influence the match? | Python services, accessible interfaces, database design. | Optional. Use the default assignment approach when absent. |
 | Work preferences that should influence the match? | Contract design, user-facing workflows. | Optional soft guidance. |

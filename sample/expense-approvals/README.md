@@ -109,4 +109,4 @@ The issues and the public board for this plan are in the sample repository: [its
 
 ## Make it yours
 
-In your own project folder, give your agent the paths to your project documents and say "Set up a project plan from these documents." Put "Use the carrydown-ground-truth skill." in front if it does not pick the skill up. The documents can stay where they are. The agent first asks who may see them. Read [who may see your documents](https://github.com/sct-will/carrydown/blob/main/docs/setup.md#before-you-add-documents-who-may-see-them) before you answer.
+[Install carrydown](https://github.com/sct-will/carrydown/blob/main/docs/setup.md), then in your own project folder give your agent the paths to your project documents and say "Set up a project plan from these documents." Put "Use the carrydown-ground-truth skill." in front if it does not pick the skill up. The documents can stay where they are. The agent first asks who may see them. Read [who may see your documents](https://github.com/sct-will/carrydown/blob/main/docs/setup.md#before-you-add-documents-who-may-see-them) before you answer.

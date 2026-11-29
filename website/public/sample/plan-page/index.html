@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense approvals: plan page (sample)</title>
+<style>
+:root{--paper:#ffffff;--cream:#f6f3ec;--ink:#1f2a44;--muted:#5b6472;--line:#e4dfd2;--teal:#205757;--amber:#8f5a08;--amber-bg:#fbebd0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.6;overflow-wrap:break-word}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.15em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,.table-wrap:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:2px}
+.skip{position:absolute;left:1rem;top:-10rem;background:var(--ink);color:#ffffff;padding:.5rem 1rem;z-index:2}
+.skip:focus{top:1rem;color:#ffffff}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1rem}
+header.top{background:var(--cream);border-bottom:1px solid var(--line);padding:2.5rem 0 2rem}
+.kicker{margin:0;color:var(--muted);font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+h1{font-size:2.25rem;line-height:1.2;margin:.25rem 0 1.25rem;font-weight:650;letter-spacing:-.01em}
+h2{font-size:1.5rem;line-height:1.3;margin:3.5rem 0 1rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+h3{font-size:1.1875rem;line-height:1.35;margin:2.25rem 0 .75rem}
+h4{font-size:1rem;margin:1.5rem 0 .5rem}
+p,li,dd{max-width:72ch}
+.meta{display:grid;grid-template-columns:minmax(8rem,max-content) 1fr;gap:.35rem 1.25rem;margin:0}
+.meta dt{color:var(--muted);font-weight:600}
+.meta dd{margin:0;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:minmax(8rem,max-content) 1fr;gap:.3rem 1.25rem;margin:0 0 1rem}
+.facts dt{color:var(--muted);font-weight:600}
+.facts dd{margin:0}
+.note{margin:1.75rem 0 0;padding:1rem 1.25rem;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:4px}
+.note p{margin:0}
+nav.toc{margin:1.5rem 0 0}
+.toc-label{margin:0 0 .25rem;font-weight:600;color:var(--muted);font-size:.875rem}
+nav.toc ol{margin:0;padding-left:1.5rem}
+main{padding-bottom:3rem}
+.table-wrap{overflow-x:auto;margin:1rem 0 1.5rem;border:1px solid var(--line);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:.9375rem}
+caption{text-align:left;font-weight:600;padding:.75rem .75rem .5rem;background:var(--cream);border-bottom:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:.5rem .75rem;border-bottom:1px solid var(--line)}
+thead th{color:var(--muted);font-size:.8125rem;font-weight:600}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+tbody th{font-weight:600}
+.badge{display:inline-block;background:var(--amber-bg);color:var(--amber);font-weight:650;font-size:.8125rem;padding:0 .4em;border-radius:3px;letter-spacing:.02em}
+time,a[href^="#item-"]{white-space:nowrap}
+td .tags,th .tags{white-space:nowrap}
+ul.checks li{margin:.25rem 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.875em;background:var(--cream);padding:.05em .3em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--cream);padding:.75rem;overflow-x:auto;font-size:.875rem;white-space:pre-wrap}
+.muted{color:var(--muted)}
+.item{border-top:1px solid var(--line)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.875rem;padding:1.5rem 0 3rem}
+@media (max-width:40rem){h1{font-size:1.75rem}.meta,.facts{grid-template-columns:1fr}.meta dd,.facts dd{margin-bottom:.5rem}}
+@media print{.skip,nav.toc{display:none}header.top{background:none}.table-wrap{overflow:visible;border:0}a{color:var(--ink)}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<p class="sample-label" style="margin:0 0 1.5rem;padding:.75rem 1rem;border-left:3px solid #8a5a12;background:#fff;font-size:.95rem;line-height:1.5">A fictional example of the owner's local view. carrydown rendered this plan page on 28 November 2026 from the sample's plan, its specifications, the checker and its fictional staffing file. In a real project the page is written into the owner's private workspace and never into the repository. <a href="/sample/">Back to the sample walkthrough</a>.</p>
+
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div class="wrap">
+<p class="kicker">Plan page</p>
+<h1>Expense approvals</h1>
+<dl class="meta">
+<dt>Written</dt><dd><time datetime="2026-11-28">2026-11-28</time> 19:32 CST</dd>
+<dt>Plan file</dt><dd><code>docs/spec/plan.yaml</code></dd>
+<dt>Plan view</dt><dd>released</dd>
+<dt>People overlay</dt><dd>loaded</dd>
+<dt>Checker</dt><dd>15 files clean, 0 with findings (9 work items, 5 milestones)</dd>
+<dt>Target</dt><dd><time datetime="2027-04-23">2027-04-23</time><br>The critical path ends <time datetime="2027-04-21">2027-04-21</time>: it meets the target with 2 day(s) to spare.</dd>
+</dl>
+<div class="note"><p>This page is written from the plan, the specifications and the checker. To change anything, ask your agent. Approving the schedule does not approve every specification, so read the work items and their sources.</p></div>
+<nav class="toc" aria-label="Sections"><p class="toc-label">On this page</p><ol>
+<li><a href="#overview">Project overview</a></li>
+<li><a href="#people">People and feasibility</a></li>
+<li><a href="#milestones">Milestone details</a></li>
+<li><a href="#work-items">Work item details</a></li>
+<li><a href="#review-findings">Review findings</a></li>
+</ol></nav></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<section aria-labelledby="overview"><h2 id="overview">Project overview</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="table-1">
+<table>
+<caption id="table-1">Sources, highest precedence first</caption>
+<thead><tr>
+<th scope="col">Precedence</th>
+<th scope="col">Source</th>
+<th scope="col">Version</th>
+<th scope="col">Status</th>
+</tr></thead><tbody>
+<tr><th scope="row">1</th><td>Architecture document</td><td>0.3</td><td>reviewed</td></tr>
+</tbody></table></div>
+<h3>Target</h3>
+<p>Target: 2027-04-23<br>The critical path ends 2027-04-21: it meets the target with 2 day(s) to spare.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="table-2">
+<table>
+<caption id="table-2">Milestones</caption>
+<thead><tr>
+<th scope="col">Number</th>
+<th scope="col">Name</th>
+<th scope="col">Start</th>
+<th scope="col">End</th>
+<th scope="col">Demonstration</th>
+<th scope="col">Gate</th>
+</tr></thead><tbody>
+<tr><th scope="row">1</th><td>Submit an expense report</td><td><time datetime="2027-02-01">2027-02-01</time></td><td><time datetime="2027-02-12">2027-02-12</time></td><td><time datetime="2027-02-12">2027-02-12</time></td><td>A staff member creates a report with a receipt in the web client and submits it through the service.</td></tr>
+<tr><th scope="row">2</th><td>Route to approvers</td><td><time datetime="2027-02-15">2027-02-15</time></td><td><time datetime="2027-03-05">2027-03-05</time></td><td><time datetime="2027-03-05">2027-03-05</time></td><td>A submitted report reaches the right approvers in order and an approver decides it from the inbox.</td></tr>
+<tr><th scope="row">3</th><td>Enforce policy</td><td><time datetime="2027-03-08">2027-03-08</time></td><td><time datetime="2027-03-19">2027-03-19</time></td><td><time datetime="2027-03-19">2027-03-19</time></td><td>Every decision obeys the approval limits and separation of duties, every change is in the audit trail, and submitters are notified.</td></tr>
+<tr><th scope="row">4</th><td>Pilot with one team</td><td><time datetime="2027-03-29">2027-03-29</time></td><td><time datetime="2027-04-09">2027-04-09</time></td><td><time datetime="2027-04-09">2027-04-09</time></td><td>A pilot team&#x27;s approved reports reach the ledger by the nightly file.</td></tr>
+<tr><th scope="row">5</th><td>Release</td><td><time datetime="2027-04-12">2027-04-12</time></td><td><time datetime="2027-04-23">2027-04-23</time></td><td><time datetime="2027-04-23">2027-04-23</time></td><td>The flag is on in production, the runbook is handed to operations and finance has signed off.</td></tr>
+</tbody></table></div>
+<h3>Breaks and external items</h3>
+<ul><li>Break, Offsite and planning week: 2027-03-22 to 2027-03-26</li></ul>
+<p>External items, outside the development plan and referenced only as external input:</p><ul><li>WI-05 Pilot team recruitment</li><li>WI-10 Finance sign-off</li></ul>
+<h3>Derived inputs</h3>
+<p>No input is derived.</p>
+<h3>Decisions that need you</h3><ul>
+<li><a href="#item-wi-09">WI-09</a> waits for external input: the pilot team, named by the stakeholders</li>
+<li><a href="#item-wi-11">WI-11</a> waits for external input: finance sign-off on the export format and retention period</li>
+<li>The checker reports no findings. See <a href="#review-findings">Review findings</a>.</li>
+<li>A second-pass review report exists: <a href="https://github.com/sct-will/carrydown-sample/blob/main/docs/spec/plan-review.md">docs/spec/plan-review.md</a>.</li>
+</ul></section>
+<section aria-labelledby="people"><h2 id="people">People and feasibility</h2>
+<h3>Assignments</h3>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="table-3">
+<table>
+<caption id="table-3">People, their tracks and the items they own</caption>
+<thead><tr>
+<th scope="col">Person</th>
+<th scope="col">Name</th>
+<th scope="col">Track</th>
+<th scope="col">Allocation</th>
+<th scope="col">Start</th>
+<th scope="col">Days off</th>
+<th scope="col">Items owned</th>
+</tr></thead><tbody>
+<tr><th scope="row">tamsin</th><td>Tamsin Hale</td><td>Workflow</td><td>100%</td><td><time datetime="2027-02-01">2027-02-01</time></td><td>1</td><td><span class="tags"><a href="#item-wi-01">WI-01</a>, <a href="#item-wi-03">WI-03</a>, <a href="#item-wi-06">WI-06</a>, <a href="#item-wi-07">WI-07</a>, <a href="#item-wi-09">WI-09</a></span></td></tr>
+<tr><th scope="row">idris</th><td>Idris Okoye</td><td>Experience</td><td>60%</td><td><time datetime="2027-02-01">2027-02-01</time></td><td>1</td><td><span class="tags"><a href="#item-wi-02">WI-02</a>, <a href="#item-wi-04">WI-04</a>, <a href="#item-wi-08">WI-08</a>, <a href="#item-wi-11">WI-11</a></span></td></tr>
+</tbody></table></div>
+<h3>Load</h3>
+<p>Capacity is the working days a person has in the work unit, minus days off, times their percent allocation.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="table-4">
+<table>
+<caption id="table-4">Load: sized days of work against allocated capacity, per person and work unit</caption>
+<thead><tr>
+<th scope="col">Person</th>
+<th scope="col">Alloc</th>
+<th scope="col">WU1</th>
+<th scope="col">WU2</th>
+<th scope="col">WU3</th>
+<th scope="col">WU4</th>
+<th scope="col">WU5</th>
+<th scope="col">Total</th>
+</tr></thead><tbody>
+<tr><th scope="row">tamsin</th><td>100%</td><td>3 of 10d (30%)</td><td>5 of 14d (36%)</td><td>6 of 10d (60%)</td><td>4 of 10d (40%)</td><td>0 of 10d</td><td>18 of 54d (33%)</td></tr>
+<tr><th scope="row">idris</th><td>60%</td><td>3 of 6d (50%)</td><td>4 of 9d (44%)</td><td>4 of 5d (74%)</td><td>0 of 6d</td><td>3 of 6d (50%)</td><td>14 of 32d (43%)</td></tr>
+</tbody></table></div>
+<p>The same values in words:</p><ul><li>tamsin, 100 percent allocated: work unit 1, 3 of 10 days (30 percent); work unit 2, 5 of 14 days (36 percent); work unit 3, 6 of 10 days (60 percent); work unit 4, 4 of 10 days (40 percent); work unit 5, 0 of 10 days; total 18 of 54 days (33 percent).</li><li>idris, 60 percent allocated: work unit 1, 3 of 6 days (50 percent); work unit 2, 4 of 9 days (44 percent); work unit 3, 4 of 5 days (74 percent); work unit 4, 0 of 6 days; work unit 5, 3 of 6 days (50 percent); total 14 of 32 days (43 percent).</li></ul>
+<p>No person is over 100 percent of allocated capacity in any work unit.</p>
+<h3>Fit of each item in its window</h3>
+<p>Every sized item fits between its last dependency and its complete_by date.</p>
+<h3>Earliest finish from sizes alone</h3>
+<p>Forward pass over the dependencies, from sizes and allocation, if nothing else constrained the dates: <a href="#item-wi-01">WI-01</a> to <a href="#item-wi-02">WI-02</a> to <a href="#item-wi-04">WI-04</a> to <a href="#item-wi-08">WI-08</a> to <a href="#item-wi-11">WI-11</a>, ends 2027-03-10. Owners are not serialized in this pass, so the planned dates can end later.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="table-5">
+<table>
+<caption id="table-5">Earliest finish chain</caption>
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Earliest start</th>
+<th scope="col">Earliest finish</th>
+<th scope="col">Working days</th>
+</tr></thead><tbody>
+<tr><th scope="row"><a href="#item-wi-01">WI-01</a></th><td><time datetime="2027-02-01">2027-02-01</time></td><td><time datetime="2027-02-03">2027-02-03</time></td><td>about 3.0</td></tr>
+<tr><th scope="row"><a href="#item-wi-02">WI-02</a></th><td><time datetime="2027-02-04">2027-02-04</time></td><td><time datetime="2027-02-10">2027-02-10</time></td><td>about 5.0</td></tr>
+<tr><th scope="row"><a href="#item-wi-04">WI-04</a></th><td><time datetime="2027-02-11">2027-02-11</time></td><td><time datetime="2027-02-19">2027-02-19</time></td><td>about 6.7</td></tr>
+<tr><th scope="row"><a href="#item-wi-08">WI-08</a></th><td><time datetime="2027-02-22">2027-02-22</time></td><td><time datetime="2027-03-02">2027-03-02</time></td><td>about 6.7</td></tr>
+<tr><th scope="row"><a href="#item-wi-11">WI-11</a></th><td><time datetime="2027-03-03">2027-03-03</time></td><td><time datetime="2027-03-10">2027-03-10</time></td><td>about 5.0</td></tr>
+</tbody></table></div>
+<h3>Critical path through the planned dates</h3>
+<p>The longest dependency chain by calendar days between planned completions: <a href="#item-wi-01">WI-01</a> to <a href="#item-wi-02">WI-02</a> to <a href="#item-wi-04">WI-04</a> to <a href="#item-wi-08">WI-08</a> to <a href="#item-wi-11">WI-11</a>, 79 calendar days. Its end is the plan's end date, the one the target sentence compares.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="table-6">
+<table>
+<caption id="table-6">Critical path items and owners</caption>
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Label</th>
+<th scope="col">Complete by</th>
+<th scope="col">Owner</th>
+</tr></thead><tbody>
+<tr><th scope="row"><a href="#item-wi-01">WI-01</a></th><td>Service scaffold, flag and API contract</td><td><time datetime="2027-02-03">2027-02-03</time></td><td>tamsin (Tamsin Hale)</td></tr>
+<tr><th scope="row"><a href="#item-wi-02">WI-02</a></th><td>Report form and receipt upload</td><td><time datetime="2027-02-10">2027-02-10</time></td><td>idris (Idris Okoye)</td></tr>
+<tr><th scope="row"><a href="#item-wi-04">WI-04</a></th><td>Approver inbox and decisions</td><td><time datetime="2027-03-03">2027-03-03</time></td><td>idris (Idris Okoye)</td></tr>
+<tr><th scope="row"><a href="#item-wi-08">WI-08</a></th><td>Notifications and delegates</td><td><time datetime="2027-03-17">2027-03-17</time></td><td>idris (Idris Okoye)</td></tr>
+<tr><th scope="row"><a href="#item-wi-11">WI-11</a></th><td>Release readiness and runbook</td><td><time datetime="2027-04-21">2027-04-21</time></td><td>idris (Idris Okoye)</td></tr>
+</tbody></table></div>
+<h3>Dependencies that threaten delivery</h3><ul>
+<li><a href="#item-wi-09">WI-09</a> waits for external input: the pilot team, named by the stakeholders</li>
+<li><a href="#item-wi-11">WI-11</a> waits for external input: finance sign-off on the export format and retention period</li>
+<li>WI-01 -&gt; WI-02 -&gt; WI-04 -&gt; WI-08 -&gt; WI-11: tamsin (WI-01), idris (WI-02, WI-04, WI-08, WI-11).</li>
+</ul></section>
+<section aria-labelledby="milestones"><h2 id="milestones">Milestone details</h2>
+<h3 id="milestone-1">Milestone 1, Submit an expense report</h3><dl class="facts">
+<dt>Dates</dt><dd><time datetime="2027-02-01">2027-02-01</time> to <time datetime="2027-02-12">2027-02-12</time></dd>
+<dt>Demonstration</dt><dd><time datetime="2027-02-12">2027-02-12</time></dd>
+<dt>Exit gate</dt><dd>A staff member creates a report with a receipt in the web client and submits it through the service.</dd>
+<dt>Why these items</dt><dd>The service scaffold with the API contract and the report form are the thinnest slice that proves the whole path: a report goes from the web client through the API to the database. The contract comes first so the form starts from a frozen shape at the Contract freeze checkpoint. Routing, rules and export stay out, so the path is proven with the least behavior.</dd>
+<dt>What stakeholders see</dt><dd>The Experience engineer creates a report with one receipt in the web client and submits it. The Workflow engineer shows the Submitted state and the stored receipt in the database from the same run.</dd>
+<dt>Tracks</dt><dd>Workflow (<span class="tags"><a href="#item-wi-01">WI-01</a></span>); Experience (<span class="tags"><a href="#item-wi-02">WI-02</a></span>)</dd>
+<dt>Joint check</dt><dd><time datetime="2027-02-12">2027-02-12</time>, Milestone 1 demonstration: A report with one receipt goes from the form to the Submitted state, with the audit-ready state change visible in the database. Experience drives the form and Workflow shows the database.</dd>
+<dt>Milestone file</dt><dd><a href="https://github.com/sct-will/carrydown-sample/blob/main/docs/spec/m1-submit-report/milestone.md"><code>docs/spec/m1-submit-report/milestone.md</code></a></dd></dl>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="table-7">
+<table>
+<caption id="table-7">Milestone 1 work items</caption>
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Label</th>
+<th scope="col">Owner</th>
+<th scope="col">Complete by</th>
+<th scope="col">Size</th>
+<th scope="col">Depends on</th>
+</tr></thead><tbody>
+<tr><th scope="row"><a href="#item-wi-01">WI-01</a></th><td>Service scaffold, flag and API contract</td><td>tamsin (Tamsin Hale)</td><td><time datetime="2027-02-03">2027-02-03</time></td><td>Medium, about 3 days</td><td>None</td></tr>
+<tr><th scope="row"><a href="#item-wi-02">WI-02</a></th><td>Report form and receipt upload</td><td>idris (Idris Okoye)</td><td><time datetime="2027-02-10">2027-02-10</time></td><td>Medium, about 3 days</td><td><span class="tags"><a href="#item-wi-01">WI-01</a></span></td></tr>
+</tbody></table></div>
+<h3 id="milestone-2">Milestone 2, Route to approvers</h3><dl class="facts">
+<dt>Dates</dt><dd><time datetime="2027-02-15">2027-02-15</time> to <time datetime="2027-03-05">2027-03-05</time></dd>
+<dt>Demonstration</dt><dd><time datetime="2027-03-05">2027-03-05</time></dd>
+<dt>Exit gate</dt><dd>A submitted report reaches the right approvers in order and an approver decides it from the inbox.</dd>
+<dt>Why these items</dt><dd>Routing and the inbox are the two halves of one capability: a submitted report reaches its approvers and they decide it. Neither can be shown alone, because the steps mean nothing without an inbox and the inbox is empty without steps. The Routing meets inbox checkpoint on <time datetime="2027-02-26">2027-02-26</time> joins them a week before the demonstration.</dd>
+<dt>What stakeholders see</dt><dd>The Workflow engineer submits reports in each band of section 3.5 and shows the steps built for them. The Experience engineer approves one report as two approvers in turn from the inbox, and it reaches Approved only after the last step.</dd>
+<dt>Tracks</dt><dd>Workflow (<span class="tags"><a href="#item-wi-03">WI-03</a></span>); Experience (<span class="tags"><a href="#item-wi-04">WI-04</a></span>)</dd>
+<dt>Joint check</dt><dd><time datetime="2027-03-05">2027-03-05</time>, Milestone 2 demonstration: A report is approved by two approvers in order from the inbox in the web client. Workflow starts a report with two steps and Experience approves it at both.</dd>
+<dt>Milestone file</dt><dd><a href="https://github.com/sct-will/carrydown-sample/blob/main/docs/spec/m2-route-to-approvers/milestone.md"><code>docs/spec/m2-route-to-approvers/milestone.md</code></a></dd></dl>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="table-8">
+<table>
+<caption id="table-8">Milestone 2 work items</caption>
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Label</th>
+<th scope="col">Owner</th>
+<th scope="col">Complete by</th>
+<th scope="col">Size</th>
+<th scope="col">Depends on</th>
+</tr></thead><tbody>
+<tr><th scope="row"><a href="#item-wi-03">WI-03</a></th><td>Approval routing engine</td><td>tamsin (Tamsin Hale)</td><td><time datetime="2027-02-19">2027-02-19</time></td><td>Large, about 5 days</td><td><span class="tags"><a href="#item-wi-01">WI-01</a></span></td></tr>
+<tr><th scope="row"><a href="#item-wi-04">WI-04</a></th><td>Approver inbox and decisions</td><td>idris (Idris Okoye)</td><td><time datetime="2027-03-03">2027-03-03</time></td><td>Medium, about 4 days</td><td><span class="tags"><a href="#item-wi-02">WI-02</a>, <a href="#item-wi-03">WI-03</a></span></td></tr>
+</tbody></table></div>
+<h3 id="milestone-3">Milestone 3, Enforce policy</h3><dl class="facts">
+<dt>Dates</dt><dd><time datetime="2027-03-08">2027-03-08</time> to <time datetime="2027-03-19">2027-03-19</time></dd>
+<dt>Demonstration</dt><dd><time datetime="2027-03-19">2027-03-19</time></dd>
+<dt>Exit gate</dt><dd>Every decision obeys the approval limits and separation of duties, every change is in the audit trail, and submitters are notified.</dd>
+<dt>Why these items</dt><dd>Policy can be seen only when a decision is refused, recorded and told to the submitter, so the rules, the audit log and the notifications form one milestone. The rules come first because the delegates and the error display depend on GOV-1. The audit log shares the transaction of each state change (D1, GOV-2.1), so it stays with the rules in the service.</dd>
+<dt>What stakeholders see</dt><dd>The Experience engineer makes a decision that GOV-1 refuses and shows the rule number in the web client. The Workflow engineer shows the audit event of an allowed decision, and the submitter&#x27;s email from the same run is opened.</dd>
+<dt>Tracks</dt><dd>Workflow (<span class="tags"><a href="#item-wi-06">WI-06</a>, <a href="#item-wi-07">WI-07</a></span>); Experience (<span class="tags"><a href="#item-wi-08">WI-08</a></span>)</dd>
+<dt>Joint check</dt><dd><time datetime="2027-03-19">2027-03-19</time>, Milestone 3 demonstration: A decision produces an audit event and a notification, and the submitter sees the new state. Workflow shows the audit event and Experience shows the notification and the submitter&#x27;s view.</dd>
+<dt>Milestone file</dt><dd><a href="https://github.com/sct-will/carrydown-sample/blob/main/docs/spec/m3-enforce-policy/milestone.md"><code>docs/spec/m3-enforce-policy/milestone.md</code></a></dd></dl>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="table-9">
+<table>
+<caption id="table-9">Milestone 3 work items</caption>
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Label</th>
+<th scope="col">Owner</th>
+<th scope="col">Complete by</th>
+<th scope="col">Size</th>
+<th scope="col">Depends on</th>
+</tr></thead><tbody>
+<tr><th scope="row"><a href="#item-wi-06">WI-06</a></th><td>Approval limits and separation of duties</td><td>tamsin (Tamsin Hale)</td><td><time datetime="2027-03-08">2027-03-08</time></td><td>Medium, about 3 days</td><td><span class="tags"><a href="#item-wi-03">WI-03</a></span></td></tr>
+<tr><th scope="row"><a href="#item-wi-07">WI-07</a></th><td>Audit log and retention</td><td>tamsin (Tamsin Hale)</td><td><time datetime="2027-03-17">2027-03-17</time></td><td>Medium, about 3 days</td><td><span class="tags"><a href="#item-wi-03">WI-03</a></span></td></tr>
+<tr><th scope="row"><a href="#item-wi-08">WI-08</a></th><td>Notifications and delegates</td><td>idris (Idris Okoye)</td><td><time datetime="2027-03-17">2027-03-17</time></td><td>Medium, about 4 days</td><td><span class="tags"><a href="#item-wi-04">WI-04</a>, <a href="#item-wi-06">WI-06</a></span></td></tr>
+</tbody></table></div>
+<h3 id="milestone-4">Milestone 4, Pilot with one team</h3><dl class="facts">
+<dt>Dates</dt><dd><time datetime="2027-03-29">2027-03-29</time> to <time datetime="2027-04-09">2027-04-09</time></dd>
+<dt>Demonstration</dt><dd><time datetime="2027-04-09">2027-04-09</time></dd>
+<dt>Exit gate</dt><dd>A pilot team&#x27;s approved reports reach the ledger by the nightly file.</dd>
+<dt>Why these items</dt><dd>The pilot proves the capability finance asked for: approved reports reach the ledger with no manual change (BA-3). The export job is the only new build, and the pilot team&#x27;s real reports are the test of everything shown so far.</dd>
+<dt>What stakeholders see</dt><dd>The Experience engineer walks one pilot report from submit to Approved in the web client. The Workflow engineer runs the nightly job on it and opens the file in the finance tool with no manual change.</dd>
+<dt>One track, because</dt><dd>The pilot adds no screen and no notification. The Experience work it needs is support for the pilot team on the existing web client, which is not a deliverable item.</dd>
+<dt>Tracks</dt><dd>Workflow (<span class="tags"><a href="#item-wi-09">WI-09</a></span>)</dd>
+<dt>Joint check</dt><dd><time datetime="2027-04-09">2027-04-09</time>, Pilot readout: The nightly file for the pilot team&#x27;s reports opens in the finance tool with no manual change. Workflow produces the file, and Workflow and Experience open it together and verify the checksum.</dd>
+<dt>Milestone file</dt><dd><a href="https://github.com/sct-will/carrydown-sample/blob/main/docs/spec/m4-pilot/milestone.md"><code>docs/spec/m4-pilot/milestone.md</code></a></dd></dl>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="table-10">
+<table>
+<caption id="table-10">Milestone 4 work items</caption>
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Label</th>
+<th scope="col">Owner</th>
+<th scope="col">Complete by</th>
+<th scope="col">Size</th>
+<th scope="col">Depends on</th>
+</tr></thead><tbody>
+<tr><th scope="row"><a href="#item-wi-09">WI-09</a></th><td>Ledger export job</td><td>tamsin (Tamsin Hale)</td><td><time datetime="2027-04-06">2027-04-06</time></td><td>Medium, about 4 days</td><td><span class="tags"><a href="#item-wi-07">WI-07</a></span></td></tr>
+</tbody></table></div>
+<h3 id="milestone-5">Milestone 5, Release</h3><dl class="facts">
+<dt>Dates</dt><dd><time datetime="2027-04-12">2027-04-12</time> to <time datetime="2027-04-23">2027-04-23</time></dd>
+<dt>Demonstration</dt><dd><time datetime="2027-04-23">2027-04-23</time></dd>
+<dt>Exit gate</dt><dd>The flag is on in production, the runbook is handed to operations and finance has signed off.</dd>
+<dt>Why these items</dt><dd>Release proves the project can be released and run: the rehearsal with the flag on, the runbook handed to operations and the finance sign-off. It holds one item because everything it rehearses was built and shown in milestones 1 to 4.</dd>
+<dt>What stakeholders see</dt><dd>The Experience engineer shows the rehearsal record, then submits and approves a report in staging with the flag on. The Workflow engineer shows the nightly file, its checksum and the audit events from the same run, then switches the flag off.</dd>
+<dt>One track, because</dt><dd>Release readiness is one item of rehearsal and runbook work. It sits on the Experience track because the rehearsal runs through the web client. The Workflow engineer takes part in the rehearsal and owns no new item.</dd>
+<dt>Tracks</dt><dd>Experience (<span class="tags"><a href="#item-wi-11">WI-11</a></span>)</dd>
+<dt>Joint check</dt><dd><time datetime="2027-04-23">2027-04-23</time>, Release: The release rehearsal passes with the flag on in the staging environment. Experience runs it through the web client and Workflow shows the file, the checksum and the audit events.</dd>
+<dt>Milestone file</dt><dd><a href="https://github.com/sct-will/carrydown-sample/blob/main/docs/spec/m5-release/milestone.md"><code>docs/spec/m5-release/milestone.md</code></a></dd></dl>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="table-11">
+<table>
+<caption id="table-11">Milestone 5 work items</caption>
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Label</th>
+<th scope="col">Owner</th>
+<th scope="col">Complete by</th>
+<th scope="col">Size</th>
+<th scope="col">Depends on</th>
+</tr></thead><tbody>
+<tr><th scope="row"><a href="#item-wi-11">WI-11</a></th><td>Release readiness and runbook</td><td>idris (Idris Okoye)</td><td><time datetime="2027-04-21">2027-04-21</time></td><td>Medium, about 3 days</td><td><span class="tags"><a href="#item-wi-08">WI-08</a>, <a href="#item-wi-09">WI-09</a></span></td></tr>
+</tbody></table></div>
+</section>
+<section aria-labelledby="work-items"><h2 id="work-items">Work item details</h2>
+<div class="item"><h3 id="item-wi-01">WI-01 Service scaffold, flag and API contract</h3><dl class="facts">
+<dt>Milestone</dt><dd><a href="#milestone-1">Milestone 1, Submit an expense report</a></dd>
+<dt>Track</dt><dd>Workflow</dd>
+<dt>Owner</dt><dd>tamsin (Tamsin Hale)</dd>
+<dt>Complete by</dt><dd><time datetime="2027-02-03">2027-02-03</time></dd>
+<dt>Checkpoint</dt><dd><time datetime="2027-02-05">2027-02-05</time>, Contract freeze</dd>
+<dt>Size</dt><dd>Medium, about 3 days</dd>
+<dt>Depends on</dt><dd>None</dd>
+<dt>Unblocks</dt><dd><span class="tags"><a href="#item-wi-02">WI-02</a>, <a href="#item-wi-03">WI-03</a></span></dd>
+<dt>Theme</dt><dd>expense service</dd>
+</dl>
+<h4>Sources</h4><ul><li>Architecture document: Sections 3.1, 3.2, 5.1, 7.1 <span class="muted">(rendering not available)</span></li></ul>
+<h4>Why this work item exists</h4><p>Staff submit reports by email and spreadsheet, and nothing in the company can show who approved what (section 1.1). Two tracks must build the replacement at the same time, the Workflow track for the service and the Experience track for the web client. They can only do that if the interface between them is written down first (DS-1.4, section 5.1). This item is separate because every other item needs its pieces. It creates the service skeleton, the feature flag, the API contract for section 7.1, the first migration and a stub the web client can call on day one. Without it WI-02 cannot start, and WI-03 has no service to put the routing engine in.</p>
+<h4>Acceptance criteria</h4><ul class="checks">
+<li>With the flag unset, <code>GET</code> on the health check answers 200 and <code>GET /v1/reports/{id}</code> answers 404 (<code>tests/flags.test.js</code>).</li>
+<li>With the flag off, every one of the nine endpoints of section 7.1 returns the status 404 (<code>tests/flags.test.js</code>).</li>
+<li>With the flag on, each of the nine endpoints answers with its success status from section 7.1 and a body that validates against <code>contracts/openapi.yaml</code> (<code>tests/contract/</code>).</li>
+<li>Each of the five error codes has a contract example with the status of the Contract table, and the stub returns it through the envelope (<code>tests/contract/</code>).</li>
+<li>No error response bypasses the envelope. A response with a missing <code>request_id</code> or <code>code</code> fails the contract test (DS-1.6).</li>
+<li>The first migration creates the six tables of section 3.3 with the listed fields, and runs on an empty database (<code>tests/migrations.test.js</code>, DS-1.5).</li>
+<li><code>npm run lint</code> reports no warnings and <code>npm test</code> and <code>npm run test:contract</code> both pass in CI (DS-1.2, DS-1.3).</li>
+<li>The flag is off by default, and with it off nothing observable changes except the health check (DS-1.1).</li>
+<li>No fixture, log line or test holds a real name, email address, amount or receipt (DS-1.8, GOV-2.6).</li>
+<li>The pull request description lists these criteria and the proof for each, and each pull request stays under 400 changed lines where possible (DS-1.7).</li>
+</ul>
+<h4>Watch out for</h4><ul>
+<li>The flag gate must sit in front of everything, including routes added later. A route added after this item that skips the gate breaks DS-1.1 and section 3.6.</li>
+<li>The health check path is not in the ground truth, and section 7.1 says all paths start with <code>/v1</code>. Put the health check outside <code>/v1</code>, name it in the contract file and in the pull request, and tell the Experience track.</li>
+<li>Section 7.1 says &quot;a page&quot; for the inbox and audit answers but gives no shape. Define one small shape in the contract, an <code>items</code> list and a <code>next_cursor</code>, and confirm it at the Contract freeze checkpoint.</li>
+<li>The ground truth does not say what happens without <code>X-Employee-Id</code>. Do not invent a rule. The stub uses a fixed example identifier and the question goes to the checkpoint.</li>
+<li>Migrations only move forward (section 3.6, DS-1.5). The &quot;copy of the previous schema&quot; test has nothing to copy until the second migration, so this migration needs the empty database test only.</li>
+<li>The accepted flag values are not given. This item treats only <code>true</code> as on, so a typing mistake leaves the feature off.</li>
+</ul>
+<p>Specification file: <a href="https://github.com/sct-will/carrydown-sample/blob/main/docs/spec/m1-submit-report/wi-01-service-scaffold.md"><code>docs/spec/m1-submit-report/wi-01-service-scaffold.md</code></a></p></div>
+<div class="item"><h3 id="item-wi-02">WI-02 Report form and receipt upload</h3><dl class="facts">
+<dt>Milestone</dt><dd><a href="#milestone-1">Milestone 1, Submit an expense report</a></dd>
+<dt>Track</dt><dd>Experience</dd>
+<dt>Owner</dt><dd>idris (Idris Okoye)</dd>
+<dt>Complete by</dt><dd><time datetime="2027-02-10">2027-02-10</time></dd>
+<dt>Checkpoint</dt><dd><time datetime="2027-02-12">2027-02-12</time>, Milestone 1 demonstration</dd>
+<dt>Size</dt><dd>Medium, about 3 days</dd>
+<dt>Depends on</dt><dd><span class="tags"><a href="#item-wi-01">WI-01</a></span></dd>
+<dt>Unblocks</dt><dd><span class="tags"><a href="#item-wi-04">WI-04</a></span></dd>
+<dt>Theme</dt><dd>web client</dd>
+</dl>
+<h4>Sources</h4><ul><li>Architecture document: Sections 2.1, 3.3, 6.2, 7.1 <span class="muted">(rendering not available)</span></li></ul>
+<h4>Why this work item exists</h4><p>Staff submit reports by email and spreadsheet today, and finance re-keys every line (section 1.1). Goal G1 is that a staff member submits a report with receipts from a web form (section 1.2). The form is a separate item because it is the first screen of the Experience track, it carries the edge cases of section 6.2 (a receipt that covers several lines, a report in mixed currencies, a returned report) and it must meet the Web Content Accessibility Guidelines (WCAG) 2.2 level AA from the start (NFR-3). Without it, milestone 1 has nothing a staff member can use, and the approver inbox (WI-04) has no submitted reports to show.</p>
+<h4>Acceptance criteria</h4><ul class="checks">
+<li>Creating a draft calls POST /reports and the response validates against <code>contracts/openapi.yaml</code> (<code>tests/contract/web-client-calls.test.js</code>).</li>
+<li>A line has the six FR-1 fields, and an E_VALIDATION message shows next to the field it names (<code>tests/report-form.test.js</code>).</li>
+<li>A saved draft reopens with the same lines and receipts, and nothing is sent to submit (<code>tests/report-form.test.js</code>, BA-1).</li>
+<li>The uploader refuses a file type outside PDF, PNG and JPEG, a file over 10 MB and a 21st receipt before sending, and shows the service message when the service refuses (<code>tests/receipt-upload.test.js</code>, FR-2).</li>
+<li>A receipt with no line link stays in the report list and can cover several lines (<code>tests/receipt-upload.test.js</code>, 6.2 item 1).</li>
+<li>Amounts display from integer cents with no floating point sums, and the total shown is the service&#x27;s <code>base_total_cents</code> (<code>tests/money-display.test.js</code>, 6.2 item 2).</li>
+<li>After submit the form is read only and the state shown comes from the response. E_STATE and E_LIMIT each show their message with the request identifier (<code>tests/report-form.test.js</code>, FR-3).</li>
+<li>A Returned report shows the approver&#x27;s comment and can be edited and submitted again (<code>tests/report-form.test.js</code>, 6.2 item 3).</li>
+<li>With the flag off the page shows a &quot;not available&quot; state, and no console error or stack trace reaches the user (<code>tests/report-form.test.js</code>, DS-1.1).</li>
+<li>The recorded keyboard and screen reader walkthrough and the automated check show no WCAG 2.2 AA failure on the page (NFR-3).</li>
+<li><code>npm test</code>, <code>npm run test:contract</code> and <code>npm run lint</code> pass. No fixture or log line holds a real name, amount or receipt (DS-1.2, DS-1.3, DS-1.8, GOV-2.6).</li>
+</ul>
+<h4>Watch out for</h4><ul>
+<li>The ground truth has no endpoint that lists a person&#x27;s own reports. BA-1 asks to finish on another device, so the page address carries the report id and a person reopens the draft by that link. A list endpoint is a contract change in its own pull request, raised with the stakeholders.</li>
+<li>Never use floating point for money. Amounts are integer cents. Format by the currency&#x27;s minor unit and verify at implementation how the service treats currencies without two decimals, because the ground truth only says cents.</li>
+<li>PUT /reports/{id} replaces the line items, so line item ids may change and a receipt link may point at an old id. Re-read the report after every save and never cache line ids.</li>
+<li>The client checks for type, size and count are for convenience. The service is the control. In the spirit of GOV-1.7, the web client is never the control. The ground truth does not say whether 10 MB means 10,000,000 or 10,485,760 bytes. Agree one value with the Workflow track and write it in the contract.</li>
+<li>Receipts may hold personal data (R4). Never log file names or contents, never keep file bytes in browser storage and never put them in error reports.</li>
+<li>POST /reports/{id}/submit answers 202 with the state, so routing may follow later. Do not show In approval before reading it. Show E_LIMIT when it arrives, with the offline exception process from section 3.5.</li>
+<li>No item in the plan says which Workflow work replaces the stub answers with stored data before 2027-02-12. The joint check needs a real state change in the database, so raise this at the Contract freeze checkpoint on 2027-02-05. This item has the four working days from 2027-02-05 to 2027-02-10.</li>
+</ul>
+<p>Specification file: <a href="https://github.com/sct-will/carrydown-sample/blob/main/docs/spec/m1-submit-report/wi-02-report-form.md"><code>docs/spec/m1-submit-report/wi-02-report-form.md</code></a></p></div>
+<div class="item"><h3 id="item-wi-03">WI-03 Approval routing engine</h3><dl class="facts">
+<dt>Milestone</dt><dd><a href="#milestone-2">Milestone 2, Route to approvers</a></dd>
+<dt>Track</dt><dd>Workflow</dd>
+<dt>Owner</dt><dd>tamsin (Tamsin Hale)</dd>
+<dt>Complete by</dt><dd><time datetime="2027-02-19">2027-02-19</time></dd>
+<dt>Checkpoint</dt><dd><time datetime="2027-02-26">2027-02-26</time>, Routing meets inbox</dd>
+<dt>Size</dt><dd>Large, about 5 days</dd>
+<dt>Depends on</dt><dd><span class="tags"><a href="#item-wi-01">WI-01</a></span></dd>
+<dt>Unblocks</dt><dd><span class="tags"><a href="#item-wi-04">WI-04</a>, <a href="#item-wi-06">WI-06</a>, <a href="#item-wi-07">WI-07</a></span></dd>
+<dt>Theme</dt><dd>expense service</dd>
+</dl>
+<h4>Sources</h4><ul><li>Architecture document: Sections 3.4, 3.5, 7.1 <span class="muted">(rendering not available)</span></li></ul>
+<h4>Why this work item exists</h4><p>A submitted report must reach the right approvers without manual routing (goal G2 in section 1.2, requirement FR-4 in section 2.1). Section 3.5 turns the base total into an ordered list of approval steps. Section 3.4 lists the only state changes a report may make. Without this item a draft can be submitted but nobody can decide it, because no steps exist. It is its own item because the approver inbox (WI-04), the rules module (WI-06) and the audit writer (WI-07) all read the steps and states that it creates.</p>
+<h4>Acceptance criteria</h4><ul class="checks">
+<li>The base total is computed in cents by the rule of section 6.2 item 2, and each row of the table in section 3.5 stores its steps in order with the roles named (<code>tests/routing.engine.test.js</code>).</li>
+<li>A base total of 2500001 cents answers E_LIMIT with status 422 and leaves the report and its steps unchanged (<code>tests/routing.states.test.js</code>).</li>
+<li>When an approver is the submitter, the step moves up the reporting line (<code>tests/routing.engine.test.js</code>).</li>
+<li>Every row of the section 3.4 table works, and every other transition answers E_STATE with status 409 (<code>tests/routing.states.test.js</code>).</li>
+<li>A later step does not appear in the inbox until the earlier step approves (<code>tests/contract/routing.contract.test.js</code>).</li>
+<li>The reminder is due after 3 business days and the escalation after 5, and a weekend submission counts from the next Monday (<code>tests/routing.business-days.test.js</code>).</li>
+<li>Escalation changes only the approver of the overdue step and every handler for <code>afterChange</code> is called in the same transaction (<code>tests/routing.engine.test.js</code>).</li>
+<li>A blank comment on reject or return answers E_VALIDATION naming the field, and every error uses the envelope (<code>tests/contract/routing.contract.test.js</code>).</li>
+<li>With <code>EXPENSE_APPROVALS_ENABLED</code> off, the three endpoints answer 404 (<code>tests/contract/routing.contract.test.js</code>).</li>
+<li>No log line, test fixture or error message carries an amount or a comment (reviewed in the pull request).</li>
+</ul>
+<h4>Watch out for</h4><ul>
+<li>Reminders. The business analyst note asks for 2 business days (section 6.1 and 6.2 item 6). Section 3.5 says 3. Use 3. The next version of the document should settle the number.</li>
+<li>Step states are not listed in the ground truth. Choose the smallest set, record it in <code>contracts/openapi.yaml</code> and keep rows after a return so the history stays (GOV-2.4, the seven year keep rule).</li>
+<li>Business days are Monday to Friday. The ground truth names no public holidays, so do not invent a calendar. The clock for a step starts at the earlier step&#x27;s <code>decided_at</code>, or at <code>submitted_at</code> for step 1, and a weekend start counts from the next Monday. No new column is needed. The ground truth also names no scheduler for reminders and escalations, so provide the functions and a tested entry point and raise the owner at the checkpoint.</li>
+<li>If the move up the line lands on a person who already holds a step, move up again, because GOV-1.3, the rule that the people in one route differ, needs different people. The ground truth does not say this, so test and mention it.</li>
+<li>Whether an E_LIMIT submit leaves the report in Draft or Returned is not stated. Leave it unchanged and say so in the pull request.</li>
+</ul>
+<p>Specification file: <a href="https://github.com/sct-will/carrydown-sample/blob/main/docs/spec/m2-route-to-approvers/wi-03-routing-engine.md"><code>docs/spec/m2-route-to-approvers/wi-03-routing-engine.md</code></a></p></div>
+<div class="item"><h3 id="item-wi-04">WI-04 Approver inbox and decisions</h3><dl class="facts">
+<dt>Milestone</dt><dd><a href="#milestone-2">Milestone 2, Route to approvers</a></dd>
+<dt>Track</dt><dd>Experience</dd>
+<dt>Owner</dt><dd>idris (Idris Okoye)</dd>
+<dt>Complete by</dt><dd><time datetime="2027-03-03">2027-03-03</time></dd>
+<dt>Checkpoint</dt><dd><time datetime="2027-03-05">2027-03-05</time>, Milestone 2 demonstration</dd>
+<dt>Size</dt><dd>Medium, about 4 days</dd>
+<dt>Depends on</dt><dd><span class="tags"><a href="#item-wi-02">WI-02</a>, <a href="#item-wi-03">WI-03</a></span></dd>
+<dt>Unblocks</dt><dd><span class="tags"><a href="#item-wi-08">WI-08</a></span></dd>
+<dt>Theme</dt><dd>web client</dd>
+</dl>
+<h4>Sources</h4><ul><li>Architecture document: Sections 2.1, 3.4, 6.1, 7.1 <span class="muted">(rendering not available)</span></li></ul>
+<h4>Why this work item exists</h4><p>Approvers cannot decide a report that they cannot see. A report waits 11 days on average for approval today, and managers decide in the gaps of their day (1.1, 6.1). The functional requirements (FR) of 2.1 ask for one inbox, oldest first (FR-5), and for approve, reject and return, with a comment on the last two (FR-6). The business analyst (BA) findings add that the total and the submitter must be visible without opening a report (BA-2) and that a comment on a return is not optional (BA-5). This item is separate because it needs submitted reports from WI-02 and approval steps from WI-03. Without it the gate of milestone 2, an approver decides a report from the inbox, cannot be shown, and WI-08 has no inbox to extend.</p>
+<h4>Acceptance criteria</h4><ul class="checks">
+<li><code>GET /inbox</code> rows are shown oldest first, in the order returned, with submitter and base total visible, the total formatted from integer cents such as 25,000.00 (<code>tests/inbox.test.js</code>).</li>
+<li>Approve, reject and return each send the body of 7.1 to <code>POST /reports/{id}/decisions</code>. Reject and return with a blank comment send no request and show an error tied to the field (<code>tests/decision-dialog.test.js</code>).</li>
+<li>An E_FORBIDDEN response shows its message and the rule number from <code>rule</code>, and the report stays in the inbox (<code>tests/decision-errors.test.js</code>).</li>
+<li>An E_STATE response tells the approver the report changed and reloads the inbox (<code>tests/decision-errors.test.js</code>).</li>
+<li>The client holds no copy of the GOV-1 rules. Every refusal shown comes from the service (GOV-1.7; review of <code>web/src/</code> recorded in the pull request).</li>
+<li>The inbox and dialog work by keyboard alone, with focus kept in the dialog and returned on close, and are announced by a screen reader, to WCAG 2.2 level AA (recorded walkthrough).</li>
+<li>Requests and responses validate against <code>contracts/openapi.yaml</code> (<code>tests/contract/inbox-decisions.test.js</code>, <code>npm run test:contract</code>).</li>
+<li>With the flag off, the service answers 404 to <code>GET /inbox</code> and the client shows a plain not available message (DS-1.1, <code>tests/inbox-api.test.js</code>).</li>
+<li>No comment, amount or identity is written to the browser console, a URL or a fixture that holds real data (DS-1.8, review recorded).</li>
+<li><code>npm run lint</code> passes with no warnings, and <code>npm test</code> and <code>npm run test:contract</code> pass (DS-1.2, DS-1.3).</li>
+</ul>
+<h4>Watch out for</h4><ul>
+<li>GOV-1.7. Hiding or disabling a button is never the control. A button that looks allowed may still be refused, so always handle E_FORBIDDEN.</li>
+<li>Show the rule number from the <code>rule</code> field. Do not parse it out of <code>message</code>, whose wording may change.</li>
+<li>E_STATE happens when two people act on one report, or the report moved since the page loaded. 7.1 has no version field in the decision request, so do not invent one.</li>
+<li>E_NOT_FOUND also covers a report the caller may not know exists. Say only that it is not available, never why.</li>
+<li>Comments can hold personal data. Do not log them, put them in a URL, or keep them after the dialog closes. Money is integer cents (3.3). Format it, never use floating point.</li>
+<li>E_FORBIDDEN cannot be tested against real rules before WI-06 lands on 2027-03-08. Keep the fixture, then repeat the check with real rules.</li>
+</ul>
+<p>Specification file: <a href="https://github.com/sct-will/carrydown-sample/blob/main/docs/spec/m2-route-to-approvers/wi-04-approver-inbox.md"><code>docs/spec/m2-route-to-approvers/wi-04-approver-inbox.md</code></a></p></div>
+<div class="item"><h3 id="item-wi-06">WI-06 Approval limits and separation of duties</h3><dl class="facts">
+<dt>Milestone</dt><dd><a href="#milestone-3">Milestone 3, Enforce policy</a></dd>
+<dt>Track</dt><dd>Workflow</dd>
+<dt>Owner</dt><dd>tamsin (Tamsin Hale)</dd>
+<dt>Complete by</dt><dd><time datetime="2027-03-08">2027-03-08</time></dd>
+<dt>Checkpoint</dt><dd><time datetime="2027-03-12">2027-03-12</time>, Rules meet routing</dd>
+<dt>Size</dt><dd>Medium, about 3 days</dd>
+<dt>Depends on</dt><dd><span class="tags"><a href="#item-wi-03">WI-03</a></span></dd>
+<dt>Unblocks</dt><dd><span class="tags"><a href="#item-wi-08">WI-08</a></span></dd>
+<dt>Theme</dt><dd>expense service</dd>
+</dl>
+<h4>Sources</h4><ul><li>Architecture document: Sections 3.5, 4.1, 7.1 <span class="muted">(rendering not available)</span></li></ul>
+<h4>Why this work item exists</h4><p>Staff approve money, so the finance policy team set two things in GOV-1, the rule on approval limits and separation of duties (section 4.1). Nobody may decide their own report, people in one route must differ, delegates have limits, and nothing above 25,000.00 is approved in the service. Routing (WI-03) puts the right people in the steps, but it does not stop a wrong person from calling the decision endpoint. The control must sit on the server for every decision (GOV-1.7), so it is a separate item with one test per rule. Without it the delegate work in WI-08 has no limit to honor, and goal G3 in section 1.2 is not met.</p>
+<h4>Acceptance criteria</h4><ul class="checks">
+<li>GOV-1.1 refuses approve, reject and return by the submitter, and by a delegate who is the submitter (<code>tests/rules.test.js</code>).</li>
+<li>GOV-1.2 refuses an approver who is not above the submitter and not a finance reviewer (<code>tests/rules.test.js</code>).</li>
+<li>GOV-1.3 refuses a person who already decided or holds another step of the same report (<code>tests/rules.test.js</code>).</li>
+<li>GOV-1.4 refuses a delegate outside the dates, and on a report the delegator submitted, and allows the first and last day (<code>tests/rules.test.js</code>).</li>
+<li>GOV-1.5 refuses an approval above the limit of the role, and any approval above 25,000.00 (<code>tests/rules.test.js</code>).</li>
+<li>GOV-1.6 answers E_FORBIDDEN (403) with <code>rule</code> set, and the report, steps and audit rows are unchanged (<code>tests/contract/rules.contract.test.js</code>).</li>
+<li>GOV-1.7 holds with the web client absent, for every rule (<code>tests/contract/rules.contract.test.js</code>).</li>
+<li>Each refusal message starts with the rule number, as in the example of section 7.1, and holds no amount, name or comment (<code>tests/rules.test.js</code>).</li>
+<li>No log line written during a refusal carries an amount or a comment (GOV-2.6, the audit and retention rule on log lines), checked by capturing the output in <code>tests/rules.test.js</code>.</li>
+<li>With <code>EXPENSE_APPROVALS_ENABLED</code> off the decision endpoint answers 404 and the module is not called (<code>tests/contract/rules.contract.test.js</code>).</li>
+<li>The placeholder <code>checkRules</code> no longer exists, and <code>npm test</code>, <code>npm run test:contract</code> and <code>npm run lint</code> pass.</li>
+</ul>
+<h4>Watch out for</h4><ul>
+<li>Section 3.5 puts a line manager first on routes up to 25,000.00, while GOV-1.5 says a line manager counts only up to 5,000.00. Read &quot;counts&quot; as the approval that completes the report. Refuse an approve with GOV-1.5 when the last step approver&#x27;s role limit is below the total, and always above 25,000.00. The ground truth gives the finance reviewer no limit, so use 25,000.00. Confirm with the finance policy team.</li>
+<li>Order of checks is not stated. Do E_NOT_FOUND, E_VALIDATION and E_STATE first, then the rules in ascending rule number, and return the first refusal. Say so in the pull request.</li>
+<li>A caller who is neither the current approver nor an active delegate is refused by a role check, which has no GOV rule. The ground truth gives no value for <code>rule</code> then, so settle it in a contract pull request.</li>
+<li>GOV-1.3 and a delegate. Treat the person who acts as the person in the step, so a delegate who holds another step of the same report is refused.</li>
+<li>Compare dates as UTC (Coordinated Universal Time) dates. Whether the last day is included is not stated, so include it and test it.</li>
+<li>A refusal must not leak. Keep amounts, names and comments out of the message and out of log lines (GOV-2.6).</li>
+</ul>
+<p>Specification file: <a href="https://github.com/sct-will/carrydown-sample/blob/main/docs/spec/m3-enforce-policy/wi-06-limits-and-duties.md"><code>docs/spec/m3-enforce-policy/wi-06-limits-and-duties.md</code></a></p></div>
+<div class="item"><h3 id="item-wi-07">WI-07 Audit log and retention</h3><dl class="facts">
+<dt>Milestone</dt><dd><a href="#milestone-3">Milestone 3, Enforce policy</a></dd>
+<dt>Track</dt><dd>Workflow</dd>
+<dt>Owner</dt><dd>tamsin (Tamsin Hale)</dd>
+<dt>Complete by</dt><dd><time datetime="2027-03-17">2027-03-17</time></dd>
+<dt>Checkpoint</dt><dd><time datetime="2027-03-19">2027-03-19</time>, Milestone 3 demonstration</dd>
+<dt>Size</dt><dd>Medium, about 3 days</dd>
+<dt>Depends on</dt><dd><span class="tags"><a href="#item-wi-03">WI-03</a></span></dd>
+<dt>Unblocks</dt><dd><span class="tags"><a href="#item-wi-09">WI-09</a></span></dd>
+<dt>Theme</dt><dd>expense service</dd>
+</dl>
+<h4>Sources</h4><ul><li>Architecture document: Sections 3.3, 4.2 <span class="muted">(rendering not available)</span></li></ul>
+<h4>Why this work item exists</h4><p>Today nobody can show who approved what, or when, and two audit findings last year named the missing trail (section 1.1). GOV-2, the audit and retention rule owned by internal audit (section 4.2), asks for a trail that cannot be edited, is written with every change, and is deleted only after 7 years. Goal G4 in section 1.2 depends on it. It is its own item because the guarantees live in the database (rights, one transaction) and not in the routing logic. The ledger export in WI-09 must record its own events through the writer, so it waits for this item.</p>
+<h4>Acceptance criteria</h4><ul class="checks">
+<li>Every transition of the section 3.4 table and every escalation writes exactly one <code>audit_event</code> in the same transaction (<code>tests/audit.writer.test.js</code>).</li>
+<li>When the audit write fails, the report, steps and version are unchanged and the caller gets an error envelope (<code>tests/audit.writer.test.js</code>).</li>
+<li>The application account can insert and select on <code>audit_event</code>, and update and delete are refused by the database (<code>tests/audit.permissions.test.js</code>).</li>
+<li><code>detail</code> accepts identifiers only, and a comment, amount, name or email address is refused (<code>tests/audit.writer.test.js</code>).</li>
+<li>An auditor reading <code>GET /reports/{id}/audit</code> gets a page and one new <code>audit.viewed</code> event per call. Anyone else gets E_FORBIDDEN and no event (<code>tests/contract/audit.contract.test.js</code>).</li>
+<li>Log lines from a decision carry the report identifier and event type, and no amount, comment or receipt content (<code>tests/audit.logs.test.js</code>).</li>
+<li>The retention job deletes nothing younger than 7 years from <code>decided_at</code>, and nothing under a legal hold (<code>tests/audit.retention.test.js</code>).</li>
+<li>The job removes the receipt files together with their report and leaves other reports untouched (<code>tests/audit.retention.test.js</code>).</li>
+<li>The migration passes on an empty database and on a copy of the previous schema (<code>tests/migrations.audit.test.js</code>).</li>
+<li>With <code>EXPENSE_APPROVALS_ENABLED</code> off the audit endpoint answers 404 (<code>tests/contract/audit.contract.test.js</code>).</li>
+<li>No fixture, log or test holds a secret or personal data (DS-1.8), recorded in the pull request.</li>
+</ul>
+<h4>Watch out for</h4><ul>
+<li>The retention job must delete, while the application account must not. Run the job as a separate database role that only the job uses. The ground truth does not name it, so confirm with internal audit.</li>
+<li>Section 3.3 has no legal hold field. This item adds a boolean on <code>report</code>, false by default, in a forward migration. Confirm with internal audit.</li>
+<li>A write failure has no code in the table of section 7.1. Answer status 500 in the envelope and put the new code in a contract pull request (DS-1.4).</li>
+<li>An approve that is not the last step keeps the state In approval, so <code>from_state</code> equals <code>to_state</code>. Write the event anyway.</li>
+<li>The ground truth gives no actor for events the service causes, such as <code>routed</code>. Use a fixed service identifier from configuration, never a name.</li>
+<li>Count <code>audit.viewed</code> once per request, including later pages. A refused read writes none. If the event cannot be written, the read fails.</li>
+<li>Reports never decided have no decision date, so the job leaves them alone.</li>
+</ul>
+<p>Specification file: <a href="https://github.com/sct-will/carrydown-sample/blob/main/docs/spec/m3-enforce-policy/wi-07-audit-log.md"><code>docs/spec/m3-enforce-policy/wi-07-audit-log.md</code></a></p></div>
+<div class="item"><h3 id="item-wi-08">WI-08 Notifications and delegates</h3><dl class="facts">
+<dt>Milestone</dt><dd><a href="#milestone-3">Milestone 3, Enforce policy</a></dd>
+<dt>Track</dt><dd>Experience</dd>
+<dt>Owner</dt><dd>idris (Idris Okoye)</dd>
+<dt>Complete by</dt><dd><time datetime="2027-03-17">2027-03-17</time></dd>
+<dt>Checkpoint</dt><dd><time datetime="2027-03-19">2027-03-19</time>, Milestone 3 demonstration</dd>
+<dt>Size</dt><dd>Medium, about 4 days</dd>
+<dt>Depends on</dt><dd><span class="tags"><a href="#item-wi-04">WI-04</a>, <a href="#item-wi-06">WI-06</a></span></dd>
+<dt>Unblocks</dt><dd><span class="tags"><a href="#item-wi-11">WI-11</a></span></dd>
+<dt>Theme</dt><dd>notification worker</dd>
+</dl>
+<h4>Sources</h4><ul><li>Architecture document: Sections 6.1, 6.2, 7.2 <span class="muted">(rendering not available)</span></li></ul>
+<h4>Why this work item exists</h4><p>Submitters do not learn what happened to a report, and reports wait when a manager is on leave (6.1 BA-4, BA-5). The functional requirements (FR) of 2.1 ask that the submitter is told of each decision and state change (FR-7) and that an approver can name a delegate for a range of dates (FR-8). The business analyst (BA) findings add that a delegate fixes most of the waiting and that a return needs a visible reason. The Experience track owns the notification worker and the delegate screen (3.2). This item is separate because it needs the inbox and decisions of WI-04 to cause state changes and the rules of WI-06 to govern delegates. Without it the gate of milestone 3, submitters are notified, cannot be shown, and WI-11 has no notification path to rehearse.</p>
+<h4>Acceptance criteria</h4><ul class="checks">
+<li>For each valid event the worker sends exactly one email to <code>recipient_id</code>, for every from and to pair of 3.4 (<code>tests/notify-worker.test.js</code>).</li>
+<li>Fixture events carry only the eight fields of 7.2 (<code>tests/contract/notification-event.test.js</code>).</li>
+<li>Amounts and comments come from <code>GET /reports/{id}</code> read with the service account. A comment appears only when <code>comment_present</code> is true (<code>tests/notify-worker.test.js</code>).</li>
+<li>The same event_id delivered twice sends one email (<code>tests/notify-worker.test.js</code>).</li>
+<li>Captured log lines hold report ids and event types only, with no amount, comment, receipt content or address (GOV-2.6, <code>tests/notify-worker.test.js</code>).</li>
+<li>A reminder goes to the current approver on the third business day and not on the second, and a weekend submission counts from the next Monday (<code>tests/notify-reminder.test.js</code>).</li>
+<li>The delegate screen saves with <code>PUT /delegates</code>, blocks an end date before the start date and shows service errors from the envelope (<code>tests/delegates-screen.test.js</code>).</li>
+<li>Requests and responses of <code>PUT /delegates</code> validate against <code>contracts/openapi.yaml</code> (<code>tests/contract/delegates.contract.test.js</code>).</li>
+<li>A delegate sees the approver&#x27;s inbox inside the range, and a decision outside it shows the GOV-1.4 refusal (recorded run, with WI-06 merged).</li>
+<li>The delegate screen works by keyboard and a screen reader, to WCAG, the Web Content Accessibility Guidelines, 2.2 level AA (recorded walkthrough).</li>
+<li>With the flag off the worker sends nothing and <code>PUT /delegates</code> answers 404 (DS-1.1, <code>tests/notify-worker.test.js</code>).</li>
+<li><code>npm run lint</code>, <code>npm test</code> and <code>npm run test:contract</code> pass, and no secret or personal data is in code, tests, logs or fixtures (DS-1.3, DS-1.8).</li>
+</ul>
+<h4>Watch out for</h4><ul>
+<li>Reminder days. BA-6 (6.1) and 6.2 item 6 ask for 2 business days. Section 3.5 says 3. The architecture document is the ground truth and an earlier section wins over the business analyst note, so use 3. The next document version should settle the number. Keep it in one constant.</li>
+<li>7.2 defines only <code>report.state_changed</code>. It defines no reminder or escalation event. Agree with the Workflow track how the worker learns a reminder is due. Do not invent an event type without a contract pull request.</li>
+<li>The email may hold amounts and comments, but the event, the queue and the logs must not (R4 of 8.1, GOV-2.6). An address never goes into an event or an audit record (GOV-2.3). The worker uses <code>recipient_id</code> and never picks the recipient. Build the email at send time and keep nothing.</li>
+<li>The queue may deliver an event twice. Use <code>event_id</code> to send once. The ground truth does not state the delivery guarantee, so verify it.</li>
+<li><code>PUT /delegates</code> replaces the record. The ground truth does not say whether <code>ends_on</code> is inclusive. Treat both dates as inside the record, verify with the finance policy team and record the answer.</li>
+</ul>
+<p>Specification file: <a href="https://github.com/sct-will/carrydown-sample/blob/main/docs/spec/m3-enforce-policy/wi-08-notifications-delegates.md"><code>docs/spec/m3-enforce-policy/wi-08-notifications-delegates.md</code></a></p></div>
+<div class="item"><h3 id="item-wi-09">WI-09 Ledger export job</h3><dl class="facts">
+<dt>Milestone</dt><dd><a href="#milestone-4">Milestone 4, Pilot with one team</a></dd>
+<dt>Track</dt><dd>Workflow</dd>
+<dt>Owner</dt><dd>tamsin (Tamsin Hale)</dd>
+<dt>Complete by</dt><dd><time datetime="2027-04-06">2027-04-06</time></dd>
+<dt>Checkpoint</dt><dd><time datetime="2027-04-09">2027-04-09</time>, Pilot readout</dd>
+<dt>Size</dt><dd>Medium, about 4 days</dd>
+<dt>Depends on</dt><dd><span class="tags"><a href="#item-wi-07">WI-07</a></span></dd>
+<dt>Unblocks</dt><dd><span class="tags"><a href="#item-wi-11">WI-11</a></span></dd>
+<dt>External input</dt><dd>the pilot team, named by the stakeholders</dd>
+<dt>Theme</dt><dd>export job</dd>
+</dl>
+<h4>Sources</h4><ul><li>Architecture document: Sections 3.6, 4.2, 7.3 <span class="muted">(rendering not available)</span></li></ul>
+<h4>Why this work item exists</h4><p>Finance staff re-key every line of every approved report into the ledger today (1.1). Goal G5 and the functional requirement FR-9 (1.2, 2.1) ask for a nightly file in the format of 7.3. The business analyst finding BA-3 (6.1) asks for one line per approved line item, with the cost center, so nobody splits totals by hand. This item is separate because it is a scheduled job with its own file contract and its own failure behavior (3.6), and because it moves reports to a final state with an audit event (3.4, 4.2). It waits on WI-07 so that the move to Exported is audited in the same transaction. Without it the gate of milestone 4, a pilot team&#x27;s approved reports reach the ledger, cannot be shown, and WI-11 has no job to put in the runbook.</p>
+<h4>Acceptance criteria</h4><ul class="checks">
+<li>The job starts at 02:00 UTC and not at other times, and a second start during a run writes nothing (<code>tests/export-ledger-job.test.js</code>, fixed clock).</li>
+<li>The files are named <code>expenses-YYYYMMDD.csv</code> and <code>expenses-YYYYMMDD.sha256</code>, and the second holds the SHA-256 checksum of the first (<code>tests/export-ledger-job.test.js</code>).</li>
+<li>The header and the order are the ten columns of 7.3 and nothing else (<code>tests/contract/ledger-format.test.js</code>).</li>
+<li>The file has one row per line item of every Approved report and no row for a report in any other state (<code>tests/export-ledger-job.test.js</code>).</li>
+<li>Amounts are the stored integers, and <code>cost_center</code> is the value at approval time, not at export time (<code>tests/export-ledger-job.test.js</code>).</li>
+<li>Each exported report is Exported with one audit_event from Approved to Exported, and a failing audit write leaves it Approved with no file published (GOV-2.1, <code>tests/export-ledger-job.test.js</code>).</li>
+<li>After a failure at any step, a rerun leaves one file for the night with no duplicate and no lost row (<code>tests/export-ledger-job.test.js</code>).</li>
+<li>The file holds no merchant, note, name, email address or receipt content, and captured log lines hold no amount (GOV-2.3, GOV-2.6, <code>tests/export-ledger-job.test.js</code>).</li>
+<li>The job runs under the application account and needs no update or delete right on the audit table (GOV-2.2, recorded check in staging).</li>
+<li>With the flag off the job writes no file and changes no state (DS-1.1, <code>tests/export-ledger-job.test.js</code>).</li>
+<li><code>npm run lint</code>, <code>npm test</code> and <code>npm run test:contract</code> pass, with no secret or personal data in code, tests, logs or fixtures (DS-1.2, DS-1.3, DS-1.8).</li>
+<li>At the pilot readout the file for the pilot team&#x27;s reports opens in the finance tool with no manual change (recorded at the checkpoint).</li>
+</ul>
+<h4>Watch out for</h4><ul>
+<li><code>cost_center</code> is &quot;of the submitter at approval time&quot;, but no table of 3.3 holds it. Do not read it live at export time, since it may have changed. If a column is needed, add it by a forward migration with its test (DS-1.5) and record it under Decisions recorded.</li>
+<li>7.3 does not give a header row, a delimiter, quoting, a timestamp format, the layout of the <code>.sha256</code> file or the rule for a night with no reports. Choose a header row, commas, ISO 8601 UTC timestamps, a lowercase hexadecimal digest, and a file even on an empty night. Record each choice and confirm it with the stakeholders before the readout. Keep the format in one module (R3).</li>
+<li>Never append to a published file and never export an Exported report. Once a file is in the drop folder the ledger may already have read it, so a duplicate row cannot be taken back.</li>
+<li>Line amounts are stored integers, and the report total is rounded after summing (6.2 item 2). The rows of a report may differ from its <code>base_total_cents</code> by a cent. Export the stored values, never recompute them, and tell the stakeholders.</li>
+<li>The line_item table holds merchant and note. They are not columns of 7.3, so they stay out. Delete staged files after the move and never log row contents.</li>
+<li>There is no approval per line item. Approval is per report, so every line item of an Approved report is exported. <code>approved_at</code> is the decision time of the last approving step, so verify it equals <code>decided_at</code> of the report.</li>
+</ul>
+<p>Specification file: <a href="https://github.com/sct-will/carrydown-sample/blob/main/docs/spec/m4-pilot/wi-09-ledger-export.md"><code>docs/spec/m4-pilot/wi-09-ledger-export.md</code></a></p></div>
+<div class="item"><h3 id="item-wi-11">WI-11 Release readiness and runbook</h3><dl class="facts">
+<dt>Milestone</dt><dd><a href="#milestone-5">Milestone 5, Release</a></dd>
+<dt>Track</dt><dd>Experience</dd>
+<dt>Owner</dt><dd>idris (Idris Okoye)</dd>
+<dt>Complete by</dt><dd><time datetime="2027-04-21">2027-04-21</time></dd>
+<dt>Checkpoint</dt><dd><time datetime="2027-04-23">2027-04-23</time>, Release</dd>
+<dt>Size</dt><dd>Medium, about 3 days</dd>
+<dt>Depends on</dt><dd><span class="tags"><a href="#item-wi-08">WI-08</a>, <a href="#item-wi-09">WI-09</a></span></dd>
+<dt>Unblocks</dt><dd>None</dd>
+<dt>External input</dt><dd>finance sign-off on the export format and retention period</dd>
+<dt>Theme</dt><dd>release</dd>
+</dl>
+<h4>Sources</h4><ul><li>Architecture document: Sections 5.1, 8.1 <span class="muted">(rendering not available)</span></li></ul>
+<h4>Why this work item exists</h4><p>The service goes to production behind the flag <code>EXPENSE_APPROVALS_ENABLED</code> (sections 3.6 and 5.1), and operations will run it. Until this item, nothing shows that the finished system meets the quality requirements for speed (NFR-1), accessibility (NFR-3) and recovery (NFR-5), or that the responses to the five risks of section 8.1 are in place. This is its own item because it can only start when the feature items are done, and it needs the web client, the export job and a staging environment together. Without it, operations has no written way to start, stop, restore or switch the feature, and the release gate of milestone 5 has no proof behind it.</p>
+<h4>Acceptance criteria</h4><ul class="checks">
+<li><code>docs/runbook.md</code> has the six procedures, and each was followed once in staging with the result recorded (rehearsal record).</li>
+<li>The release rehearsal passes in staging with the flag on, from a new report to the nightly file and its <code>.sha256</code> file (rehearsal record, checkpoint check).</li>
+<li>With the flag off in staging only the health check answers and every other path returns 404 (rehearsal record, DS-1.1).</li>
+<li>The load check records a 95th percentile under 400 ms at 200 requests per second (load check output, NFR-1).</li>
+<li>The accessibility record shows no open WCAG 2.2 AA failure on any page of the web client (accessibility record, NFR-3).</li>
+<li>The restore record shows a recovery point of at most 15 minutes and a recovery time under 4 hours (restore record, NFR-5).</li>
+<li>A failed nightly run was repeated without duplicate rows, and the runbook says how (rehearsal record).</li>
+<li>The re-route procedure says what version 1 does today and does not invent a path (runbook review by the Workflow track).</li>
+<li>Risks R1 to R5 each have a row with evidence and an owner for any residue (risk review table).</li>
+<li>The finance sign-off state is written in the runbook and the checkpoint comment (checkpoint comment).</li>
+<li><code>npm test</code>, <code>npm run test:contract</code> and <code>npm run lint</code> pass on the release candidate, and no secret, name, amount or receipt is in any record (DS-1.2, DS-1.3, DS-1.8, GOV-2.6).</li>
+</ul>
+<h4>Watch out for</h4><ul>
+<li>Section 3.5 rule 4 says steps do not change after routing except by escalation, and R1 says finance can ask for a re-route. Section 7.1 has no re-route endpoint. The ground truth does not define the path, so the runbook says what the service does today and names the stakeholders as the owners of the gap.</li>
+<li>The business analyst note asks for a reminder after 2 business days and section 3.5 says 3. The work items use 3. The runbook and the R2 review must say 3, and the next version of the architecture document should settle the number.</li>
+<li>Do not replace the 02:00 UTC run with a manual run in the rehearsal. It needs the real schedule once, so start early enough (see Implementation guide step 3).</li>
+<li>NFR-5 covers the database. The ground truth is silent on backups of the receipt store. Ask the platform engineering team and record the answer in the restore record.</li>
+<li>The load check must use fixture data. A run that creates thousands of reports must not leave Approved reports that the next staging export writes into the ledger drop folder.</li>
+<li>Turning the flag off does not remove data. The runbook must say this, and that migrations are never undone.</li>
+<li>The flag is a single process-wide setting (decision D4), read once at start-up. The runbook must say that a change needs a restart.</li>
+</ul>
+<p>Specification file: <a href="https://github.com/sct-will/carrydown-sample/blob/main/docs/spec/m5-release/wi-11-release-readiness.md"><code>docs/spec/m5-release/wi-11-release-readiness.md</code></a></p></div>
+</section>
+<section aria-labelledby="review-findings"><h2 id="review-findings">Review findings</h2>
+<h3>Checker findings</h3>
+<p>15 files clean, 0 with findings (9 work items, 5 milestones)</p>
+<p>No findings.</p>
+<p>Notes from the checker:</p><ul><li>detectors: no findings (this does not prove safety)</li></ul>
+<h3>Planning review</h3>
+<h4>Milestone composition (rules 1 to 3)</h4><ul>
+<li>Milestone 1, Submit an expense report: Workflow (WI-01), Experience (WI-02).<ul><li>The joint check on 2027-02-12 names Workflow and Experience.</li></ul></li>
+<li>Milestone 2, Route to approvers: Workflow (WI-03), Experience (WI-04).<ul><li>The joint check on 2027-03-05 names Workflow and Experience.</li></ul></li>
+<li>Milestone 3, Enforce policy: Workflow (WI-06, WI-07), Experience (WI-08).<ul><li>The joint check on 2027-03-19 names Workflow and Experience.</li></ul></li>
+<li>Milestone 4, Pilot with one team: Workflow (WI-09) only.<ul><li>One track, because: The pilot adds no screen and no notification. The Experience work it needs is support for the pilot team on the existing web client, which is not a deliverable item.</li><li>The joint check on 2027-04-09 names Workflow and Experience.</li></ul></li>
+<li>Milestone 5, Release: Experience (WI-11) only.<ul><li>One track, because: Release readiness is one item of rehearsal and runbook work. It sits on the Experience track because the rehearsal runs through the web client. The Workflow engineer takes part in the rehearsal and owns no new item.</li><li>The joint check on 2027-04-23 names Workflow and Experience.</li></ul></li>
+</ul>
+<h4>Order of work per track (rules 4, 5 and 10)</h4><ul>
+<li>Workflow: WI-01, WI-03, WI-06, WI-07, WI-09. Order rationale given.</li>
+<li>Experience: WI-02, WI-04, WI-08, WI-11. Order rationale given.</li>
+</ul>
+<h4>Theme switches (consecutive items of one owner, by date)</h4><ul>
+<li>tamsin: 1 switch, 0 inside a milestone.<ul><li>WI-07 (expense service) to WI-09 (export job), across milestones 3 and 4.</li></ul></li>
+<li>idris: 2 switches, 0 inside a milestone.<ul><li>WI-04 (web client) to WI-08 (notification worker), across milestones 2 and 3.</li><li>WI-08 (notification worker) to WI-11 (release), across milestones 3 and 5.</li></ul></li>
+</ul>
+<h4>Slack before checkpoints (rule 7)</h4><ul>
+<li>Every item completes before its checkpoint. The least slack is 2 working day(s), WI-01 before 2027-02-05.</li>
+</ul>
+<h4>Critical path owners (rule 8)</h4><ul>
+<li>WI-01 -&gt; WI-02 -&gt; WI-04 -&gt; WI-08 -&gt; WI-11: tamsin (WI-01), idris (WI-02, WI-04, WI-08, WI-11).</li>
+</ul>
+<h4>Load ratio (rule 6)</h4><ul>
+<li>Share of allocated capacity over the plan: tamsin 18 of 54d (33%), idris 14 of 32d (43%).</li>
+<li>Highest to lowest is 1.3 to 1 (idris to tamsin).</li>
+</ul>
+<p>No planning review finding.</p>
+<h3>Second-pass review</h3>
+<p>Report: <a href="https://github.com/sct-will/carrydown-sample/blob/main/docs/spec/plan-review.md"><code>docs/spec/plan-review.md</code></a></p>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="table-12">
+<table>
+<caption id="table-12">Findings and risk</caption>
+<thead><tr>
+<th scope="col">Review identifier and type</th>
+<th scope="col">Affected work and source evidence</th>
+<th scope="col">Finding and reasoning</th>
+<th scope="col">Likelihood and impact with reasons</th>
+<th scope="col">Confidence</th>
+<th scope="col">Proposed repair and effects</th>
+</tr></thead><tbody>
+<tr><th scope="row">R-01, gap</th><td>WI-01, WI-02, WI-03, milestone 1. FR-1, FR-2, FR-3, BA-1, section 3.2 (receipt store), 6.2 item 3, R4.</td><td>No item builds the server side of <code>POST /reports</code>, <code>PUT /reports/{id}</code>, <code>GET /reports/{id}</code> and <code>POST /reports/{id}/receipts</code>. WI-01 delivers an in-memory stub with no database logic, WI-02 creates no server code, and WI-03 creates only the submit, inbox and decision handlers. WI-02 says so itself under &quot;Watch out for&quot;. Yet milestone 1&#x27;s demonstration shows the Submitted state and the stored receipt in the database, and its criteria expect the service to refuse a large or wrongly typed receipt with E_VALIDATION.</td><td>High: the specification already names the gap, and the demonstration on <time datetime="2027-02-12">2027-02-12</time> cannot pass on a stub. Impact high: the first milestone, the receipt store&#x27;s random keys (R4) and the version rule of 6.2 item 3 have no owner.</td><td>High</td><td>Add the stored draft, line item and receipt handlers, the receipt store and the resubmit version rule to the Workflow track in work unit 1, as a new item with a new identifier or as an agreed extension of WI-01. The Workflow engineer has 7 spare days in work unit 1. Effects: one specification and issue, a board item, WI-02&#x27;s dependency, and milestone 1&#x27;s item list. The end date does not move.</td></tr>
+<tr><th scope="row">R-02, gap</th><td>WI-07, WI-08, milestone 3. FR-7, section 7.2.</td><td>Section 7.2 says the API puts one event on the queue for each state change. WI-07 puts &quot;the notification event, the queue and the email&quot; out of scope as WI-08&#x27;s. WI-08 puts &quot;publishing the event&quot; out of scope as the Workflow track&#x27;s and says the plan names no publisher. Each item excludes the work, so no item owns it.</td><td>Medium to high: the worker can be built and tested on fixture events, so the gap may stay hidden until the joint check. Impact medium: milestone 3&#x27;s gate, &quot;submitters are notified&quot;, fails on <time datetime="2027-03-19">2027-03-19</time> without it.</td><td>High</td><td>Give the publisher to the Workflow track, for example as a second <code>afterChange</code> handler beside the audit writer in WI-07, written in the same transaction. Effects: WI-07 grows by about one day (work unit 3 load for the Workflow engineer from 6 to about 7 of 10 days), WI-07 and WI-08 scope text and the joint check.</td></tr>
+<tr><th scope="row">R-03, gap</th><td>WI-03, WI-08, WI-11. Section 3.5 rule 3, R2, section 7.2.</td><td>WI-03 computes when a reminder or an escalation is due and leaves the scheduler to be raised at a checkpoint. WI-08 sends the reminder email but says section 7.2 defines no reminder event and asks the tracks to agree how the worker learns one is due. No item runs the check, escalates an overdue step or carries the reminder to the worker.</td><td>Medium: each item&#x27;s tests pass without it. Impact medium: R2&#x27;s response, escalation after 5 business days, is not in place at release, and the WI-11 risk review would find it late.</td><td>Medium</td><td>Name one Workflow owner for a scheduled entry point that escalates overdue steps and signals due reminders, with a contract pull request for the signal (DS-1.4). Effects: WI-03 or a new item, WI-08&#x27;s context, the contract, and WI-11&#x27;s risk review row for R2.</td></tr>
+<tr><th scope="row">R-04, gap and question</th><td>WI-11. NFR-2, NFR-4.</td><td>NFR-4, data stays in the home region, is not cited or checked by any item. NFR-2 is placed with the platform engineering team in WI-11&#x27;s out of scope, but the ground truth names no owner and no owner decision is recorded.</td><td>Low: deployment likely follows company defaults. Impact medium: receipts and comments carry personal data, and the email path may cross regions.</td><td>Medium</td><td>Add one WI-11 acceptance criterion that records the region of the database, the receipt store, the queue and the email service. Record the owner&#x27;s decision on who owns NFR-2. Effects: WI-11 text only.</td></tr>
+</tbody></table></div>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="table-13">
+<table>
+<caption id="table-13">Decisions, repairs and verification</caption>
+<thead><tr>
+<th scope="col">Review identifier</th>
+<th scope="col">Owner decision and reason</th>
+<th scope="col">Changed files or external identifiers</th>
+<th scope="col">Verification evidence</th>
+<th scope="col">Status and remaining risk</th>
+</tr></thead><tbody>
+<tr><th scope="row">R-01</th><td>Not applied. The owner asked for a review only: the released specifications stay unchanged and the finding is held for the next release.</td><td>None</td><td>No file under <code>docs/spec/</code> or <code>docs/context/</code> changed.</td><td>Open, held for the next release. Milestone 1 risk remains.</td></tr>
+<tr><th scope="row">R-02</th><td>Not applied. Review only; held for the next release.</td><td>None</td><td>No file under <code>docs/spec/</code> or <code>docs/context/</code> changed.</td><td>Open, held for the next release. Milestone 3 risk remains.</td></tr>
+<tr><th scope="row">R-03</th><td>Not applied. Review only; held for the next release.</td><td>None</td><td>No file under <code>docs/spec/</code> or <code>docs/context/</code> changed.</td><td>Open, held for the next release. The R2 response remains incomplete.</td></tr>
+<tr><th scope="row">R-04</th><td>Not applied. Review only; held for the next release.</td><td>None</td><td>No file under <code>docs/spec/</code> or <code>docs/context/</code> changed.</td><td>Open, held for the next release.</td></tr>
+<tr><th scope="row">All</th><td>No repair was applied, so nothing was published and no issue or board value changed.</td><td>None</td><td><code>check_specs.py --root sample/expense-approvals --report</code> still reports 0 findings, run on <time datetime="2026-11-28">2026-11-28</time> after this report was written.</td><td>No repair to verify.</td></tr>
+</tbody></table></div>
+<h3>Assumptions to confirm</h3>
+<p>These specifications say to verify a fact at implementation:</p><ul><li><a href="#item-wi-02">WI-02</a> Report form and receipt upload</li><li><a href="#item-wi-03">WI-03</a> Approval routing engine</li><li><a href="#item-wi-04">WI-04</a> Approver inbox and decisions</li><li><a href="#item-wi-06">WI-06</a> Approval limits and separation of duties</li><li><a href="#item-wi-07">WI-07</a> Audit log and retention</li><li><a href="#item-wi-08">WI-08</a> Notifications and delegates</li><li><a href="#item-wi-09">WI-09</a> Ledger export job</li></ul>
+</section>
+</main>
+<footer><div class="wrap"><p>Written 2026-11-28 19:32 CST from <code>docs/spec/plan.yaml</code>. This page is private to your workspace: it names people and source locations, so do not share it.</p></div></footer>
+
+<footer class="sample-footer" style="margin-top:3rem;padding-top:1rem;border-top:1px solid #e3ddd0;font-size:.9rem;color:#4b5563">Generated by <a href="https://carriedcontext.dev/">carrydown</a>.</footer>
+</body>
+</html>

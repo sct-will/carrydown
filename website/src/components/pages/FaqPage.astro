@@ -13,7 +13,8 @@ interface Props {
 }
 const { locale = 'en' } = Astro.props;
 const t = getStrings(locale);
-const startHereUrl = `${localePath(locale, '/docs/')}#start-here`;
+// The one owner entry, the setup guide, as on the home page and the walkthrough.
+const startHereUrl = localePath(locale, '/docs/setup/');
 const f = t.faq;
 // The two groups, in the order of the page. An item names its group, so a new question lands in the right place.
 const sections = [

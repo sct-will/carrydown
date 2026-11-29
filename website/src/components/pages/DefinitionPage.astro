@@ -1,9 +1,10 @@
 ---
 // The definition page: the one-sentence definition, the seven rules, the comparison with spec-driven
-// development, the reference implementation and how to cite. Shared by every locale.
+// development, the reference implementation and how to cite, then the two next actions. Shared by every locale.
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import TranslationNote from '../TranslationNote.astro';
 import { getStrings } from '../../i18n';
+import { localePath } from '../../lib/paths';
 import { repoUrl } from '../../../site.config.mjs';
 import '../../styles/pages.css';
 
@@ -13,6 +14,8 @@ interface Props {
 const { locale = 'en' } = Astro.props;
 const d = getStrings(locale).definition;
 const ids = ['definition', 'rules', 'differs', 'reference', 'cite', 'changelog'];
+const sampleUrl = localePath(locale, '/sample/');
+const setupUrl = localePath(locale, '/docs/setup/');
 ---
 
 <SiteLayout title={d.title} description={d.description} locale={locale} kind="definition">
@@ -82,6 +85,20 @@ const ids = ['definition', 'rules', 'differs', 'reference', 'cite', 'changelog']
 
           <h2 id={ids[5]}>6. {d.sections[5]}</h2>
           <p class="muted">{d.changelog}</p>
+
+          <nav class="def-next" aria-labelledby="next-label" style="margin-top: 56px">
+            <p class="label-top" id="next-label">{d.next.heading}</p>
+            <div class="actions">
+              <a class="btn primary" href={sampleUrl} data-event="definition-see-sample">
+                {d.next.seeSample}
+                <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+              </a>
+              <a class="btn secondary" href={setupUrl} data-event="definition-install">
+                {d.next.install}
+                <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+              </a>
+            </div>
+          </nav>
         </div>
       </div>
     </div>

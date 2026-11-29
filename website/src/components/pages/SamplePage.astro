@@ -1,7 +1,8 @@
 ---
 // The sample page, /sample/: the artifacts the agent generated for the fictional expense approvals
 // project, each with its value to the reader, a real excerpt, a guide to what to notice and a link to the
-// real file on GitHub; then one change followed through the project; then the trial. The reference is
+// real file on GitHub; then one change followed through the project to the engineer's agent; then the
+// trial, by the one route the recorded run of 28 November 2026 took. The reference is
 // the round 6 mockup, specs/carried-context-site/mockups-v6-explorations/build-x7v2.mjs (mode a, nav 2),
 // set in the site's grammar: hairline rows, the previews on bone panels, the trial as a pine band.
 //
@@ -17,6 +18,7 @@ import { en } from '../../i18n/en';
 import { localePath } from '../../lib/paths';
 import { tiles, change, trial } from '../../lib/sample-excerpts.mjs';
 import board from '../../assets/sample/board.png';
+import planPage from '../../assets/sample/plan-page.png';
 import '../../styles/pages.css';
 
 interface Props {
@@ -30,14 +32,16 @@ const s = t.sample ?? en.sample;
 // The excerpts, commands and paths are English. On a translated page they say so.
 const enLang = locale === 'en' ? undefined : 'en';
 const two = (n: number) => String(n).padStart(2, '0');
-// Japanese and Chinese set no space between a sentence and the next, or around a code span.
-const sp = locale === 'ja' || locale === 'zh-cn' ? '' : ' ';
 
 const setupUrl = localePath(locale, '/docs/setup/');
 const troubleshootingUrl = localePath(locale, '/docs/troubleshooting/');
-const installHelpUrl = `${troubleshootingUrl}#installing`;
-// The check fails first when Python or Git is missing; that entry walks through both.
-const checkHelpUrl = `${troubleshootingUrl}#python-or-git-is-missing`;
+// Where to look when a trial step does not show its result, one troubleshooting entry per step.
+const stepHelp = ['python-or-git-is-missing', 'the-agent-does-not-find-or-follow-the-skill-file', 'the-agent-does-not-find-or-follow-the-skill-file', 'the-check-prints-an-error'].map((a) => `${troubleshootingUrl}#${a}`);
+// A preview of the run's plan says it is abridged when one of its lines is cut.
+const agentAbridged = change.agent.some((line) => line.includes('…'));
+// A line quoted from the run's reply keeps its Markdown: double asterisks set a run in bold, and
+// SampleText sets the backticked runs in code.
+const bold = (line: string) => line.split('**');
 
 type Block = (typeof tiles)[number]['blocks'][number];
 type Node =
@@ -69,28 +73,55 @@ const tree = (blocks: Block[]): Node[] => {
 };
 const textOf = (tile: (typeof tiles)[number]) => s.tiles.find((x) => x.key === tile.key) ?? s.tiles[0];
 const entries = tiles.map((tile) => ({ tile, words: textOf(tile), nodes: tree(tile.blocks) }));
+// The arrow rule: a link that leaves the site carries the diagonal, a link that stays on it the
+// horizontal arrow. One constant per path; a shared component comes at implementation.
 const extIcon = '<path d="M7 17L17 7M9 7h8v8"></path>';
+const nextIcon = '<path d="M5 12h14M13 6l6 6-6 6"></path>';
+// The intro paragraphs: the first is the lede, the rest are body text in the same column. A
+// locale that still has the old one-paragraph lede shows the English paragraphs.
+// Every link that leaves the site opens in a new tab; the hidden text says so for a screen reader.
+const newTab = s.newTab ?? en.sample.newTab;
+const [lede, ...body] = (s as Partial<typeof en.sample>).intro ?? en.sample.intro;
+// A paragraph is a string or a sentence with one link in it. The two links open GitHub; they are
+// plain in-text links, like the FAQ's and the docs' links to the repository, with no external icon.
 ---
 
 <SiteLayout title={s.title} description={s.description} locale={locale} kind="sample">
   <TranslationNote locale={locale} />
   <section class="first sample-first">
     <div class="wrap">
-      <p class="eb">{s.eyebrow}</p>
       <h1 class="doc-title sample-h1">{s.h1}</h1>
-      <p class="page-intro sample-lede">{s.lede}</p>
-      <div class="actions sample-actions">
-        <a class="btn primary" href="#run">{s.primary}</a>
-        <p class="sample-ready">{s.ready} <a href={setupUrl}>{s.readyLink}</a></p>
+      <div class="sample-head">
+        <div class="sample-text">
+          <p class="page-intro sample-lede">{typeof lede === 'string' ? lede : <>{lede.before}<a href={lede.href} target="_blank" rel="noopener">{lede.link}<span class="sr-only"> ({newTab})</span></a>{lede.after}</>}</p>
+          <div class="sample-body">
+            {body.map((p) => (
+              <p>{typeof p === 'string' ? p : <>{p.before}<a href={p.href} target="_blank" rel="noopener">{p.link}<span class="sr-only"> ({newTab})</span></a>{p.after}</>}</p>
+            ))}
+          </div>
+        </div>
+        <div class="sample-actions">
+          <div class="sample-act">
+            <a class="btn primary" href={setupUrl} data-event="sample-install">
+              {s.install}
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" set:html={nextIcon} /></span>
+            </a>
+            <p class="sample-act__note">{s.installNote}</p>
+          </div>
+          <div class="sample-act">
+            <a class="sample-act__link" href="#run" data-event="sample-run">{s.run}<svg class="sample-next" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={nextIcon} /></a>
+            <p class="sample-act__note">{s.runNote}</p>
+          </div>
+        </div>
+        <p class="sample-callout">
+          <svg class="sample-callout__mark" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <circle cx="10" cy="10" r="10"></circle>
+            <path d="M4.5 12.5h4c1.6 0 1.6-5 3.2-5h3.8"></path>
+          </svg>
+          <span>{s.callout}</span>
+        </p>
       </div>
 
-      <p class="sample-callout">
-        <svg class="sample-callout__mark" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-          <circle cx="10" cy="10" r="10"></circle>
-          <path d="M4.5 12.5h4c1.6 0 1.6-5 3.2-5h3.8"></path>
-        </svg>
-        <span>{s.callout}</span>
-      </p>
 
       <div class="sample-tiles">
         {
@@ -99,9 +130,10 @@ const extIcon = '<path d="M7 17L17 7M9 7h8v8"></path>';
               <div class="st-text">
                 <span class="st-n" aria-hidden="true">{two(i + 1)}</span>
                 <h2 class="st-title">
-                  <a href={tile.href}>
+                  <a href={tile.href} target={tile.href.startsWith('/') ? undefined : '_blank'} rel={tile.href.startsWith('/') ? undefined : 'noopener'}>
                     {words.title}
-                    <svg class="st-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={extIcon} />
+                    {!tile.href.startsWith('/') && <span class="sr-only"> ({newTab})</span>}
+                    <svg class="st-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={tile.href.startsWith('/') ? nextIcon : extIcon} />
                   </a>
                 </h2>
                 <p class="st-value">{words.value}</p>
@@ -124,8 +156,8 @@ const extIcon = '<path d="M7 17L17 7M9 7h8v8"></path>';
               </div>
               <figure class="st-preview">
                 <figcaption class="st-label">{s.labels[tile.label as keyof typeof s.labels]}</figcaption>
-                {tile.key === 'project' ? (
-                  <Image class="st-shot" src={board} alt={s.boardAlt} widths={[480, 960, 1440]} sizes="(min-width: 900px) 440px, calc(100vw - 32px)" />
+                {tile.key === 'project' || tile.key === 'plan' ? (
+                  <Image class="st-shot" src={tile.key === 'plan' ? planPage : board} alt={tile.key === 'plan' ? s.planPageAlt : s.boardAlt} widths={[480, 960, 1440]} sizes="(min-width: 900px) 440px, calc(100vw - 32px)" />
                 ) : (
                   <div class="st-x" lang={enLang}>
                     {tile.heading && <p class="st-x-path">{tile.heading}</p>}
@@ -190,7 +222,6 @@ const extIcon = '<path d="M7 17L17 7M9 7h8v8"></path>';
           ))
         }
       </div>
-      <p class="sample-previews">{s.previewsNote}</p>
     </div>
   </section>
 
@@ -202,15 +233,16 @@ const extIcon = '<path d="M7 17L17 7M9 7h8v8"></path>';
       </div>
       <article class="st st--change" id="sample-change">
         <div class="st-text">
-          <span class="st-n" aria-hidden="true">{two(tiles.length + 1)}</span>
           <h2 class="st-title">
-            <a href={change.href}>
+            <a href={change.href} target="_blank" rel="noopener">
               {s.change.title}
+              <span class="sr-only"> ({newTab})</span>
               <svg class="st-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={extIcon} />
             </a>
           </h2>
           <p class="st-value">{s.change.value}</p>
           <p class="st-what">{s.change.what}</p>
+          <p class="st-aside">{s.change.aside}</p>
           <details class="st-notice">
             <summary>
               <span>{s.notice}</span>
@@ -246,6 +278,17 @@ const extIcon = '<path d="M7 17L17 7M9 7h8v8"></path>';
             </ul>
           </div>
           <p class="st-status">{s.change.status}</p>
+          <div class="st-agent">
+            <p class="st-label">{s.change.agent.heading}</p>
+            <div class="st-agent__plan" lang={enLang}>
+              {agentAbridged && <p class="st-x-path">{s.labels.abridged}</p>}
+              {change.agent.map((line) => (
+                <p>{bold(line).map((part, k) => (k % 2 === 1 ? <strong><SampleText text={part} /></strong> : <SampleText text={part} />))}</p>
+              ))}
+            </div>
+            <p class="st-status">{s.change.agent.recorded}</p>
+            <p class="st-agent__honesty">{s.change.agent.honesty}</p>
+          </div>
         </figure>
       </article>
     </div>
@@ -268,25 +311,41 @@ const extIcon = '<path d="M7 17L17 7M9 7h8v8"></path>';
                 <span class="run-label">{step.label}</span>
                 <div class="run-line">
                   <code class="run-cmd" lang={enLang}>{trial.commands[i]}</code>
-                  <button type="button" class="btn secondary run-copy" aria-label={step.copyLabel} data-copy={trial.commands[i]}>
+                  <button type="button" class="btn secondary run-copy" aria-label={step.copyLabel} data-copy={trial.commands[i]} data-event={`trial-copy-${i + 1}`}>
                     <span data-copy-label>{s.trial.copy}</span>
                   </button>
                 </div>
                 {i === 1 && <p class="run-alt">{s.trial.folderNote}</p>}
-                {i === 2 && (
-                  <p class="run-alt">
-                    {s.trial.installNote}{sp}{s.trial.readInstead.before}{sp}<code lang={enLang}>{trial.skillFile}</code>{sp}{s.trial.readInstead.after}
-                  </p>
-                )}
+                <p class="run-alt run-expect">{step.expect}</p>
+                {trial.outputs[i] && <samp class="run-out" lang={enLang}>{trial.outputs[i]}</samp>}
+                <p class="run-help"><a href={stepHelp[i]}>{step.help}</a></p>
               </li>
             ))
           }
         </ol>
         <div class="run-see">
-          <p class="run-see__label">{s.trial.expected}</p>
-          <samp class="run-see__out" lang={enLang}>{trial.expected.map((line, i) => (<>{i > 0 && <br />}{line}</>))}</samp>
+          <p class="run-see__label">{s.trial.done}</p>
+          <ol class="run-conds" role="list">
+            {s.trial.conditions.map((condition, i) => (
+              <li class="run-cond">
+                <span class="run-cond__n" aria-hidden="true">{i + 1}</span>
+                <p class="run-cond__text">{condition}</p>
+                <samp class="run-see__out" lang={enLang}>{trial.conditions[i].map((line, j) => (<>{j > 0 && <br />}{bold(line).map((part, k) => (k % 2 === 1 ? <strong><SampleText text={part} /></strong> : <SampleText text={part} />))}</>))}</samp>
+              </li>
+            ))}
+          </ol>
+          <p class="run-alt run-done-note">{s.trial.doneNote}</p>
         </div>
-        <p class="run-foot"><a href={installHelpUrl}>{s.trial.installHelp}</a> · <a href={checkHelpUrl}>{s.trial.checkHelp}</a></p>
+        <div class="run-next">
+          <p class="run-see__label">{s.trial.next}</p>
+          <p class="run-alt run-next__role">{s.trial.nextRole}</p>
+          <div class="actions run-next__actions">
+            <a class="btn primary" href={setupUrl}>
+              {s.trial.nextInstall}
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" set:html={nextIcon} /></span>
+            </a>
+          </div>
+        </div>
         <span class="sr-only" role="status" data-copy-status></span>
       </div>
     </div>
