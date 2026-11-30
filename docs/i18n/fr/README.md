@@ -1,5 +1,10 @@
-# Translations: French
+# Traductions : français
 
-This folder holds French translations of the documentation pages.
+Ce dossier contient les traductions françaises des pages de documentation.
 
-A translated copy of any `docs/<file>.md` placed here under the same name is served at `/fr/docs/<file>/` on the website. Until a translation exists, the site shows the English page with a note in French.
+La traduction de `docs/<fichier>.md` se place ici sous le même nom et paraît sur le site à l’adresse `/fr/docs/<fichier>/`. Deux pages ont un nom propre :
+
+- `documentation.md` traduit le `README.md` du dépôt, la page Documentation. Elle paraît à l’adresse `/fr/docs/`.
+- `sample.md` traduit `sample/expense-approvals/README.md`, la page Exemple. Elle paraît à l’adresse `/fr/docs/sample/`.
+
+Ce fichier est la note du dossier et n’est pas publié. Écrivez les liens relatifs depuis ce dossier, par exemple `../../setup.md` ou `../../../README.md`. Tant qu’une page n’est pas traduite, le site affiche la page anglaise avec une note en français.

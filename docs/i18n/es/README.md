@@ -1,5 +1,10 @@
-# Translations: Spanish
+# Traducciones: español
 
-This folder holds Spanish translations of the documentation pages.
+Esta carpeta contiene las traducciones al español de las páginas de documentación.
 
-A translated copy of any `docs/<file>.md` placed here under the same name is served at `/es/docs/<file>/` on the website. Until a translation exists, the site shows the English page with a note in Spanish.
+La traducción de `docs/<archivo>.md` va aquí con el mismo nombre y aparece en el sitio en `/es/docs/<archivo>/`. Dos páginas tienen un nombre propio:
+
+- `documentation.md` traduce el `README.md` del repositorio, la página Documentación. Aparece en `/es/docs/`.
+- `sample.md` traduce `sample/expense-approvals/README.md`, la página Ejemplo. Aparece en `/es/docs/sample/`.
+
+Este archivo es la nota de la carpeta y no se publica. Escriba los enlaces relativos desde esta carpeta, por ejemplo `../../setup.md` o `../../../README.md`. Mientras una página no esté traducida, el sitio muestra la página en inglés con una nota en español.
