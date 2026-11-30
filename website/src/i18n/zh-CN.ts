@@ -176,21 +176,21 @@ export const zhCN: Strings = {
         group: 'method',
         q: 'Carried-context development 不就是瀑布式吗？',
         a: '不是。瀑布式把整个计划预先固定，并把变更视为计划的失败。在这里，计划、规格和 issue 都是 Git 中的文件，所以修改成本低，而且变更像代码一样经过审阅。工作单元按工作所需的时长进行，而不是固定长度的时间盒。每个里程碑以一次演示结束，由相关方决定通过或不通过，团队学到的东西回到基准事实并再次向下传递。您可以规划、构建一点、学习，并按项目需要随时更新计划。',
-        more: { label: '在方法页面阅读变更如何向下传递。', href: '/docs/method/#when-the-project-changes' },
+        more: { label: '在方法页面阅读变更如何向下传递。', href: '/docs/method/#项目变化时' },
       },
       {
         id: 'what-is-carrydown',
         group: 'carrydown',
         q: '什么是 carrydown？它与 carried-context development 有什么不同？',
         a: 'Carried-context development 是一种智能体开发方法。Carried-context development 把团队商定的基准事实向下传递到计划、每一份规格、每一个 issue 和每个编码代理的指令中，并按章节引用，当基准事实变化时再次向下传递。carrydown 是参考实现：你用一条命令一起安装的两个 Agent Skills，它为你的工程师生成的第三个，以及验证每一处引用的检查。它以 Apache 2.0 开源，可与任何支持 Agent Skills（代理加载的指令文件夹）的编码代理配合使用；设置指南列出了这些代理。',
-        more: { label: '在文档中阅读它如何工作。', href: '/docs/#how-it-works' },
+        more: { label: '在文档中阅读它如何工作。', href: '/docs/#工作原理' },
       },
       {
         id: 'reconciled',
         group: 'carrydown',
         q: 'carrydown 如何让项目看板、issue、规格和工程师的 skill 与基准事实保持一致？',
         a: '您告诉代理什么变了。说“This changed: …”并描述变更，或交给它修订后的文档。代理把变更与您上次审阅的来源和当前工作比较，找出受影响的规格和 issue，保留仍然适用的工程师修正，并向您展示一次审阅，列出建议的更新和所有冲突。在您批准之前，什么都不会动。批准的更新随后经过与计划相同的发布流程：更新您选择的看板和 issue，不删除任何一项，并重新生成工程师的 skill。工程师更新自己的项目文件后，该工作项的下一次检查会报告已批准输入的任何变化，并指示编码代理重新评估其计划。正在进行的编码对话不会自动更新。',
-        more: { label: '按照计划负责人指南中的步骤操作。', href: '/docs/plan-owner-guide/#when-the-project-changes' },
+        more: { label: '按照计划负责人指南中的步骤操作。', href: '/docs/plan-owner-guide/#项目发生变化时' },
       },
       {
         id: 'certify',
@@ -215,14 +215,14 @@ export const zhCN: Strings = {
         group: 'carrydown',
         q: 'carrydown 如何支持 AI 治理？',
         a: '治理规则、工程标准和公司背景与技术文档一起作为基准事实输入，格式可以是 Word、Markdown、纯文本，或从 PDF 和图片文件中经审阅的提取内容。计划记录每个来源的版本和优先级，每个工作项引用适用于它的章节，检查在您起草时验证这些引用，并在干净的克隆中再验证一次。生成的工程师 skill 把每个编码代理指向已批准的上下文，代理在规划代码之前会先读取适用的规则。您审阅草稿，并在看过预览和演练之后，准确批准共享什么、与谁共享、在哪里共享。计划、规格、来源版本和记录的决定都留在您的仓库中。自动检查和第二轮审阅记录证据和风险，而工作是否满足组织要求，仍由您的团队判断。',
-        more: { label: '阅读 carrydown 如何支持 AI 治理。', href: '/docs/#how-does-carrydown-support-ai-governance' },
+        more: { label: '阅读 carrydown 如何支持 AI 治理。', href: '/docs/#carrydown-如何支持-ai-治理' },
       },
       {
         id: 'withhold',
         group: 'carrydown',
         q: '用 carrydown 能否让某些上下文不进入规格、工程师的 skill 和编码代理？',
         a: '可以。工程师及其编码代理只会看到每个工作项的已批准上下文：工作项引用的来源原文和背后的决定，而这些内容在发布前都由您批准。在渲染或复制任何内容之前，代理会先问一个问题：所有能读取这个仓库的人，是否都可以看到这些文档的全部内容和您的人员安排笔记？如果回答否，它会在您机器上的私有工作区起草，仓库只接收您批准的产出，绝不会收到受限的原件或其完整渲染。每次发布都会先向您展示预览，说明将共享什么、与谁共享、在哪里共享，并在写入之前进行一次演练。姓名、休假和投入比例保存在一个私有文件里，绝不会进入计划、规格或 skill。还有两个限制。能读取仓库的人都能读取每一份已批准的上下文，所以无法只让一位工程师看到某个章节而对另一位隐藏，部分读者不得查看的工作会作为受限项留在发布之外。而已经交付的文本无法收回。',
-        more: { label: '在设置指南中阅读谁可以看到您的文档。', href: '/docs/setup/#before-you-add-documents-who-may-see-them' },
+        more: { label: '在设置指南中阅读谁可以看到您的文档。', href: '/docs/setup/#添加文档之前谁可以查看它们' },
       },
       {
         id: 'watch',
@@ -235,7 +235,7 @@ export const zhCN: Strings = {
         group: 'carrydown',
         q: 'carrydown 支持哪些编码代理？',
         a: '任何支持 Agent Skills、能够读写项目文件并运行命令的编码代理。工程师继续使用他们已有的代理。生成的 skill 是代理加载的一个指令文件夹，不包含任何凭据。设置指南列出了支持的代理和各自的安装步骤。',
-        more: { label: '在设置指南中选择编码代理。', href: '/docs/setup/#choose-a-coding-agent' },
+        more: { label: '在设置指南中选择编码代理。', href: '/docs/setup/#选择编码代理' },
       },
       {
         id: 'tracker',
@@ -301,14 +301,15 @@ export const zhCN: Strings = {
     ],
     notFinishedHeading: '尚未完成的工作',
     notFinished:
-      '网站的翻译目前尚未经过母语人士审校。文档页面尚未翻译。每种语言都显示带有说明的英文页面。文档由代码仓库中的 Markdown 生成，因此其中的图表和截图是带有文字说明的位图。',
+      '文档页面已翻译成网站支持的所有语言。与网站其他部分一样，这些译文目前尚未经过母语人士审校，以英文页面为准。文档由代码仓库中的 Markdown 生成，因此其中的图表和截图是带有文字说明的位图。',
     contactHeading: '告诉我们遇到的问题',
     contactBefore: '如果本网站的某些内容在使用辅助技术时难以使用，或者你需要其他形式的内容，请写信到 ',
     contactAfter: '。请说明是哪个页面以及发生了什么。你应该会在十个工作日内收到回复。',
-    review: '本声明说明网站的意图和当前状态。网站变化时会重新审阅。最近一次审阅是2026年11月27日。',
+    review: '本声明说明网站的意图和当前状态。网站变化时会重新审阅。最近一次审阅是2026年11月30日。',
   },
 
   home: {
+    howItWorksAnchor: '工作原理',
     title: 'Carried context，为每个编码代理提供同一个基准事实',
     description:
       'Carried-context development 是一种智能体开发方法，把项目决策和上下文一直传递到每位工程师的编码代理，并帮助规格和编码代理在项目变化时保持一致。',
@@ -420,6 +421,7 @@ export const zhCN: Strings = {
   /** The sample page, /sample/. Same shape as en.ts. The excerpts, commands, paths and identifiers
    * are in src/lib/sample-excerpts.mjs and stay in English. */
   sample: {
+    stepHelpAnchors: ['缺少-python-或-git', '代理找不到或不遵循-skill-文件', '代理找不到或不遵循-skill-文件', '检查输出错误'],
     title: '示例项目，carried-context development',
     description: '无需安装任何东西，即可查看一个虚构的费用审批项目。一份约 3,000 词的架构文档，被传递到计划、规格、已批准上下文、工程师的 skill、issue 和看板中。',
     eyebrow: '示例',

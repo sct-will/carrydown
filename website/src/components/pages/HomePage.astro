@@ -28,7 +28,7 @@ const two = (n: number) => String(n).padStart(2, '0');
 // the one place a plan owner installs carrydown. The intro's link goes to the docs' How it works section.
 const sampleUrl = localePath(locale, '/sample/');
 const setupUrl = localePath(locale, '/docs/setup/');
-const howItWorksUrl = `${localePath(locale, '/docs/')}#how-it-works`;
+const howItWorksUrl = `${localePath(locale, '/docs/')}#${h.howItWorksAnchor}`;
 // Step 1 opens the sample page, like the hero button; step 2 opens the setup guide, like the link
 // beside it. Each carries its analytics event name.
 const tileLinks = [sampleUrl, setupUrl];

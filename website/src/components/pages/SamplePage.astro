@@ -36,7 +36,8 @@ const two = (n: number) => String(n).padStart(2, '0');
 const setupUrl = localePath(locale, '/docs/setup/');
 const troubleshootingUrl = localePath(locale, '/docs/troubleshooting/');
 // Where to look when a trial step does not show its result, one troubleshooting entry per step.
-const stepHelp = ['python-or-git-is-missing', 'the-agent-does-not-find-or-follow-the-skill-file', 'the-agent-does-not-find-or-follow-the-skill-file', 'the-check-prints-an-error'].map((a) => `${troubleshootingUrl}#${a}`);
+// The anchors are the headings of the troubleshooting page in this locale.
+const stepHelp = s.stepHelpAnchors.map((a) => `${troubleshootingUrl}#${a}`);
 // A preview of the run's plan says it is abridged when one of its lines is cut.
 const agentAbridged = change.agent.some((line) => line.includes('…'));
 // A line quoted from the run's reply keeps its Markdown: double asterisks set a run in bold, and
