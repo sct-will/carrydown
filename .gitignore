@@ -4,3 +4,8 @@ __pycache__/
 token.txt
 github_token
 my-test/
+
+# Local files: desktop app folder, Finder metadata, agent scratch files
+.DS_Store
+.claude/
+.codex-tmp-*
