@@ -329,16 +329,18 @@ export const en = {
     ],
     notFinishedHeading: 'What is not finished',
     notFinished:
-      'Translations of the site have not been reviewed by native speakers at this time. The documentation pages are not translated yet. Each language shows the English page with a note. They are built from the repository’s Markdown, so their diagrams and screenshots are raster images with written descriptions.',
+      'The documentation pages are translated into every language of the site. Like the rest of the site, the translations have not been reviewed by native speakers at this time, and the English page is the reference. The documentation pages are built from the repository’s Markdown, so their diagrams and screenshots are raster images with written descriptions.',
     contactHeading: 'Tell us about a problem',
     contactBefore:
       'If something on this site is hard to use with assistive technology, or you need the content in another form, write to ',
     contactAfter: '. Say which page and what happened. You should hear back within ten working days.',
     review:
-      'This statement describes the site’s intent and its current state. It is reviewed when the site changes. Last reviewed 27 November 2026.',
+      'This statement describes the site’s intent and its current state. It is reviewed when the site changes. Last reviewed 30 November 2026.',
   },
 
   home: {
+    /** The heading of the docs index the intro's link opens: its id in this locale's translated page. */
+    howItWorksAnchor: 'how-it-works',
     title: 'Carried context, one ground truth for every coding agent',
     description:
       'Carried-context development is an approach to agentic development that carries project decisions and context all the way down to each engineer’s coding agent and helps keep specifications and coding agents aligned as the project changes.',
@@ -457,6 +459,8 @@ export const en = {
    * excerpts, the commands, the paths, the identifiers such as WI-03, the links and the check's output
    * are in src/lib/sample-excerpts.mjs and stay in English on every page. */
   sample: {
+    /** The troubleshooting headings the four trial steps link, one per step: their ids in this locale's translated page. */
+    stepHelpAnchors: ['python-or-git-is-missing', 'the-agent-does-not-find-or-follow-the-skill-file', 'the-agent-does-not-find-or-follow-the-skill-file', 'the-check-prints-an-error'],
     title: 'A sample project, carried-context development',
     description:
       'Inspect a fictional expense approvals project before installing anything. One architecture document of about 3,000 words carried into a plan, specifications, approved context, the engineers’ skill, issues and a board.',

@@ -14,12 +14,13 @@ const widths = [375, 414, 768, 1024, 1280, 1440];
 // A bounded set, so the run takes minutes even with hundreds of docs pages. Each job is a page and the
 // widths to check it at: the five site pages in English at every width, the same pages in Japanese
 // (the CJK check) at the narrowest and a wide width, the docs index and the setup page in English, and
-// one fallback docs page.
+// the setup docs page in German and in Japanese (the CJK check for the translated docs).
 const jobs = [
   ...siteRoutes('en').map((route) => ({ route, widths })),
   ...siteRoutes('ja').map((route) => ({ route, widths: [375, 1280] })),
   ...['/docs/', '/docs/setup/'].map((p) => ({ route: routeFor('en', p), widths: [375, 768, 1440] })),
   { route: routeFor('de', '/docs/setup/'), widths: [375, 1280] },
+  { route: routeFor('ja', '/docs/setup/'), widths: [375, 1280] },
 ];
 requireBuilt(jobs.map((j) => j.route));
 // The site has one theme, light.

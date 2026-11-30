@@ -9,8 +9,19 @@
 // URL. Referenced images are copied into the site. A line at the top of each page says where it came
 // from.
 //
-// Locales: a file at docs/i18n/<locale>/<name>.md is served at /<locale>/docs/<name>/. When a locale has
-// no translation of a page, the English page is served there with a note in that locale.
+// Locales: each public page names the file that translates it (PUBLIC_PAGES below). A translation of
+// docs/<name>.md is docs/i18n/<locale>/<name>.md; the repository README, the Documentation page, is
+// translated in docs/i18n/<locale>/documentation.md and the sample README, the Sample page, in
+// docs/i18n/<locale>/sample.md. A translation is served at the page's route in that locale, for example
+// /de/docs/setup/, /de/docs/ and /de/docs/sample/, with a note that it is pending review by a native
+// speaker. README.md in a locale folder is the folder note and never a page. When a locale has no
+// translation of a page, the English page is served there with a note in that locale.
+//
+// A translation's relative links are written from its own folder, docs/i18n/<locale>/, so they also work
+// on GitHub: ../../setup.md, ../../../README.md, ../../../sample/expense-approvals/images/x.png. A link to
+// an English public page, or to its translation, lands on the page in the same locale. A link that only
+// resolves from the English page's folder still works, with a warning to write it from the translation's
+// folder.
 //
 // The output is deterministic: the same input gives byte-identical output, so check-docs-sync.mjs can
 // compare it with the files on disk.
@@ -30,6 +41,7 @@ export const GITHUB = 'https://github.com/sct-will/carrydown';
 export const LOCALES = ['de', 'fr', 'ja', 'es', 'pt-BR', 'zh-CN'];
 
 // The note a locale sees on a page that has no translation yet. The English page follows the note.
+// No user-facing text may say the docs are untranslated: this note appears only on such a page.
 export const FALLBACK_NOTES = {
   de: 'Diese Seite ist noch nicht übersetzt. Sie sehen die englische Seite.',
   fr: 'Cette page n’est pas encore traduite. Vous voyez la page en anglais.',
@@ -37,6 +49,17 @@ export const FALLBACK_NOTES = {
   es: 'Esta página aún no está traducida. Se muestra la página en inglés.',
   'pt-BR': 'Esta página ainda não foi traduzida. Você está vendo a página em inglês.',
   'zh-CN': '此页面尚未翻译。当前显示英文页面。',
+};
+
+// The note on a translated page, the same words as the site pages' translation note (translation.note and
+// translation.link in src/i18n/<locale>.ts), with a link to the English page.
+export const TRANSLATION_NOTES = {
+  de: ['Diese Übersetzung wird noch von Muttersprachlern geprüft. Die englische Seite ist maßgeblich.', 'Englische Seite lesen'],
+  fr: ['Cette traduction est en attente de relecture par un locuteur natif. La page en anglais fait foi.', 'Lire la page en anglais'],
+  ja: ['この翻訳は、ネイティブスピーカーによる確認を待っています。基準となるのは英語のページです。', '英語のページを読む'],
+  es: ['Esta traducción está pendiente de revisión por un hablante nativo. La página en inglés es la referencia.', 'Leer la página en inglés'],
+  'pt-BR': ['Esta tradução aguarda revisão de um falante nativo. A página em inglês é a referência.', 'Ler a página em inglês'],
+  'zh-CN': ['本翻译尚待母语人士审校。以英文页面为准。', '阅读英文页面'],
 };
 
 // Starlight lowercases the ids of its content, so the generated folders and the docs routes are lowercase:
@@ -56,17 +79,25 @@ const IMAGE_EXT = /\.(png|jpe?g|gif|svg|webp|avif)$/i;
 const SAMPLE_README = 'sample/expense-approvals/README.md';
 
 /**
- * The English pages: repository path, slug, group. Only the pages listed here are published. A Markdown
- * file in docs/ that is not listed, such as a maintainer note or a historical record, stays in the
- * repository and never becomes a page. The order here is the Start here order; Reference is sorted by
- * title for the sidebar. A page with a title here is titled so on the site instead of by its first
- * heading: the README's heading is the product name, right on GitHub, while on the site the page is what
- * the Docs link promises.
+ * The English pages: repository path, slug, group and the name of the translation file in
+ * docs/i18n/<locale>/. Only the pages listed here are published. A Markdown file in docs/ that is not
+ * listed, such as a maintainer note or a historical record, stays in the repository and never becomes a
+ * page. The order here is the Start here order; Reference is sorted by title for the sidebar. A page with
+ * a title here is titled so on the site instead of by its first heading: the README's heading is the
+ * product name, right on GitHub, while on the site the page is what the Docs link promises. `titles`
+ * gives that title in each locale, for the translated and the fallback page alike.
  */
 export const PUBLIC_PAGES = [
-  { source: 'README.md', slug: 'docs', group: 'start', title: 'Documentation' },
-  { source: 'docs/setup.md', slug: 'docs/setup', group: 'start' },
-  { source: 'docs/plan-owner-guide.md', slug: 'docs/plan-owner-guide', group: 'start' },
+  {
+    source: 'README.md',
+    slug: 'docs',
+    group: 'start',
+    translation: 'documentation.md',
+    title: 'Documentation',
+    titles: { de: 'Dokumentation', fr: 'Documentation', ja: 'ドキュメント', es: 'Documentación', 'pt-BR': 'Documentação', 'zh-CN': '文档' },
+  },
+  { source: 'docs/setup.md', slug: 'docs/setup', group: 'start', translation: 'setup.md' },
+  { source: 'docs/plan-owner-guide.md', slug: 'docs/plan-owner-guide', group: 'start', translation: 'plan-owner-guide.md' },
   ...[
     'delivery-modes',
     'derive-the-date',
@@ -78,8 +109,8 @@ export const PUBLIC_PAGES = [
     'recovery',
     'security',
     'troubleshooting',
-  ].map((n) => ({ source: `docs/${n}.md`, slug: `docs/${n}`, group: 'reference' })),
-  { source: SAMPLE_README, slug: 'docs/sample', group: 'sample' },
+  ].map((n) => ({ source: `docs/${n}.md`, slug: `docs/${n}`, group: 'reference', translation: `${n}.md` })),
+  { source: SAMPLE_README, slug: 'docs/sample', group: 'sample', translation: 'sample.md' },
 ];
 
 /** The approved pages. A listed page that is missing from the repository stops the build. */
@@ -190,17 +221,20 @@ function maskCode(line) {
 }
 
 /** Link rewriting for one document. `ctx` carries the source path, the locale and the site-side paths. */
-function makeRewriter(repo, pagesByPath, translations, imagesOut, ctx) {
+function makeRewriter(repo, pagesByPath, pagesByTranslation, imagesOut, ctx) {
   const pageDirs = new Map([['', 'README.md'], ['.', 'README.md'], ['sample/expense-approvals', SAMPLE_README]]);
 
+  // A public page, or a translation of one (docs/i18n/<locale>/<translation name>), is a site route. A link
+  // to an English page lands on that page in the linking document's locale.
   const pageFor = (repoPath) => {
     if (pagesByPath.has(repoPath)) return { slug: pagesByPath.get(repoPath).slug, locale: ctx.locale };
-    const t = repoPath.match(/^docs\/i18n\/([^/]+)\/([^/]+)\.md$/);
-    if (t && LOCALES.includes(t[1]) && pagesByPath.has(`docs/${t[2]}.md`)) {
-      return { slug: pagesByPath.get(`docs/${t[2]}.md`).slug, locale: t[1] };
+    const t = repoPath.match(/^docs\/i18n\/([^/]+)\/([^/]+\.md)$/);
+    if (t && LOCALES.includes(t[1]) && pagesByTranslation.has(t[2])) {
+      return { slug: pagesByTranslation.get(t[2]).slug, locale: t[1] };
     }
     return null;
   };
+  const known = (c) => pageFor(c) || pageDirs.has(c.replace(/\/+$/, '')) || existsSync(join(repo, c));
 
   function rewrite(raw, isImage) {
     if (/^[a-z][a-z0-9+.-]*:/i.test(raw) || raw.startsWith('//') || raw.startsWith('#') || raw === '') return raw;
@@ -213,20 +247,20 @@ function makeRewriter(repo, pagesByPath, translations, imagesOut, ctx) {
       /* keep as written */
     }
     if (path === '') return raw;
-    const dir = posix.dirname(ctx.source);
-    const candidates = [path.startsWith('/') ? posix.normalize(path.slice(1)) : posix.normalize(posix.join(dir, path))];
-    // A translated copy often keeps the links of the English file it was copied from.
-    if (ctx.translated && !path.startsWith('/')) candidates.push(posix.normalize(posix.join('docs', path)));
-    let chosen = null;
-    for (const c of candidates) {
-      if (c.startsWith('..')) continue;
-      const bare = c.replace(/\/+$/, '');
-      if (pageFor(c) || pageDirs.has(bare) || existsSync(join(repo, c))) {
-        chosen = c;
-        break;
+    // Resolved against the folder of the file the text is in: docs/i18n/<locale>/ for a translation.
+    const own = path.startsWith('/') ? posix.normalize(path.slice(1)) : posix.normalize(posix.join(posix.dirname(ctx.source), path));
+    let chosen = !own.startsWith('..') && known(own) ? own : null;
+    // A translated copy that kept the links of the English file it was copied from still resolves from
+    // the English file's folder, with a warning: on GitHub that link is broken.
+    if (chosen === null && ctx.english && !path.startsWith('/')) {
+      const english = posix.normalize(posix.join(posix.dirname(ctx.english), path));
+      if (!english.startsWith('..') && known(english)) {
+        chosen = english;
+        const fix = posix.relative(posix.dirname(ctx.source), english) + suffix;
+        ctx.warn(`build-docs: ${ctx.source} links ${raw}, which resolves only from ${ctx.english}. Write it from the translation's folder: ${fix}`);
       }
     }
-    if (chosen === null) chosen = candidates.find((c) => !c.startsWith('..'));
+    if (chosen === null) chosen = own.startsWith('..') ? undefined : own;
     if (chosen === undefined) return raw;
     const bare = chosen.replace(/\/+$/, '');
 
@@ -328,21 +362,26 @@ export function generate({ repo = repoRootDefault, out = websiteDir } = {}) {
   const pagesByPath = new Map(pages.map((p) => [p.source, p]));
   clean(out);
 
-  // Translations: docs/i18n/<locale>/<name>.md for any listed docs/<name>.md page. README.md is the folder
-  // note. A translation of a page that is not listed is skipped with a warning.
+  const pagesByTranslation = new Map(pages.map((p) => [p.translation, p]));
+
+  // Translations: docs/i18n/<locale>/<translation name> for each listed page (documentation.md for the
+  // README, sample.md for the sample README, <name>.md for docs/<name>.md). README.md is the folder note.
+  // A file that translates no listed page is skipped with a warning.
   const translations = new Map();
   for (const locale of LOCALES) {
     const folder = join(repo, 'docs', 'i18n', locale);
     if (!existsSync(folder)) continue;
     for (const n of readdirSync(folder).filter((x) => x.endsWith('.md') && x !== 'README.md').sort()) {
-      const english = pagesByPath.get(`docs/${n}`);
+      const english = pagesByTranslation.get(n);
       if (!english) {
-        console.warn(`build-docs: docs/i18n/${locale}/${n} translates docs/${n}, which is not a public page in PUBLIC_PAGES. Skipped.`);
+        console.warn(`build-docs: docs/i18n/${locale}/${n} translates no public page in PUBLIC_PAGES (a translation of docs/<name>.md is <name>.md; the README is documentation.md, the sample README sample.md). Skipped.`);
         continue;
       }
       translations.set(`${locale}/${english.slug}`, `docs/i18n/${locale}/${n}`);
     }
   }
+  // Warnings are collected and printed once each, in a fixed order, so a run's output is stable.
+  const warnings = new Set();
 
   const images = new Set();
   const manifestPages = [];
@@ -354,23 +393,31 @@ export function generate({ repo = repoRootDefault, out = websiteDir } = {}) {
   function emit({ page, locale, source, fallbackOf }) {
     const text = read(join(repo, source));
     const doc = readDocument(text);
-    // The page list's title applies to the English file wherever it is served; a translation keeps its own heading.
-    const title = page.title && source === page.source ? page.title : doc.title;
+    // The page list's title applies wherever the page is served, in the locale's words when it names
+    // them; otherwise a translation keeps its own heading.
+    const translated = source !== page.source;
+    const title = (locale !== 'en' && page.titles?.[locale]) || (!translated && page.title) || doc.title;
     const route = routeFor(page.slug, locale);
     const mdPath = contentPath(page.slug, locale);
-    const rewriter = makeRewriter(repo, pagesByPath, translations, images, {
+    const rewriter = makeRewriter(repo, pagesByPath, pagesByTranslation, images, {
       source,
+      english: translated ? page.source : null,
       locale,
       route,
       mdPath,
-      translated: source.startsWith('docs/i18n/'),
+      warn: (w) => warnings.add(w),
     });
     let body = rewriter(doc.body).replace(/\s+$/, '');
-    const note = `<p class="synced">From the repository, ${source}.</p>`;
+    // The source line is English on every page, so a locale page marks it as English.
+    const note = `<p class="synced"${locale === 'en' ? '' : ' lang="en"'}>From the repository, ${source}.</p>`;
     let top = note;
     if (fallbackOf) {
       top = `<p class="synced-locale" lang="${locale}">${FALLBACK_NOTES[locale]}</p>\n\n${note}`;
       body = `<div lang="en">\n\n${body}\n\n</div>`;
+    } else if (translated) {
+      const [text, link] = TRANSLATION_NOTES[locale];
+      const english = relativeRoute(route, routeFor(page.slug, 'en'), '');
+      top = `<p class="synced-locale" role="note">${text} <a href="${english}" hreflang="en">${link}</a></p>\n\n${note}`;
     }
     const description = describe(doc.paragraph);
     const front = `---\ntitle: ${yaml(title)}\n${description ? `description: ${yaml(description)}\n` : ''}head:\n  - tag: style\n    content: ${yaml(PAGE_CSS)}\n---\n`;
@@ -412,6 +459,8 @@ export function generate({ repo = repoRootDefault, out = websiteDir } = {}) {
     images: [...images].sort(),
   };
   write(out, 'src/generated/docs-manifest.json', `${JSON.stringify(manifest, null, 2)}\n`);
+  for (const w of [...warnings].sort()) console.warn(w);
+  manifest.warnings = [...warnings].sort();
   return manifest;
 }
 

@@ -1,5 +1,10 @@
-# Translations: Japanese
+# 翻訳：日本語
 
-This folder holds Japanese translations of the documentation pages.
+このフォルダーには、ドキュメントページの日本語訳を置きます。
 
-A translated copy of any `docs/<file>.md` placed here under the same name is served at `/ja/docs/<file>/` on the website. Until a translation exists, the site shows the English page with a note in Japanese.
+`docs/<ファイル>.md` の翻訳は、同じ名前でここに置きます。サイトでは `/ja/docs/<ファイル>/` に表示されます。次の二つのページには専用の名前があります。
+
+- `documentation.md` は、リポジトリの `README.md`（ドキュメントのページ）の翻訳です。`/ja/docs/` に表示されます。
+- `sample.md` は、`sample/expense-approvals/README.md`（サンプルのページ）の翻訳です。`/ja/docs/sample/` に表示されます。
+
+このファイルはフォルダーの説明で、公開されません。相対リンクはこのフォルダーを起点に書きます。たとえば `../../setup.md` や `../../../README.md` です。翻訳がまだないページでは、サイトは日本語の注記を付けて英語のページを表示します。

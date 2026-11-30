@@ -195,21 +195,21 @@ export const fr: Strings = {
         group: 'method',
         q: 'Carried-context development, n’est-ce pas simplement un modèle en cascade ?',
         a: 'Non. Le modèle en cascade fige tout le plan au départ et traite un changement comme un échec du plan. Ici, le plan, les spécifications et les tickets sont des fichiers dans Git. Les changer coûte peu et le changement est relu comme du code. Les unités de travail durent le temps que demande le travail, pas des cases de longueur fixe. Chaque jalon se termine par une démonstration que les parties prenantes valident ou refusent, et ce que l’équipe apprend retourne dans la vérité de référence puis redescend. Vous pouvez planifier, construire un peu, apprendre et mettre le plan à jour aussi souvent que le projet le demande.',
-        more: { label: 'Lire dans la méthode comment un changement redescend.', href: '/docs/method/#when-the-project-changes' },
+        more: { label: 'Lire dans la méthode comment un changement redescend.', href: '/docs/method/#quand-le-projet-change' },
       },
       {
         id: 'what-is-carrydown',
         group: 'carrydown',
         q: 'Qu’est-ce que carrydown, et en quoi diffère-t-il de carried-context development ?',
         a: 'Carried-context development est une approche du développement agentique. Carried-context development fait descendre la vérité de référence convenue par une équipe jusque dans le plan, chaque spécification, chaque ticket et les instructions de chaque agent de codage, avec citation par section, et la fait descendre à nouveau quand elle change. carrydown en est l’implémentation de référence : deux Agent Skills que vous installez ensemble avec une seule commande, un troisième qu’elle génère pour vos ingénieurs, et les contrôles qui valident chaque citation. Elle est open source sous Apache 2.0 et fonctionne avec tout agent de codage qui prend en charge les Agent Skills, des dossiers d’instructions que votre agent charge ; le guide d’installation les liste.',
-        more: { label: 'Lire dans les docs comment cela fonctionne.', href: '/docs/#how-it-works' },
+        more: { label: 'Lire dans les docs comment cela fonctionne.', href: '/docs/#comment-ça-marche' },
       },
       {
         id: 'reconciled',
         group: 'carrydown',
         q: 'Comment carrydown garde-t-il le tableau de projet, les tickets, les spécifications et le skill des ingénieurs alignés sur la vérité de référence ?',
         a: 'Vous dites à votre agent ce qui a changé. Dites « This changed: … » et décrivez le changement ou remettez les documents révisés. L’agent compare le changement avec les sources que vous avez relues en dernier et avec le travail en cours, trouve les spécifications et les tickets que le changement touche, garde les corrections des ingénieurs qui tiennent encore, et vous montre une seule revue des mises à jour proposées et des conflits éventuels. Rien ne bouge avant votre approbation. La mise à jour approuvée passe ensuite par la même publication que le plan : elle met à jour le tableau et les tickets que vous choisissez, n’en supprime aucun et régénère le skill des ingénieurs. Une fois qu’un ingénieur a mis à jour ses fichiers de projet, la vérification suivante de cet élément de travail signale tout changement des entrées approuvées et demande à l’agent de codage de réévaluer son plan. Une conversation de codage en cours ne se met pas à jour automatiquement.',
-        more: { label: 'Suivre les étapes du guide du responsable du plan.', href: '/docs/plan-owner-guide/#when-the-project-changes' },
+        more: { label: 'Suivre les étapes du guide du responsable du plan.', href: '/docs/plan-owner-guide/#quand-le-projet-change' },
       },
       {
         id: 'certify',
@@ -234,14 +234,14 @@ export const fr: Strings = {
         group: 'carrydown',
         q: 'Comment carrydown soutient-il la gouvernance de l’IA ?',
         a: 'Les règles de gouvernance, les normes d’ingénierie et le contexte de l’entreprise entrent comme vérité de référence à côté des documents techniques, en Word, Markdown, texte brut ou extractions relues de fichiers PDF et d’images. Le plan enregistre la version et la préséance de chaque source, chaque élément de travail cite les sections qui s’appliquent à lui, et les vérifications valident ces citations pendant la rédaction puis à nouveau depuis un clone propre. Le skill généré des ingénieurs pointe chaque agent de codage vers le contexte approuvé, si bien que l’agent lit les règles applicables avant de planifier le code. Vous relisez les brouillons et approuvez exactement ce qui est partagé, avec qui et où, après un aperçu et une simulation, et le plan, les spécifications, les versions des sources et les décisions enregistrées restent dans votre dépôt. Les vérifications automatiques et la seconde passe consignent les preuves et les risques, et votre équipe reste juge de la conformité du travail aux exigences de votre organisation.',
-        more: { label: 'Lire comment carrydown soutient la gouvernance de l’IA.', href: '/docs/#how-does-carrydown-support-ai-governance' },
+        more: { label: 'Lire comment carrydown soutient la gouvernance de l’IA.', href: '/docs/#comment-carrydown-soutient-il-la-gouvernance-de-lia' },
       },
       {
         id: 'withhold',
         group: 'carrydown',
         q: 'Avec carrydown, puis-je garder certains éléments de contexte hors des spécifications, du skill des ingénieurs et des agents de codage ?',
         a: 'Oui. Les ingénieurs et leurs agents de codage ne voient jamais que le contexte approuvé de chaque élément de travail : le texte source exact que l’élément cite et les décisions qui le sous-tendent, que vous approuvez avant toute publication. Avant de rendre ou de copier quoi que ce soit, l’agent pose une question : tous ceux qui peuvent lire ce dépôt peuvent-ils voir tous ces documents et vos notes d’affectation ? Sur un non, il rédige dans un espace de travail privé sur votre machine, et le dépôt ne reçoit que les résultats que vous approuvez, jamais un original restreint ni son rendu complet. Chaque publication vous montre un aperçu de ce qui sera partagé, avec qui et où, et une simulation avant toute écriture. Les noms, les jours d’absence et l’allocation restent dans un fichier privé et n’atteignent jamais le plan, une spécification ou le skill. Deux limites demeurent. Tous ceux qui peuvent lire le dépôt peuvent lire chaque contexte approuvé, une section ne peut donc pas être montrée à un ingénieur et cachée à un autre, et le travail que certains lecteurs ne doivent pas voir reste hors de la publication comme élément restreint. Et un texte déjà livré ne peut pas être rappelé.',
-        more: { label: 'Lire qui peut voir vos documents, dans le guide d’installation.', href: '/docs/setup/#before-you-add-documents-who-may-see-them' },
+        more: { label: 'Lire qui peut voir vos documents, dans le guide d’installation.', href: '/docs/setup/#avant-dajouter-des-documents-qui-peut-les-voir' },
       },
       {
         id: 'watch',
@@ -254,7 +254,7 @@ export const fr: Strings = {
         group: 'carrydown',
         q: 'Avec quels agents de codage carrydown fonctionne-t-il ?',
         a: 'Tout agent de codage qui prend en charge les Agent Skills et peut lire et modifier les fichiers du projet et exécuter des commandes. Vos ingénieurs gardent celui qu’ils utilisent déjà. Le skill généré est un dossier d’instructions que leur agent charge, et il ne contient aucun identifiant. Le guide d’installation liste les agents pris en charge et les étapes d’installation de chacun.',
-        more: { label: 'Choisir un agent de codage dans le guide d’installation.', href: '/docs/setup/#choose-a-coding-agent' },
+        more: { label: 'Choisir un agent de codage dans le guide d’installation.', href: '/docs/setup/#choisir-un-agent-de-programmation' },
       },
       {
         id: 'tracker',
@@ -321,16 +321,17 @@ export const fr: Strings = {
     ],
     notFinishedHeading: 'Ce qui n’est pas terminé',
     notFinished:
-      'Les traductions du site n’ont pas encore été relues par des locuteurs natifs. Les pages de documentation ne sont pas encore traduites. Chaque langue affiche la page anglaise avec une note. Elles sont générées à partir du Markdown du dépôt, si bien que leurs schémas et captures d’écran sont des images matricielles accompagnées d’une description écrite.',
+      'Les pages de documentation sont traduites dans toutes les langues du site. Comme le reste du site, ces traductions n’ont pas encore été relues par des locuteurs natifs, et la page en anglais fait foi. Les pages de documentation sont générées à partir du Markdown du dépôt, si bien que leurs schémas et captures d’écran sont des images matricielles accompagnées d’une description écrite.',
     contactHeading: 'Signalez-nous un problème',
     contactBefore:
       'Si quelque chose sur ce site est difficile à utiliser avec une technologie d’assistance, ou si vous avez besoin du contenu sous une autre forme, écrivez à ',
     contactAfter: '. Indiquez la page et ce qui s’est passé. Vous devriez recevoir une réponse sous dix jours ouvrés.',
     review:
-      'Cette déclaration décrit l’intention du site et son état actuel. Elle est revue quand le site change. Dernière revue le 27 novembre 2026.',
+      'Cette déclaration décrit l’intention du site et son état actuel. Elle est revue quand le site change. Dernière revue le 30 novembre 2026.',
   },
 
   home: {
+    howItWorksAnchor: 'comment-ça-marche',
     title: 'Carried context, une vérité de référence pour chaque agent de codage',
     description:
       'Carried-context development est une approche du développement agentique qui fait descendre les décisions et le contexte du projet jusqu’à l’agent de codage de chaque ingénieur et aide à garder les spécifications et les agents de codage alignés à mesure que le projet évolue.',
@@ -442,6 +443,7 @@ export const fr: Strings = {
   /** The sample page, /sample/. Same shape as en.ts. The excerpts, commands, paths and identifiers
    * are in src/lib/sample-excerpts.mjs and stay in English. */
   sample: {
+    stepHelpAnchors: ['python-ou-git-est-absent', 'lagent-ne-trouve-pas-le-fichier-du-skill-ou-ne-le-suit-pas', 'lagent-ne-trouve-pas-le-fichier-du-skill-ou-ne-le-suit-pas', 'la-vérification-affiche-une-erreur'],
     title: 'Un projet exemple, carried-context development',
     description: 'Examinez un projet fictif d’approbation des notes de frais avant d’installer quoi que ce soit. Un document d’architecture d’environ 3 000 mots, porté jusqu’à un plan, des spécifications, un contexte approuvé, le skill des ingénieurs, des tickets et un tableau.',
     eyebrow: 'L’exemple',

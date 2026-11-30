@@ -25,5 +25,5 @@ export function requireBuilt(routes) {
 /** Every built English docs page: the routes under /docs/. */
 export const englishDocsRoutes = () => listRoutes().filter((r) => r.startsWith(`${basePath}/docs/`));
 
-/** The fallback docs page checked in each locale: the English setup page shown with a note. */
-export const fallbackDocsRoute = (locale) => routeFor(locale, '/docs/setup/');
+/** The docs page checked in each other locale: the setup page, translated, or the English page with a note until it is. */
+export const localeDocsRoute = (locale) => routeFor(locale, '/docs/setup/');

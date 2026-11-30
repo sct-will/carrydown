@@ -4,14 +4,14 @@ import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 import { startPreview } from './lib.mjs';
 import { localeCodes } from '../src/i18n/locales.mjs';
-import { siteRoutes, englishDocsRoutes, fallbackDocsRoute, otherLocales, requireBuilt } from './sets.mjs';
+import { siteRoutes, englishDocsRoutes, localeDocsRoute, otherLocales, requireBuilt } from './sets.mjs';
 
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 // A bounded set, so the run takes minutes even with hundreds of docs pages: the five site pages in every
-// locale, every English docs page and one fallback docs page per other locale. The site has one theme,
+// locale, every English docs page and the setup docs page in each other locale. The site has one theme,
 // light.
 const sitePages = requireBuilt(localeCodes.flatMap((l) => siteRoutes(l)));
-const docsPages = requireBuilt([...englishDocsRoutes(), ...otherLocales.map(fallbackDocsRoute)]);
+const docsPages = requireBuilt([...englishDocsRoutes(), ...otherLocales.map(localeDocsRoute)]);
 const plan = { light: [...sitePages, ...docsPages] };
 const themes = Object.keys(plan);
 const routes = [...new Set([...sitePages, ...docsPages])];

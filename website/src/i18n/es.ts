@@ -195,21 +195,21 @@ export const es: Strings = {
         group: 'method',
         q: '¿No es carried-context development simplemente cascada?',
         a: 'No. La cascada fija todo el plan por adelantado y trata un cambio como un fallo del plan. Aquí el plan, las especificaciones y las incidencias son archivos en Git, así que cambiarlos es barato y el cambio se revisa como el código. Las unidades de trabajo duran lo que el trabajo necesita, no cajas de longitud fija. Cada hito termina con una demostración que las partes interesadas aprueban o rechazan, y lo que el equipo aprende vuelve a la verdad de referencia y se propaga de nuevo. Puede planificar, construir un poco, aprender y actualizar el plan tantas veces como el proyecto lo necesite.',
-        more: { label: 'Leer en el método cómo se propaga un cambio.', href: '/docs/method/#when-the-project-changes' },
+        more: { label: 'Leer en el método cómo se propaga un cambio.', href: '/docs/method/#cuando-el-proyecto-cambia' },
       },
       {
         id: 'what-is-carrydown',
         group: 'carrydown',
         q: '¿Qué es carrydown y en qué se diferencia de carried-context development?',
         a: 'Carried-context development es un enfoque de desarrollo con agentes. Carried-context development lleva la verdad de referencia acordada por un equipo hasta el plan, cada especificación, cada incidencia y las instrucciones de cada agente de programación, citada por sección, y la lleva de nuevo cuando cambia. carrydown es la implementación de referencia: dos Agent Skills que usted instala juntos con un solo comando, un tercero que genera para sus ingenieros y las comprobaciones que validan cada cita. Es de código abierto bajo Apache 2.0 y funciona con cualquier agente de programación que admita Agent Skills, carpetas de instrucciones que su agente carga; la guía de instalación los enumera.',
-        more: { label: 'Leer en la documentación cómo funciona.', href: '/docs/#how-it-works' },
+        more: { label: 'Leer en la documentación cómo funciona.', href: '/docs/#cómo-funciona' },
       },
       {
         id: 'reconciled',
         group: 'carrydown',
         q: '¿Cómo mantiene carrydown el tablero del proyecto, las incidencias, las especificaciones y el skill de los ingenieros conciliados con la verdad de referencia?',
         a: 'Usted le dice a su agente qué cambió. Diga «This changed: …» y describa el cambio o entregue los documentos revisados. El agente compara el cambio con las fuentes que revisó por última vez y con el trabajo actual, encuentra las especificaciones y las incidencias que el cambio afecta, conserva las correcciones de los ingenieros que siguen encajando y le muestra una sola revisión de las actualizaciones propuestas y de cualquier conflicto. Nada se mueve hasta que usted aprueba. La actualización aprobada pasa después por la misma publicación que el plan: actualiza el tablero y las incidencias que usted elija, no elimina ninguna y regenera el skill de los ingenieros. Cuando un ingeniero ha actualizado los archivos de su proyecto, la siguiente comprobación de ese elemento de trabajo informa de cualquier cambio en las entradas aprobadas e indica al agente de programación que reevalúe su plan. Una conversación de programación en curso no se actualiza automáticamente.',
-        more: { label: 'Seguir los pasos de la guía del responsable del plan.', href: '/docs/plan-owner-guide/#when-the-project-changes' },
+        more: { label: 'Seguir los pasos de la guía del responsable del plan.', href: '/docs/plan-owner-guide/#cuando-el-proyecto-cambia' },
       },
       {
         id: 'certify',
@@ -234,14 +234,14 @@ export const es: Strings = {
         group: 'carrydown',
         q: '¿Cómo apoya carrydown la gobernanza de la IA?',
         a: 'Las reglas de gobernanza, los estándares de ingeniería y el contexto de la compañía entran como verdad de referencia junto a los documentos técnicos, en Word, Markdown, texto plano o extracciones revisadas de archivos PDF y de imagen. El plan registra la versión y la precedencia de cada fuente, cada elemento de trabajo cita las secciones que le aplican, y las comprobaciones validan esas citas mientras redacta y de nuevo en un clon limpio. El skill generado de los ingenieros dirige a cada agente de programación al contexto aprobado, de modo que el agente lee las reglas aplicables antes de planificar el código. Usted revisa los borradores y aprueba exactamente qué se comparte, con quién y dónde, tras una vista previa y un ensayo, y el plan, las especificaciones, las versiones de las fuentes y las decisiones registradas se quedan en su repositorio. Las comprobaciones automáticas y la segunda revisión registran evidencias y riesgos, y su equipo sigue juzgando si el trabajo cumple los requisitos de su organización.',
-        more: { label: 'Leer cómo carrydown apoya la gobernanza de la IA.', href: '/docs/#how-does-carrydown-support-ai-governance' },
+        more: { label: 'Leer cómo carrydown apoya la gobernanza de la IA.', href: '/docs/#cómo-apoya-carrydown-la-gobernanza-de-la-ia' },
       },
       {
         id: 'withhold',
         group: 'carrydown',
         q: 'Con carrydown, ¿puedo mantener cierto contexto fuera de las especificaciones, del skill de los ingenieros y de los agentes de programación?',
         a: 'Sí. Los ingenieros y sus agentes de programación solo ven el contexto aprobado de cada elemento de trabajo: el texto exacto de la fuente que el elemento cita y las decisiones que hay detrás, que usted aprueba antes de publicar nada. Antes de renderizar o copiar algo, el agente hace una pregunta: ¿pueden todos los que leen este repositorio ver todos estos documentos y sus notas de asignación? Si responde que no, redacta en un espacio de trabajo privado en su máquina, y el repositorio solo recibe los resultados que usted aprueba, nunca un original restringido ni su renderizado completo. Cada publicación le muestra una vista previa de qué se compartirá, con quién y dónde, y un ensayo antes de escribir nada. Los nombres, los días libres y la asignación se quedan en un archivo privado y nunca llegan al plan, a una especificación ni al skill. Quedan dos límites. Todos los que pueden leer el repositorio pueden leer cada contexto aprobado, así que una sección no puede mostrarse a un ingeniero y ocultarse a otro, y el trabajo que algunos lectores no deben ver se queda fuera de la publicación como elemento restringido. Y el texto ya entregado no se puede retirar.',
-        more: { label: 'Leer quién puede ver sus documentos, en la guía de instalación.', href: '/docs/setup/#before-you-add-documents-who-may-see-them' },
+        more: { label: 'Leer quién puede ver sus documentos, en la guía de instalación.', href: '/docs/setup/#antes-de-agregar-documentos-quién-puede-verlos' },
       },
       {
         id: 'watch',
@@ -254,7 +254,7 @@ export const es: Strings = {
         group: 'carrydown',
         q: '¿Con qué agentes de programación funciona carrydown?',
         a: 'Cualquier agente de programación que admita Agent Skills y pueda leer y editar los archivos del proyecto y ejecutar comandos. Sus ingenieros conservan el que ya usan. El skill generado es una carpeta de instrucciones que su agente carga, y no contiene ninguna credencial. La guía de instalación enumera los agentes admitidos y los pasos de instalación de cada uno.',
-        more: { label: 'Elegir un agente de programación en la guía de instalación.', href: '/docs/setup/#choose-a-coding-agent' },
+        more: { label: 'Elegir un agente de programación en la guía de instalación.', href: '/docs/setup/#elegir-un-agente-de-programación' },
       },
       {
         id: 'tracker',
@@ -321,16 +321,17 @@ export const es: Strings = {
     ],
     notFinishedHeading: 'Lo que no está terminado',
     notFinished:
-      'Las traducciones del sitio aún no han sido revisadas por hablantes nativos. Las páginas de documentación aún no están traducidas. Cada idioma muestra la página en inglés con una nota. Se generan a partir del Markdown del repositorio, así que sus diagramas y capturas de pantalla son imágenes rasterizadas con una descripción escrita.',
+      'Las páginas de documentación están traducidas a todos los idiomas del sitio. Como el resto del sitio, estas traducciones aún no han sido revisadas por hablantes nativos, y la página en inglés es la referencia. Las páginas de documentación se generan a partir del Markdown del repositorio, así que sus diagramas y capturas de pantalla son imágenes rasterizadas con una descripción escrita.',
     contactHeading: 'Cuéntenos un problema',
     contactBefore:
       'Si algo en este sitio es difícil de usar con tecnología de apoyo, o necesita el contenido en otra forma, escriba a ',
     contactAfter: '. Indique qué página y qué ocurrió. Debería recibir respuesta en diez días laborables.',
     review:
-      'Esta declaración describe la intención del sitio y su estado actual. Se revisa cuando el sitio cambia. Última revisión el 27 de noviembre de 2026.',
+      'Esta declaración describe la intención del sitio y su estado actual. Se revisa cuando el sitio cambia. Última revisión el 30 de noviembre de 2026.',
   },
 
   home: {
+    howItWorksAnchor: 'cómo-funciona',
     title: 'Carried context, una verdad de referencia para cada agente de programación',
     description:
       'Carried-context development es un enfoque de desarrollo con agentes que lleva las decisiones y el contexto del proyecto hasta el agente de programación de cada ingeniero y ayuda a mantener alineados las especificaciones y los agentes de programación a medida que cambia el proyecto.',
@@ -442,6 +443,7 @@ export const es: Strings = {
   /** The sample page, /sample/. Same shape as en.ts. The excerpts, commands, paths and identifiers
    * are in src/lib/sample-excerpts.mjs and stay in English. */
   sample: {
+    stepHelpAnchors: ['falta-python-o-git', 'el-agente-no-encuentra-o-no-sigue-el-archivo-de-la-skill', 'el-agente-no-encuentra-o-no-sigue-el-archivo-de-la-skill', 'la-comprobación-muestra-un-error'],
     title: 'Un proyecto de ejemplo, carried-context development',
     description: 'Examine un proyecto ficticio de aprobación de gastos antes de instalar nada. Un documento de arquitectura de unas 3.000 palabras, llevado a un plan, especificaciones, contexto aprobado, el skill de los ingenieros, incidencias y un tablero.',
     eyebrow: 'El ejemplo',

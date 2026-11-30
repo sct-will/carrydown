@@ -5,7 +5,10 @@ Rules
   1. No em dashes, en dashes or Unicode line separators anywhere.
   2. No credit lines for tools, and no co-author trailers.
   3. No AI vendor or model names, except in the files that hold the install
-     instructions (the agent list). The patterns are written with character
+     instructions (the agent list) and their translations in docs/i18n/. In a translation, a
+     lowercase common word that only looks like a product name (TRANSLATION_WORDS_OK, such as the
+     Spanish verb for "calls" or the word for a pointer on screen) is not a finding; the capitalized
+     product name still is. The patterns are written with character
      classes so that this file does not spell the names it bans. The full name of
      the compared project CCPM is allowed where its acronym is expanded.
   4. No names of the design system this repository was modeled on, and no company name outside
@@ -15,6 +18,9 @@ Rules
      nouns, doubled l before a suffix, and a short word list. Real words that only look British
      (advise, promise, exercise, enterprise and the like) are on the allowlist ISE_OK. The
      patterns hide one letter in a character class so that this file does not spell the words it bans.
+     This rule does not apply to the translations under docs/i18n/ (SPELLING_EXEMPT), where a word
+     with an -isation or -yse ending is correct French, Spanish or Portuguese. Rules 1 to 5 apply
+     there as everywhere else.
 
 Usage
   python3 scripts/lint_prose.py            lint the whole repository
@@ -48,12 +54,20 @@ VENDORS = re.compile(
 VENDOR_OK = [
     "docs/setup.md",
     "docs/install-options.md",
+    "docs/i18n/*/setup.md",
+    "docs/i18n/*/install-options.md",
     "templates/dev-skill/README.md.tmpl",
     "skills/*/templates/dev-skill/README.md.tmpl",
     "skills/carrydown-plan-to-github/references/engineers-skill-install.md",
     "sample/*/docs/dev/skills/*/README.md",
     "tests/fixtures/sample-workspace/releases/*/snapshot/repo/docs/dev/skills/*/README.md",
 ]
+
+# Files in another language, where rule 6 (US English spelling) does not apply.
+SPELLING_EXEMPT = ["docs/i18n/*"]
+# Lowercase words of those languages that the vendor pattern would match. Written with a character
+# class for the same reason as the pattern. Only an exact lowercase match is allowed.
+TRANSLATION_WORDS_OK = re.compile(r"l[l]ama|curs[o]r")
 
 
 # US English. Each fragment hides one letter in a character class so this file does not match itself.
@@ -139,13 +153,19 @@ def main(argv=None):
         except (OSError, UnicodeDecodeError):
             continue
         n += 1
-        rel = p.relative_to(ROOT).as_posix() if ROOT in p.parents else str(p)
+        root = ROOT.resolve()
+        rel = p.relative_to(root).as_posix() if root in p.parents else str(p)
         vendor_ok = any(fnmatch.fnmatch(rel, pat) for pat in VENDOR_OK)
+        translation = any(fnmatch.fnmatch(rel, pat) for pat in SPELLING_EXEMPT)
         rules = list(ALWAYS) + ([] if vendor_ok else [(VENDORS, "AI vendor or tool name outside the install instructions")])
         for pat, why in rules:
             for m in pat.finditer(text):
+                if translation and pat is VENDORS and TRANSLATION_WORDS_OK.fullmatch(m.group(0)):
+                    continue
                 ln = text.count("\n", 0, m.start()) + 1
                 findings.append(f"{rel}:{ln}: {why}: {text.splitlines()[ln - 1].strip()[:80]}")
+        if translation:
+            continue
         seen = set()
         for off, word in _brit(text):
             if off in seen:
