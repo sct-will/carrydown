@@ -27,6 +27,7 @@ export const ptBR: Strings = {
     docsNav: 'Documentação',
     docsToc: 'Nesta página',
     codeRegion: 'Exemplo de código {n}',
+    tableRegion: 'Tabela {n}',
   },
 
   controls: {
@@ -59,10 +60,6 @@ export const ptBR: Strings = {
   footer: {
     label: 'Rodapé',
     copyright: en.footer.copyright,
-
-    /** The footer's links to the enterprise security page and the troubleshooting page. */
-    security: 'Segurança',
-    help: 'Obter ajuda',
   },
 
   definition: {

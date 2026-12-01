@@ -32,6 +32,8 @@ export const en = {
     /** The name of a code block that scrolls sideways, which the code renderer makes a region.
      * {n} is its place among the page's code blocks, so each name is unique. */
     codeRegion: 'Code example {n}',
+    /** The name of the scroll container around each docs table. {n} is the table's place on the page. */
+    tableRegion: 'Table {n}',
   },
 
   controls: {
@@ -69,10 +71,6 @@ export const en = {
   footer: {
     label: 'Footer',
     copyright: '© 2026-present Will Scott, PhD. Carried-context development. carrydown is Apache 2.0.',
-
-    /** The footer's links to the enterprise security page and the troubleshooting page. */
-    security: 'Security',
-    help: 'Get help',
   },
 
   definition: {

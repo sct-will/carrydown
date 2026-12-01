@@ -30,4 +30,17 @@ const pageTitleId = '_top';
     name();
     new MutationObserver(name).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['role'] });
   }
+
+  // A table's scroll container (src/lib/table-scroll.mjs) takes keyboard focus while the table is wider
+  // than the column, so it can be scrolled with the arrow keys, and gives it up when it fits.
+  const tables = document.querySelectorAll<HTMLElement>('.table-scroll');
+  const reach = (box: HTMLElement) => {
+    if (box.scrollWidth > box.clientWidth + 1) box.setAttribute('tabindex', '0');
+    else box.removeAttribute('tabindex');
+  };
+  tables.forEach(reach);
+  if (tables.length && 'ResizeObserver' in window) {
+    const watch = new ResizeObserver((entries) => entries.forEach((e) => reach(e.target as HTMLElement)));
+    tables.forEach((t) => watch.observe(t));
+  }
 </script>

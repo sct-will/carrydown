@@ -245,3 +245,30 @@ starlight-menu-button button {
   box-shadow: none;
   color: var(--ink);
 }
+
+/* Tables. Each table sits in a scroll container (src/lib/rehype-table-scroll.mjs), framed like a code
+ * block: a hairline and 4 px corners. The table fills the content column and grows past it when its
+ * columns need more room; the container then scrolls sideways, and it takes keyboard focus with the
+ * site's ring. Cells never break inside a word and each column keeps at least 8 em, so a long table
+ * scrolls instead of squeezing a short column to a few letters. */
+.sl-markdown-content .table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 2px 16px;
+}
+.sl-markdown-content .table-scroll table {
+  display: table;
+  width: 100%;
+  overflow: visible;
+  margin: 0;
+}
+.sl-markdown-content .table-scroll :is(th, td) {
+  min-width: 8em;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}
+.sl-markdown-content .table-scroll tr:last-child td {
+  border-bottom: 0;
+}

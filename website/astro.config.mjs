@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { customDomain, site, base, siteName, iconVersion } from './site.config.mjs';
 import { sidebar } from './src/sidebar.mjs';
 import { localeList, defaultLocale } from './src/i18n/locales.mjs';
+import { getStrings } from './src/i18n/index.ts';
+import { wrapTables } from './src/lib/table-scroll.mjs';
 
 // Writes the files GitHub Pages needs next to the built pages: .nojekyll always, and CNAME once a
 // custom domain is set.
@@ -52,6 +54,36 @@ const lightTheme = {
         }
       };
       walk(fileURLToPath(dir));
+    },
+  },
+};
+
+// The docs' tables scroll inside a named, focusable container instead of squeezing their columns (see
+// src/lib/table-scroll.mjs). A docs page is one whose path, after an optional locale folder, starts
+// with docs/.
+const localeCodesList = localeList.map((l) => l.code);
+/** @type {import('astro').AstroIntegration} */
+const docsTables = {
+  name: 'carried-context-docs-tables',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      const root = fileURLToPath(dir);
+      /** @param {string} folder @param {string[]} parts */
+      const walk = (folder, parts) => {
+        for (const entry of readdirSync(folder, { withFileTypes: true })) {
+          const path = join(folder, entry.name);
+          if (entry.isDirectory()) walk(path, [...parts, entry.name]);
+          else if (entry.name === 'index.html') {
+            const locale = localeCodesList.includes(parts[0]) ? parts[0] : defaultLocale;
+            const rest = locale === defaultLocale ? parts : parts.slice(1);
+            if (rest[0] !== 'docs') continue;
+            const html = readFileSync(path, 'utf8');
+            if (!html.includes('<table')) continue;
+            writeFileSync(path, wrapTables(html, getStrings(locale).nav.tableRegion));
+          }
+        }
+      };
+      walk(root, []);
     },
   },
 };
@@ -108,5 +140,6 @@ export default defineConfig({
     }),
     pagesFiles,
     lightTheme,
+    docsTables,
   ],
 });

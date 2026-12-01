@@ -27,6 +27,7 @@ export const de: Strings = {
     docsNav: 'Dokumentation',
     docsToc: 'Auf dieser Seite',
     codeRegion: 'Codebeispiel {n}',
+    tableRegion: 'Tabelle {n}',
   },
 
   controls: {
@@ -59,10 +60,6 @@ export const de: Strings = {
   footer: {
     label: 'Fußbereich',
     copyright: en.footer.copyright,
-
-    /** The footer's links to the enterprise security page and the troubleshooting page. */
-    security: 'Sicherheit',
-    help: 'Hilfe erhalten',
   },
 
   definition: {

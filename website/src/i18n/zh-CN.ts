@@ -27,6 +27,7 @@ export const zhCN: Strings = {
     docsNav: '文档',
     docsToc: '本页内容',
     codeRegion: '代码示例 {n}',
+    tableRegion: '表格 {n}',
   },
 
   controls: {
@@ -59,10 +60,6 @@ export const zhCN: Strings = {
   footer: {
     label: '页脚',
     copyright: en.footer.copyright,
-
-    /** The footer's links to the enterprise security page and the troubleshooting page. */
-    security: '安全',
-    help: '获取帮助',
   },
 
   definition: {

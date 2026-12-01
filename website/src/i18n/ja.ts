@@ -27,6 +27,7 @@ export const ja: Strings = {
     docsNav: 'ドキュメント',
     docsToc: 'このページの内容',
     codeRegion: 'コード例 {n}',
+    tableRegion: '表 {n}',
   },
 
   controls: {
@@ -59,10 +60,6 @@ export const ja: Strings = {
   footer: {
     label: 'フッター',
     copyright: en.footer.copyright,
-
-    /** The footer's links to the enterprise security page and the troubleshooting page. */
-    security: 'セキュリティ',
-    help: 'ヘルプ',
   },
 
   definition: {
