@@ -411,6 +411,17 @@ export const ja: Strings = {
         },
       ],
       reviewNote: 'ステークホルダーが各マイルストーンを見て、合格か不合格かを判断します。プランオーナーは計画を最新に保ちます。人によるレビューは、明示的にこの方法の一部です。',
+      video: {
+        eyebrow: '動画',
+        caption: '3つのドキュメントから、計画、最初のタスク、承認された変更まで。サンプルプロジェクトで。',
+        length: '93秒。',
+        name: 'Carried-context development、93秒、音声なし',
+        play: '動画を再生、93秒、音声なし',
+        fullScreen: '動画を全画面で再生',
+        summary: 'この動画は音声のない93秒の映像で、話し声、音楽、効果音はありません。プランオーナー、エンジニアのTamsin Hale、もう一人のエンジニアのIdris Okoyeが、Expense approvalsという一つのプロジェクトでコーディングエージェントを使います。エージェントはオーナーの3つのドキュメントを、つながった計画、仕様、GitHubのissue、そのプロジェクト専用のスキルに変えます。各エンジニアのコーディングエージェントは、タスクの背後にある決定とルールから作業を始めます。要件が変わると、オーナーが更新を承認し、Tamsinのエージェントがそれを取り込みます。彼女の以前の決定はそのまま残ります。残されたエンジニアの決定「reminders at the start of the approver’s business day」は説明用の例です。サンプルプロジェクトには含まれておらず、動画では2回とも説明用と表示されます。それ以外のインターフェースの文言はすべてサンプルプロジェクトのものです。',
+        captionsLabel: '英語の字幕、画面上のテキスト',
+        descriptionsLabel: '英語の説明',
+      },
     },
     /** The What you get section: the outputs, summarized from the README's list. */
     whatYouGet: {

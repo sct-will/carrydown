@@ -433,6 +433,22 @@ export const en = {
         },
       ],
       reviewNote: 'Stakeholders watch each milestone and decide pass or fail; the plan owner keeps the plan current. Human-in-the-loop review is explicitly part of the method.',
+      /** The video beside the intro paragraph. The eyebrow is set in capitals by the stylesheet. The
+       * video's own on-screen text and its two text tracks are English in every locale. */
+      video: {
+        eyebrow: 'The video',
+        caption: 'From three documents to a plan, a first task and an approved change, on the sample project.',
+        length: '93 seconds.',
+        /** The video's accessible name. */
+        name: 'Carried-context development, in 93 seconds, silent',
+        play: 'Play the video, 93 seconds, silent',
+        fullScreen: 'Play the video in full screen',
+        /** Read after the name by a screen reader, never shown. */
+        summary:
+          'The video is silent and 93 seconds long, with no speech, music or sound. A plan owner, an engineer named Tamsin Hale and a second engineer named Idris Okoye use coding agents on one project, Expense approvals. Their agent turns the owner’s three documents into a connected plan, specifications, GitHub issues and a skill made for the project. Each engineer’s coding agent then starts from the decisions and rules behind the task. When a requirement changes, the owner approves the update, and Tamsin’s agent picks it up while her earlier decision stays. The kept engineer decision, “reminders at the start of the approver’s business day”, is illustrative: it is not in the sample project, and the video labels it illustrative both times it appears. All other interface text comes from the sample project.',
+        captionsLabel: 'English captions, the text on screen',
+        descriptionsLabel: 'English descriptions',
+      },
     },
     /** The What you get section: the outputs, summarized from the README's list. */
     whatYouGet: {

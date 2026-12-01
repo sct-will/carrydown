@@ -1,0 +1,138 @@
+WEBVTT - Carried-context development, in 93 seconds
+
+NOTE
+Carried-context development, in 93 seconds. carriedcontext-film-v2.mp4 and carriedcontext-film-v2.webm, 92.75 s (00:01:32.750), 1920 by 1080, 60 fps, silent, no audio track.
+Text track of kind "captions", language en. Generated from timeline.js by make-docs.mjs.
+Each cue carries the copy on screen during one beat, verbatim. It is not dialogue: the film has no sound.
+What happens on screen is in carriedcontext-film-v2.descriptions.vtt and carriedcontext-film-v2.transcript.md.
+
+A.name
+00:00:00.950 --> 00:00:02.600
+Carried-context development
+
+B.cap
+00:00:02.600 --> 00:00:04.900
+Your next project could start here.
+
+B.type
+00:00:04.900 --> 00:00:09.700
+YOU: Set up a project plan from these documents.
+
+C.plan
+00:00:10.500 --> 00:00:11.700
+Connected plan
+
+C.spec
+00:00:12.100 --> 00:00:13.700
+Source excerpts approved for this task.
+Specifications and approved context
+
+C.iss
+00:00:13.700 --> 00:00:15.000
+GitHub issues and board
+
+C.sheet
+00:00:15.000 --> 00:00:17.700
+Put the plan on GitHub.
+Approve and publish
+
+C.pub
+00:00:18.200 --> 00:00:19.400
+Published to GitHub
+Custom project skill
+
+C.cap
+00:00:19.400 --> 00:00:27.350
+Before the first commit, your AI agent has created these artifacts as the team's starting point.
+
+D.cap
+00:00:27.350 --> 00:00:30.350
+A custom agent skill, generated for your project.
+New to the project
+
+D.inst
+00:00:30.350 --> 00:00:32.850
+Project skill installed
+
+E.type
+00:00:32.850 --> 00:00:35.050
+TAMSIN: Work on the approval-routing task.
+
+E.cap
+00:00:35.850 --> 00:00:42.650
+Their coding agent starts with the decisions and rules behind the task.
+
+E.sent
+00:00:43.650 --> 00:00:50.450
+AGENT: I'll follow the project's spending limits and approval order, with reminders after 3 business days.
+
+F.open
+00:00:50.450 --> 00:00:55.150
+IDRIS: Work on the approver-inbox task.
+AGENT: I'll show each approver the reports waiting for them, oldest first.
+
+G.cap
+00:00:55.150 --> 00:01:00.450
+Keep the team's understanding as the project changes.
+Reminder after 3 business days
+
+G.roll
+00:01:00.450 --> 00:01:02.950
+Reminder after 2 business days
+
+H.rows
+00:01:02.950 --> 00:01:06.350
+Approval routing: 3 → 2 business days
+Notifications and delegates: 3 → 2 business days
+Release readiness: 3 → 2 business days
+
+H.kept
+00:01:06.350 --> 00:01:09.450
+Kept: reminders at the start of the approver's business day.
+
+H.appr
+00:01:09.450 --> 00:01:10.850
+Approve update
+
+H.pub
+00:01:10.850 --> 00:01:12.150
+Publish update
+Published to GitHub
+
+I.type
+00:01:12.150 --> 00:01:13.150
+TAMSIN: Work on the approval-routing task.
+
+I.chg
+00:01:13.950 --> 00:01:16.750
+AGENT: Approved context changed. Reassess the plan.
+
+I.sent
+00:01:16.750 --> 00:01:18.550
+AGENT: I'll follow the project's spending limits and approval order, with reminders after 3 business days.
+
+I.roll
+00:01:18.550 --> 00:01:20.350
+AGENT: I'll follow the project's spending limits and approval order, with reminders after 2 business days.
+
+I.kept
+00:01:20.350 --> 00:01:23.350
+Kept: reminders at the start of the approver's business day.
+Your earlier decision on this task (illustrative)
+
+I.cont
+00:01:23.350 --> 00:01:24.550
+TAMSIN: Continue.
+
+J.line
+00:01:25.150 --> 00:01:28.350
+Give each coding agent the context behind its work.
+
+J.cta
+00:01:28.350 --> 00:01:29.750
+Explore the sample
+carriedcontext.dev/sample/
+
+J.sub
+00:01:29.750 --> 00:01:32.750
+carrydown is the open-source reference implementation.

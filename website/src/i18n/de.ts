@@ -419,6 +419,17 @@ export const de: Strings = {
         },
       ],
       reviewNote: 'Die Stakeholder sehen sich jeden Meilenstein an und entscheiden über bestanden oder nicht bestanden; der Plan-Verantwortliche hält den Plan aktuell. Die Prüfung durch Menschen ist ausdrücklich Teil der Methode.',
+      video: {
+        eyebrow: 'Das Video',
+        caption: 'Von drei Dokumenten zu einem Plan, einer ersten Aufgabe und einer freigegebenen Änderung, am Beispielprojekt.',
+        length: '93 Sekunden.',
+        name: 'Carried-context development, in 93 Sekunden, ohne Ton',
+        play: 'Video abspielen, 93 Sekunden, ohne Ton',
+        fullScreen: 'Video im Vollbild abspielen',
+        summary: 'Das Video ist stumm und 93 Sekunden lang, ohne Sprache, Musik oder Ton. Ein Plan-Verantwortlicher, eine Entwicklerin namens Tamsin Hale und ein zweiter Entwickler namens Idris Okoye nutzen Coding-Agenten in einem Projekt, Expense approvals. Ihr Agent macht aus den drei Dokumenten des Plan-Verantwortlichen einen verbundenen Plan, Spezifikationen, GitHub-Issues und einen Skill für das Projekt. Der Coding-Agent jedes Entwicklers beginnt dann mit den Entscheidungen und Regeln hinter der Aufgabe. Als sich eine Anforderung ändert, gibt der Plan-Verantwortliche die Aktualisierung frei, und Tamsins Agent übernimmt sie, während ihre frühere Entscheidung bestehen bleibt. Die beibehaltene Entscheidung der Entwicklerin, „reminders at the start of the approver’s business day“, ist ein Beispiel: Sie steht nicht im Beispielprojekt, und das Video kennzeichnet sie beide Male als Beispiel. Aller übrige Text der Oberfläche stammt aus dem Beispielprojekt.',
+        captionsLabel: 'Untertitel auf Englisch, der Text auf dem Bildschirm',
+        descriptionsLabel: 'Beschreibungen auf Englisch',
+      },
     },
     /** The What you get section: the outputs, summarized from the README's list. */
     whatYouGet: {

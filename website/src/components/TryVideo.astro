@@ -1,0 +1,104 @@
+---
+// The video in the home page's Try it out section: a figure with the video in a pine mat and a caption
+// in the text column beside it. At rest the poster card shows one play button and a full screen
+// control; once the video plays, the browser's own controls take over. It never plays on its own.
+// Without script the native controls are on from the start and the two buttons stay hidden.
+//
+// The video's on-screen text and its two text tracks are English in every locale, so the track labels
+// say so. The name, the buttons, the caption and the summary come from the locale's strings. The
+// summary is the video's description for a screen reader, through aria-describedby; it is hidden, so
+// it is not read a second time in the page's reading order.
+import { getStrings } from '../i18n';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  locale?: string;
+}
+const { locale = 'en' } = Astro.props;
+const v = getStrings(locale).home.carrydown.video;
+const file = withBase('/video/carriedcontext-film-v2');
+// The poster is the title card set for the width the frame has on a desktop screen. Under 640 px the
+// script swaps in the card at its full type scale, so its text stays readable on a phone.
+const poster = `${file}-poster.png`;
+const posterSmall = `${file}-poster-small.png`;
+---
+
+<figure class="cd-video" aria-labelledby="try-video-cap">
+  <div class="cd-video-mat">
+    <div class="cd-video-frame" data-poster={poster} data-poster-small={posterSmall}>
+      <video
+        controls
+        preload="none"
+        playsinline
+        width="1920"
+        height="1080"
+        poster={poster}
+        aria-label={v.name}
+        aria-describedby="try-video-summary"
+      >
+        <source src={`${file}.mp4`} type="video/mp4" />
+        <source src={`${file}.webm`} type="video/webm" />
+        <track kind="captions" srclang="en" label={v.captionsLabel} src={`${file}.captions.vtt`} />
+        <track kind="descriptions" srclang="en" label={v.descriptionsLabel} src={`${file}.descriptions.vtt`} />
+      </video>
+      <button class="cd-video-play" type="button" aria-label={v.play} hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"></path></svg>
+      </button>
+      <button class="cd-video-fs" type="button" aria-label={v.fullScreen} hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"></path></svg>
+      </button>
+    </div>
+  </div>
+  <p id="try-video-summary" hidden>{v.summary}</p>
+  <figcaption id="try-video-cap" class="cd-video-cap">
+    <p class="cd-video-eb">{v.eyebrow}</p>
+    <p class="cd-video-line">{v.caption}</p>
+    <p class="cd-video-len">{v.length}</p>
+  </figcaption>
+</figure>
+
+<script>
+  // At rest: the native controls off, the play and full screen buttons on. Either button hands over to
+  // the native controls and starts the video; at the end it returns to rest.
+  document.querySelectorAll<HTMLElement>('.cd-video-frame').forEach((frame) => {
+    const video = frame.querySelector('video');
+    const play = frame.querySelector<HTMLButtonElement>('.cd-video-play');
+    const fs = frame.querySelector<HTMLButtonElement>('.cd-video-fs');
+    if (!video || !play || !fs) return;
+    const pickPoster = () => {
+      const small = frame.dataset.posterSmall;
+      const want = small && frame.clientWidth < 640 ? small : frame.dataset.poster;
+      if (want && video.getAttribute('poster') !== want) video.setAttribute('poster', want);
+    };
+    const rest = () => {
+      video.controls = false;
+      play.hidden = false;
+      fs.hidden = false;
+      frame.classList.add('at-rest');
+    };
+    const hand = () => {
+      video.controls = true;
+      play.hidden = true;
+      fs.hidden = true;
+      frame.classList.remove('at-rest');
+    };
+    pickPoster();
+    if ('ResizeObserver' in window) new ResizeObserver(pickPoster).observe(frame);
+    rest();
+    play.addEventListener('click', () => {
+      hand();
+      video.play().catch(() => {});
+      video.focus();
+    });
+    fs.addEventListener('click', () => {
+      hand();
+      const full = video.requestFullscreen ? video.requestFullscreen() : Promise.reject();
+      full.then(() => video.play()).catch(() => video.play().catch(() => {}));
+    });
+    video.addEventListener('ended', () => {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      video.load();
+      rest();
+    });
+  });
+</script>

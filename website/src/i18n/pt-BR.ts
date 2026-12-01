@@ -419,6 +419,17 @@ export const ptBR: Strings = {
         },
       ],
       reviewNote: 'As partes interessadas assistem a cada marco e decidem se passou ou não; o responsável pelo plano mantém o plano atualizado. A revisão humana é explicitamente parte do método.',
+      video: {
+        eyebrow: 'O vídeo',
+        caption: 'De três documentos a um plano, uma primeira tarefa e uma mudança aprovada, no projeto de exemplo.',
+        length: '93 segundos.',
+        name: 'Carried-context development, em 93 segundos, sem som',
+        play: 'Reproduzir o vídeo, 93 segundos, sem som',
+        fullScreen: 'Reproduzir o vídeo em tela cheia',
+        summary: 'O vídeo é mudo e tem 93 segundos, sem fala, música ou som. Um responsável pelo plano, uma engenheira chamada Tamsin Hale e um segundo engenheiro chamado Idris Okoye usam agentes de programação em um mesmo projeto, Expense approvals. O agente deles transforma os três documentos do responsável em um plano conectado, especificações, issues do GitHub e um skill feito para o projeto. O agente de programação de cada engenheiro então parte das decisões e regras por trás da tarefa. Quando um requisito muda, o responsável aprova a atualização, e o agente de Tamsin a recebe enquanto a decisão anterior dela permanece. A decisão mantida da engenheira, “reminders at the start of the approver’s business day”, é ilustrativa: ela não está no projeto de exemplo, e o vídeo a marca como ilustrativa nas duas vezes em que aparece. Todo o restante do texto da interface vem do projeto de exemplo.',
+        captionsLabel: 'Legendas em inglês, o texto na tela',
+        descriptionsLabel: 'Descrições em inglês',
+      },
     },
     /** The What you get section: the outputs, summarized from the README's list. */
     whatYouGet: {

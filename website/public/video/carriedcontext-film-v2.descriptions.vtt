@@ -1,0 +1,107 @@
+WEBVTT - Carried-context development, in 93 seconds
+
+NOTE
+Carried-context development, in 93 seconds. carriedcontext-film-v2.mp4 and carriedcontext-film-v2.webm, 92.75 s (00:01:32.750), 1920 by 1080, 60 fps, silent, no audio track.
+Text track of kind "descriptions", language en. Generated from timeline.js by make-docs.mjs.
+Each cue describes what is on screen and can be spoken in its time at about 150 words a minute.
+The full description, with all on-screen copy verbatim, is carriedcontext-film-v2.transcript.md.
+
+A.name
+00:00:00.000 --> 00:00:04.900
+The mark draws. Carried-context development. Your next project could start here.
+
+B.type
+00:00:04.900 --> 00:00:09.700
+The plan owner types: Set up a project plan from these documents.
+
+C.resp
+00:00:09.700 --> 00:00:10.500
+Agent responding.
+
+C.plan
+00:00:10.500 --> 00:00:12.100
+Connected plan.
+
+C.spec
+00:00:12.100 --> 00:00:15.000
+Specifications, approved context. GitHub issues and board.
+
+C.sheet
+00:00:15.000 --> 00:00:19.400
+Approve and publish. The owner approves. Published: Custom project skill.
+
+C.cap
+00:00:19.400 --> 00:00:30.350
+Before the first commit, your AI agent has created these artifacts as the team's starting point. Tamsin's task. A custom agent skill, generated for your project.
+
+D.inst
+00:00:30.350 --> 00:00:32.850
+Project skill installed.
+
+E.type
+00:00:32.850 --> 00:00:35.850
+Tamsin types: Work on the approval-routing task.
+
+E.cap
+00:00:35.850 --> 00:00:43.650
+Her agent's reading list appears. Their coding agent starts with the decisions and rules behind the task.
+
+E.sent
+00:00:43.650 --> 00:00:50.450
+Agent: I'll follow the project's spending limits and approval order, with reminders after 3 business days.
+
+F.open
+00:00:50.450 --> 00:00:55.150
+Idris, a second engineer, starts his own task the same way.
+
+G.cap
+00:00:55.150 --> 00:01:00.450
+Keep the team's understanding as the project changes. Reminder after 3 business days.
+
+G.roll
+00:01:00.450 --> 00:01:02.950
+The 3 becomes 2.
+
+H.rows
+00:01:02.950 --> 00:01:09.450
+Proposed update to three affected tasks. Kept: reminders at the start of the approver's business day.
+
+H.appr
+00:01:09.450 --> 00:01:10.850
+The owner approves.
+
+H.pub
+00:01:10.850 --> 00:01:12.150
+Then publishes.
+
+I.type
+00:01:12.150 --> 00:01:13.950
+Later, Tamsin starts again.
+
+I.chg
+00:01:13.950 --> 00:01:16.750
+Agent: Approved context changed. Reassess the plan.
+
+I.sent
+00:01:16.750 --> 00:01:18.550
+Her plan follows.
+
+I.roll
+00:01:18.550 --> 00:01:20.350
+The 3 becomes 2.
+
+I.kept
+00:01:20.350 --> 00:01:23.350
+Her earlier decision stays, unchanged.
+
+I.cont
+00:01:23.350 --> 00:01:28.350
+Tamsin types Continue. Give each coding agent the context behind its work.
+
+J.cta
+00:01:28.350 --> 00:01:29.750
+Explore the sample.
+
+J.sub
+00:01:29.750 --> 00:01:32.750
+carrydown is the open-source reference implementation.
