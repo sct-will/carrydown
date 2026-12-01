@@ -7,8 +7,9 @@ import { notFoundText } from './i18n/en';
 
 // Starlight's own interface strings, per language. The site keeps all translated text in .ts modules,
 // so this loader builds the entries from them instead of reading JSON files. Today it renames
-// Starlight's mobile sidebar button to "Docs menu", so it does not repeat the site's Menu button, and
-// replaces the not-found text, which points to a search the site does not have.
+// Starlight's mobile sidebar button to "Docs menu", so it does not repeat the site's Menu button, names
+// the docs sidebar navigation "Documentation", so its landmark name differs from the site header's nav
+// in every language, and replaces the not-found text, which points to a search the site does not have.
 const uiStrings: Loader = {
   name: 'site-ui-strings',
   async load({ store, parseData }) {
@@ -18,6 +19,7 @@ const uiStrings: Loader = {
         id: l.lang,
         data: {
           'menuButton.accessibleLabel': getStrings(l.code).nav.docsMenu,
+          'sidebarNav.accessibleLabel': getStrings(l.code).nav.docsNav,
           ...(l.code === defaultLocale ? { '404.text': notFoundText } : {}),
         },
       });

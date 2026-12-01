@@ -577,7 +577,9 @@ header.header .site-header__bar {
   }
 }
 
-/* Footer: on pine-deep, the copyright line with the mark on one side and the links on the other. */
+/* Footer: on pine-deep, the mark and the copyright line on the left edge of the measure, the
+ * accessibility statement link on the right. Under 900 px they stack on the same left edge: the mark,
+ * the line under it, then the link. */
 .site-footer {
   --thread: var(--ochre);
   margin-top: 0;
@@ -589,7 +591,6 @@ header.header .site-header__bar {
 }
 .site-footer__inner {
   display: flex;
-  flex-direction: row-reverse;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
@@ -630,6 +631,10 @@ header.header .site-header__bar {
   align-items: center;
   gap: 12px;
   margin: 0;
+  text-align: start;
+}
+.site-footer__copyright .mark {
+  flex: none;
 }
 .site-footer__copyright .mark {
   color: var(--paper);
@@ -653,6 +658,11 @@ header.header .site-header__bar {
   .site-footer__inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+  .site-footer__copyright {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
   .site-footer__links {
     margin: 0 0 0 -8px;

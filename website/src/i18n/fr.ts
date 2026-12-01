@@ -24,6 +24,10 @@ export const fr: Strings = {
     accessibility: 'Déclaration d’accessibilité',
     menu: 'Menu',
     docsMenu: 'Menu des docs',
+    docsNav: 'Documentation',
+    docsToc: 'Sur cette page',
+    codeRegion: 'Exemple de code {n}',
+    tableRegion: 'Tableau {n}',
   },
 
   controls: {
@@ -56,10 +60,6 @@ export const fr: Strings = {
   footer: {
     label: 'Pied de page',
     copyright: en.footer.copyright,
-
-    /** The footer's links to the enterprise security page and the troubleshooting page. */
-    security: 'Sécurité',
-    help: 'Obtenir de l’aide',
   },
 
   definition: {
@@ -315,13 +315,14 @@ export const fr: Strings = {
       'Les couleurs du texte et de l’interface sont vérifiées pour le contraste.',
       'Chaque page fonctionne au clavier seul, avec un indicateur de focus visible et un lien d’évitement vers le contenu principal.',
       'Le schéma est dessiné avec du texte et des formes vectorielles. Il s’adapte à la taille et porte une description écrite pour les lecteurs d’écran.',
+      'La vidéo de 93 secondes de la page d’accueil est muette et ne démarre jamais d’elle-même. Elle a une commande de pause, une piste de sous-titres avec chaque ligne de texte à l’écran, une piste de descriptions pour les lecteurs d’écran et un résumé textuel annoncé avec le lecteur.',
       'Les animations et les transitions entre pages se désactivent quand votre système est réglé pour réduire les mouvements. De brefs changements de couleur et de soulignement sur les liens et les boutons subsistent, ainsi que la rotation d’une flèche de la barre latérale de la documentation.',
       'Les titres, les repères et les textes de liens sont écrits pour être lus dans l’ordre et hors contexte.',
       'Le site est vérifié avec des outils automatiques avant chaque version et relu à la main avec un lecteur d’écran.',
     ],
     notFinishedHeading: 'Ce qui n’est pas terminé',
     notFinished:
-      'Les pages de documentation sont traduites dans toutes les langues du site. Comme le reste du site, ces traductions n’ont pas encore été relues par des locuteurs natifs, et la page en anglais fait foi. Les pages de documentation sont générées à partir du Markdown du dépôt, si bien que leurs schémas et captures d’écran sont des images matricielles accompagnées d’une description écrite.',
+      'Les pages de documentation sont traduites dans toutes les langues du site. Comme le reste du site, ces traductions n’ont pas encore été relues par des locuteurs natifs, et la page en anglais fait foi. Les pages de documentation sont générées à partir du Markdown du dépôt, si bien que leurs schémas et captures d’écran sont des images matricielles accompagnées d’une description écrite. Les sous-titres et les descriptions de la vidéo n’existent qu’en anglais.',
     contactHeading: 'Signalez-nous un problème',
     contactBefore:
       'Si quelque chose sur ce site est difficile à utiliser avec une technologie d’assistance, ou si vous avez besoin du contenu sous une autre forme, écrivez à ',
@@ -419,6 +420,17 @@ export const fr: Strings = {
         },
       ],
       reviewNote: 'Les parties prenantes assistent à chaque jalon et décident de la réussite ou de l’échec ; le responsable du plan tient le plan à jour. La revue humaine fait explicitement partie de la méthode.',
+      video: {
+        eyebrow: 'La vidéo',
+        caption: 'Un aperçu illustratif des moments clés de carrydown. De trois documents à un plan, une première tâche et une modification approuvée, sur le projet d’exemple.',
+        length: '93 secondes.',
+        name: 'Carried-context development, en 93 secondes, sans son',
+        play: 'Lire la vidéo, 93 secondes, sans son',
+        fullScreen: 'Lire la vidéo en plein écran',
+        summary: 'La vidéo est muette et dure 93 secondes, sans voix, musique ni son. Elle illustre des moments clés de carrydown et n’est pas un enregistrement d’écran. Un responsable du plan, une ingénieure nommée Tamsin Hale et un second ingénieur nommé Idris Okoye utilisent des agents de codage sur un même projet, Expense approvals. Leur agent transforme les trois documents du responsable en un plan connecté, des spécifications, des issues GitHub et un skill conçu pour le projet. L’agent de codage de chaque ingénieur part ensuite des décisions et des règles qui sous-tendent la tâche. Quand une exigence change, le responsable approuve la mise à jour, et l’agent de Tamsin la reprend tandis que sa décision antérieure est conservée. La décision conservée de l’ingénieure, « reminders at the start of the approver’s business day », est donnée à titre d’illustration : elle ne figure pas dans le projet d’exemple, et la vidéo la signale comme illustrative les deux fois où elle apparaît. Tout le reste du texte de l’interface provient du projet d’exemple.',
+        captionsLabel: 'Sous-titres en anglais, le texte à l’écran',
+        descriptionsLabel: 'Descriptions en anglais',
+      },
     },
     /** The What you get section: the outputs, summarized from the README's list. */
     whatYouGet: {

@@ -34,11 +34,12 @@ async function check(path, from) {
 try {
   for (const route of routes) await check(route);
 
-  // Internal links and assets: every same-site href and src in the built pages.
+  // Internal links and assets: every same-site href and src in the built pages, and the video posters
+  // (the poster attribute and the small poster the player swaps in on a narrow screen).
   for (const route of routes) {
     const rel = route.slice(basePath.length);
     const html = readFileSync(join(dist, rel, 'index.html'), 'utf8');
-    for (const m of html.matchAll(/\b(?:href|src)="([^"#?]+)(?:[#?][^"]*)?"/g)) {
+    for (const m of html.matchAll(/\b(?:href|src|poster|data-poster-small)="([^"#?]+)(?:[#?][^"]*)?"/g)) {
       const target = m[1];
       if (!target.startsWith('/') || target.startsWith('//')) continue;
       if (basePath && !target.startsWith(`${basePath}/`) && target !== basePath) {

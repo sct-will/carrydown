@@ -24,6 +24,10 @@ export const de: Strings = {
     accessibility: 'Erklärung zur Barrierefreiheit',
     menu: 'Menü',
     docsMenu: 'Doku-Menü',
+    docsNav: 'Dokumentation',
+    docsToc: 'Auf dieser Seite',
+    codeRegion: 'Codebeispiel {n}',
+    tableRegion: 'Tabelle {n}',
   },
 
   controls: {
@@ -56,10 +60,6 @@ export const de: Strings = {
   footer: {
     label: 'Fußbereich',
     copyright: en.footer.copyright,
-
-    /** The footer's links to the enterprise security page and the troubleshooting page. */
-    security: 'Sicherheit',
-    help: 'Hilfe erhalten',
   },
 
   definition: {
@@ -315,13 +315,14 @@ export const de: Strings = {
       'Text- und Oberflächenfarben werden auf Kontrast geprüft.',
       'Jede Seite funktioniert allein mit der Tastatur, mit sichtbarem Fokusindikator und einem Link zum Überspringen zum Hauptinhalt.',
       'Das Diagramm ist aus Text und Vektorformen gezeichnet. Es skaliert und trägt eine schriftliche Beschreibung für Screenreader.',
+      'Das 93 Sekunden lange Video auf der Startseite ist stumm und startet nie von selbst. Es hat eine Pausensteuerung, eine Untertitelspur mit jeder Textzeile auf dem Bildschirm, eine Beschreibungsspur für Screenreader und eine Textzusammenfassung, die mit dem Player angesagt wird.',
       'Animationen und Seitenübergänge schalten sich ab, wenn Ihr System auf reduzierte Bewegung eingestellt ist. Kurze Farb- und Unterstreichungswechsel an Links und Schaltflächen bleiben, ebenso die Drehung eines Pfeils in der Seitenleiste der Dokumentation.',
       'Überschriften, Landmarken und Linktexte sind so geschrieben, dass man sie der Reihe nach und aus dem Zusammenhang gelöst lesen kann.',
       'Die Website wird vor jeder Veröffentlichung mit automatisierten Werkzeugen geprüft und von Hand mit einem Screenreader begutachtet.',
     ],
     notFinishedHeading: 'Was noch nicht fertig ist',
     notFinished:
-      'Die Dokumentationsseiten sind in alle Sprachen der Website übersetzt. Wie der Rest der Website sind diese Übersetzungen derzeit noch nicht von Muttersprachlern geprüft, und die englische Seite ist maßgeblich. Die Dokumentationsseiten werden aus dem Markdown des Repositorys erzeugt, daher sind ihre Diagramme und Screenshots Rasterbilder mit schriftlicher Beschreibung.',
+      'Die Dokumentationsseiten sind in alle Sprachen der Website übersetzt. Wie der Rest der Website sind diese Übersetzungen derzeit noch nicht von Muttersprachlern geprüft, und die englische Seite ist maßgeblich. Die Dokumentationsseiten werden aus dem Markdown des Repositorys erzeugt, daher sind ihre Diagramme und Screenshots Rasterbilder mit schriftlicher Beschreibung. Die Untertitel und Beschreibungen des Videos gibt es nur auf Englisch.',
     contactHeading: 'Melden Sie uns ein Problem',
     contactBefore:
       'Wenn etwas auf dieser Website mit assistiven Technologien schwer zu bedienen ist oder Sie die Inhalte in einer anderen Form brauchen, schreiben Sie an ',
@@ -419,6 +420,17 @@ export const de: Strings = {
         },
       ],
       reviewNote: 'Die Stakeholder sehen sich jeden Meilenstein an und entscheiden über bestanden oder nicht bestanden; der Plan-Verantwortliche hält den Plan aktuell. Die Prüfung durch Menschen ist ausdrücklich Teil der Methode.',
+      video: {
+        eyebrow: 'Das Video',
+        caption: 'Ein veranschaulichender Blick auf zentrale Momente in carrydown. Von drei Dokumenten zu einem Plan, einer ersten Aufgabe und einer freigegebenen Änderung, am Beispielprojekt.',
+        length: '93 Sekunden.',
+        name: 'Carried-context development, in 93 Sekunden, ohne Ton',
+        play: 'Video abspielen, 93 Sekunden, ohne Ton',
+        fullScreen: 'Video im Vollbild abspielen',
+        summary: 'Das Video ist stumm und 93 Sekunden lang, ohne Sprache, Musik oder Ton. Es veranschaulicht zentrale Momente in carrydown und ist keine Bildschirmaufnahme. Ein Plan-Verantwortlicher, eine Entwicklerin namens Tamsin Hale und ein zweiter Entwickler namens Idris Okoye nutzen Coding-Agenten in einem Projekt, Expense approvals. Ihr Agent macht aus den drei Dokumenten des Plan-Verantwortlichen einen verbundenen Plan, Spezifikationen, GitHub-Issues und einen Skill für das Projekt. Der Coding-Agent jedes Entwicklers beginnt dann mit den Entscheidungen und Regeln hinter der Aufgabe. Als sich eine Anforderung ändert, gibt der Plan-Verantwortliche die Aktualisierung frei, und Tamsins Agent übernimmt sie, während ihre frühere Entscheidung bestehen bleibt. Die beibehaltene Entscheidung der Entwicklerin, „reminders at the start of the approver’s business day“, ist ein Beispiel: Sie steht nicht im Beispielprojekt, und das Video kennzeichnet sie beide Male als Beispiel. Aller übrige Text der Oberfläche stammt aus dem Beispielprojekt.',
+        captionsLabel: 'Untertitel auf Englisch, der Text auf dem Bildschirm',
+        descriptionsLabel: 'Beschreibungen auf Englisch',
+      },
     },
     /** The What you get section: the outputs, summarized from the README's list. */
     whatYouGet: {

@@ -24,6 +24,10 @@ export const zhCN: Strings = {
     accessibility: '无障碍声明',
     menu: '菜单',
     docsMenu: '文档菜单',
+    docsNav: '文档',
+    docsToc: '本页内容',
+    codeRegion: '代码示例 {n}',
+    tableRegion: '表格 {n}',
   },
 
   controls: {
@@ -56,10 +60,6 @@ export const zhCN: Strings = {
   footer: {
     label: '页脚',
     copyright: en.footer.copyright,
-
-    /** The footer's links to the enterprise security page and the troubleshooting page. */
-    security: '安全',
-    help: '获取帮助',
   },
 
   definition: {
@@ -295,13 +295,14 @@ export const zhCN: Strings = {
       '文字和界面颜色已经过对比度检查。',
       '每个页面都可以只用键盘操作，有可见的焦点指示，并提供跳到主要内容的链接。',
       '图表由文字和矢量图形绘制，因此可以缩放，并为屏幕阅读器提供文字说明。',
+      '首页上 93 秒的视频没有声音，也不会自动播放。它有暂停控件、包含屏幕上每一行文字的字幕轨道、供屏幕阅读器使用的描述轨道，以及随播放器一起朗读的文字摘要。',
       '当你的系统设置为减少动态效果时，动画和页面切换过渡都会关闭。链接和按钮上简短的颜色和下划线变化仍会保留，文档侧边栏箭头的转动也会保留。',
       '标题、地标区域和链接文字的写法，便于按顺序阅读，也便于脱离上下文阅读。',
       '网站在每次发布前用自动化工具检查，并由人工使用屏幕阅读器审阅。',
     ],
     notFinishedHeading: '尚未完成的工作',
     notFinished:
-      '文档页面已翻译成网站支持的所有语言。与网站其他部分一样，这些译文目前尚未经过母语人士审校，以英文页面为准。文档由代码仓库中的 Markdown 生成，因此其中的图表和截图是带有文字说明的位图。',
+      '文档页面已翻译成网站支持的所有语言。与网站其他部分一样，这些译文目前尚未经过母语人士审校，以英文页面为准。文档由代码仓库中的 Markdown 生成，因此其中的图表和截图是带有文字说明的位图。视频的字幕和描述只有英文。',
     contactHeading: '告诉我们遇到的问题',
     contactBefore: '如果本网站的某些内容在使用辅助技术时难以使用，或者你需要其他形式的内容，请写信到 ',
     contactAfter: '。请说明是哪个页面以及发生了什么。你应该会在十个工作日内收到回复。',
@@ -397,6 +398,17 @@ export const zhCN: Strings = {
         },
       ],
       reviewNote: '利益相关方观看每个里程碑并决定通过与否；计划负责人让计划保持最新。人工审核是这一方法明确的一部分。',
+      video: {
+        eyebrow: '视频',
+        caption: '以示意方式呈现 carrydown 的关键时刻。从三份文档到一份计划、第一项任务和一项已批准的变更，基于示例项目。',
+        length: '93 秒。',
+        name: 'Carried-context development，93 秒，无声',
+        play: '播放视频，93 秒，无声',
+        fullScreen: '全屏播放视频',
+        summary: '这段视频无声，时长 93 秒，没有语音、音乐或声音。它以示意方式呈现 carrydown 的关键时刻，并非屏幕录像。一位计划负责人、一位名叫 Tamsin Hale 的工程师和另一位名叫 Idris Okoye 的工程师在同一个项目 Expense approvals 中使用编码代理。他们的代理把负责人的三份文档变成一份相互关联的计划、各项规格、GitHub issue 和一个为该项目生成的 skill。随后，每位工程师的编码代理都从任务背后的决定和规则开始工作。当一项需求变更时，负责人批准更新，Tamsin 的代理接收这项更新，同时保留她之前的决定。被保留的工程师决定“reminders at the start of the approver’s business day”只是示意：它不在示例项目中，视频在它两次出现时都标为示意。界面上的其余文字都来自示例项目。',
+        captionsLabel: '英文字幕，屏幕上的文字',
+        descriptionsLabel: '英文描述',
+      },
     },
     /** The What you get section: the outputs, summarized from the README's list. */
     whatYouGet: {

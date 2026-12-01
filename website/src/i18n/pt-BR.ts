@@ -24,6 +24,10 @@ export const ptBR: Strings = {
     accessibility: 'Declaração de acessibilidade',
     menu: 'Menu',
     docsMenu: 'Menu dos docs',
+    docsNav: 'Documentação',
+    docsToc: 'Nesta página',
+    codeRegion: 'Exemplo de código {n}',
+    tableRegion: 'Tabela {n}',
   },
 
   controls: {
@@ -56,10 +60,6 @@ export const ptBR: Strings = {
   footer: {
     label: 'Rodapé',
     copyright: en.footer.copyright,
-
-    /** The footer's links to the enterprise security page and the troubleshooting page. */
-    security: 'Segurança',
-    help: 'Obter ajuda',
   },
 
   definition: {
@@ -315,13 +315,14 @@ export const ptBR: Strings = {
       'As cores do texto e da interface são verificadas quanto ao contraste.',
       'Todas as páginas funcionam apenas com o teclado, com indicador de foco visível e um link para pular ao conteúdo principal.',
       'O diagrama é desenhado com texto e formas vetoriais, então ele escala e traz uma descrição escrita para leitores de tela.',
+      'O vídeo de 93 segundos da página inicial é mudo e nunca começa sozinho. Ele tem um controle de pausa, uma faixa de legendas com cada linha de texto na tela, uma faixa de descrições para leitores de tela e um resumo em texto anunciado junto com o player.',
       'As animações e as transições entre páginas se desativam quando o seu sistema está configurado para reduzir o movimento. Continuam breves mudanças de cor e de sublinhado em links e botões, e também o giro de uma seta da barra lateral da documentação.',
       'Títulos, regiões e textos de links são escritos para serem lidos em ordem e fora de contexto.',
       'O site é verificado com ferramentas automáticas antes de cada versão e revisado à mão com um leitor de tela.',
     ],
     notFinishedHeading: 'O que não está concluído',
     notFinished:
-      'As páginas de documentação estão traduzidas para todos os idiomas do site. Como o restante do site, essas traduções ainda não foram revisadas por falantes nativos, e a página em inglês é a referência. As páginas de documentação são geradas a partir do Markdown do repositório, então seus diagramas e capturas de tela são imagens rasterizadas com descrição escrita.',
+      'As páginas de documentação estão traduzidas para todos os idiomas do site. Como o restante do site, essas traduções ainda não foram revisadas por falantes nativos, e a página em inglês é a referência. As páginas de documentação são geradas a partir do Markdown do repositório, então seus diagramas e capturas de tela são imagens rasterizadas com descrição escrita. As legendas e as descrições do vídeo estão apenas em inglês.',
     contactHeading: 'Conte-nos sobre um problema',
     contactBefore:
       'Se algo neste site for difícil de usar com tecnologia assistiva, ou se você precisar do conteúdo em outra forma, escreva para ',
@@ -419,6 +420,17 @@ export const ptBR: Strings = {
         },
       ],
       reviewNote: 'As partes interessadas assistem a cada marco e decidem se passou ou não; o responsável pelo plano mantém o plano atualizado. A revisão humana é explicitamente parte do método.',
+      video: {
+        eyebrow: 'O vídeo',
+        caption: 'Um olhar ilustrativo sobre momentos-chave do carrydown. De três documentos a um plano, uma primeira tarefa e uma mudança aprovada, no projeto de exemplo.',
+        length: '93 segundos.',
+        name: 'Carried-context development, em 93 segundos, sem som',
+        play: 'Reproduzir o vídeo, 93 segundos, sem som',
+        fullScreen: 'Reproduzir o vídeo em tela cheia',
+        summary: 'O vídeo é mudo e tem 93 segundos, sem fala, música ou som. Ele ilustra momentos-chave do carrydown e não é uma gravação de tela. Um responsável pelo plano, uma engenheira chamada Tamsin Hale e um segundo engenheiro chamado Idris Okoye usam agentes de programação em um mesmo projeto, Expense approvals. O agente deles transforma os três documentos do responsável em um plano conectado, especificações, issues do GitHub e um skill feito para o projeto. O agente de programação de cada engenheiro então parte das decisões e regras por trás da tarefa. Quando um requisito muda, o responsável aprova a atualização, e o agente de Tamsin a recebe enquanto a decisão anterior dela permanece. A decisão mantida da engenheira, “reminders at the start of the approver’s business day”, é ilustrativa: ela não está no projeto de exemplo, e o vídeo a marca como ilustrativa nas duas vezes em que aparece. Todo o restante do texto da interface vem do projeto de exemplo.',
+        captionsLabel: 'Legendas em inglês, o texto na tela',
+        descriptionsLabel: 'Descrições em inglês',
+      },
     },
     /** The What you get section: the outputs, summarized from the README's list. */
     whatYouGet: {

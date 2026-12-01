@@ -325,6 +325,157 @@ body.site {
   font-size: 1.03rem;
   line-height: 1.6;
 }
+/* The opening of Try it out: one block under the heading. The text column holds the paragraph, top
+ * aligned with the video, and the video's caption, bottom aligned with it; the video sits on the right
+ * in a pine mat, like a print set in a frame. The figure spans both columns as a subgrid, so its frame
+ * and its caption take different columns while the caption stays inside the figure. The figure lets
+ * pointer events through to the paragraph it overlaps; its own parts take them back. */
+.site .cd-open {
+  display: grid;
+  grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 52px;
+  margin-block: 30px 64px;
+}
+.site .cd-open .cd-intro {
+  grid-column: 1;
+  grid-row: 1;
+  max-width: none;
+  margin: 0;
+}
+.site .cd-video {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  margin: 0;
+  pointer-events: none;
+}
+.site .cd-video > * {
+  pointer-events: auto;
+}
+.site .cd-video-mat {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: start;
+  padding: 10px;
+  border: 1px solid var(--hairline-dark);
+  background: var(--pine);
+}
+.site .cd-video-frame {
+  position: relative;
+  background: var(--paper);
+}
+.site .cd-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--paper);
+}
+.site .cd-video video:focus-visible {
+  outline: 3px solid var(--ochre);
+  outline-offset: 3px;
+}
+/* One play button, low and centered on the poster card: ink with a paper glyph, so clay stays with
+ * the Install button. */
+.site .cd-video-play {
+  position: absolute;
+  left: 50%;
+  top: 74%;
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 7.2%, 76px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+.site .cd-video-play svg {
+  width: 40%;
+  height: 40%;
+  margin-left: 8%;
+  fill: currentColor;
+}
+/* The full screen control: a 44 px target in the bottom right corner of the card. */
+.site .cd-video-fs {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.site .cd-video-fs:hover {
+  color: var(--ink);
+}
+.site .cd-video-fs svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.site .cd-video-play[hidden],
+.site .cd-video-fs[hidden] {
+  display: none;
+}
+/* The caption: a short ochre rule, a mono label, one line in paper, the length in mono. */
+.site .cd-video-cap {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 28px;
+  margin-bottom: 4px;
+}
+.site .cd-video-cap::before {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 1.5px;
+  margin-bottom: 12px;
+  background: var(--ochre);
+}
+.site .cd-video-cap p {
+  margin: 0;
+}
+.site .cd-video-eb {
+  color: var(--ochre);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.site .cd-video-line {
+  color: var(--paper);
+  font-size: 1.03rem;
+  line-height: 1.5;
+}
+.site .cd-video-len {
+  color: var(--cream-soft);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
 /* The two steps: tiles separated by hairlines, no cards. */
 .site .tiles {
   display: grid;
@@ -483,6 +634,12 @@ body.site {
  * direction, its share of the range and a delay for the fallback; the drawing itself is untouched.
  * Where the browser has no scroll-driven animations it draws once on entry, over about two seconds. */
 @media (prefers-reduced-motion: no-preference) {
+  .site .cd-video-play {
+    transition: transform var(--dur) var(--ease);
+  }
+  .site .cd-video-play:hover {
+    transform: translate(-50%, -50%) scale(1.06);
+  }
   @keyframes rise {
     to {
       opacity: 1;
@@ -630,6 +787,25 @@ body.site {
   }
 }
 @media (max-width: 899.98px) {
+  .site .cd-open {
+    display: block;
+  }
+  .site .cd-open .cd-intro {
+    margin-bottom: 30px;
+  }
+  .site .cd-video {
+    display: block;
+    pointer-events: auto;
+  }
+  .site .cd-video-mat {
+    padding: 7px;
+  }
+  .site .cd-video-cap {
+    padding-top: 16px;
+  }
+  .site .cd-video-cap::before {
+    display: none;
+  }
   .site .hero {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 40px;

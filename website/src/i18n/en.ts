@@ -25,6 +25,15 @@ export const en = {
     menu: 'Menu',
     /** The label of Starlight's docs sidebar button. It must differ from the site menu button. */
     docsMenu: 'Docs menu',
+    /** The name of Starlight's docs sidebar navigation. It must differ from the site's own nav label. */
+    docsNav: 'Documentation',
+    /** The name of the docs pages' table of contents column, a complementary landmark. */
+    docsToc: 'On this page',
+    /** The name of a code block that scrolls sideways, which the code renderer makes a region.
+     * {n} is its place among the page's code blocks, so each name is unique. */
+    codeRegion: 'Code example {n}',
+    /** The name of the scroll container around each docs table. {n} is the table's place on the page. */
+    tableRegion: 'Table {n}',
   },
 
   controls: {
@@ -62,10 +71,6 @@ export const en = {
   footer: {
     label: 'Footer',
     copyright: '© 2026-present Will Scott, PhD. Carried-context development. carrydown is Apache 2.0.',
-
-    /** The footer's links to the enterprise security page and the troubleshooting page. */
-    security: 'Security',
-    help: 'Get help',
   },
 
   definition: {
@@ -323,13 +328,14 @@ export const en = {
       'Text and interface colors are checked for contrast.',
       'Every page works with a keyboard alone, with a visible focus indicator and a skip link to the main content.',
       'The diagram is drawn as text and vector shapes, so it scales and carries a written description for screen readers.',
+      'The home page’s 93 second video is silent and never plays on its own. It has a pause control, a captions track with every line of text on screen, a descriptions track for screen readers, and a text summary announced with the player.',
       'Animations and page transitions turn off when your system is set to reduce motion. Brief color and underline changes on links and buttons remain, and so does the turn of a documentation sidebar arrow.',
       'Headings, landmarks and link text are written to be read in order and out of context.',
       'The site is checked with automated tools before each release and reviewed by hand with a screen reader.',
     ],
     notFinishedHeading: 'What is not finished',
     notFinished:
-      'The documentation pages are translated into every language of the site. Like the rest of the site, the translations have not been reviewed by native speakers at this time, and the English page is the reference. The documentation pages are built from the repository’s Markdown, so their diagrams and screenshots are raster images with written descriptions.',
+      'The documentation pages are translated into every language of the site. Like the rest of the site, the translations have not been reviewed by native speakers at this time, and the English page is the reference. The documentation pages are built from the repository’s Markdown, so their diagrams and screenshots are raster images with written descriptions. The video’s captions and descriptions are in English only.',
     contactHeading: 'Tell us about a problem',
     contactBefore:
       'If something on this site is hard to use with assistive technology, or you need the content in another form, write to ',
@@ -433,6 +439,22 @@ export const en = {
         },
       ],
       reviewNote: 'Stakeholders watch each milestone and decide pass or fail; the plan owner keeps the plan current. Human-in-the-loop review is explicitly part of the method.',
+      /** The video beside the intro paragraph. The eyebrow is set in capitals by the stylesheet. The
+       * video's own on-screen text and its two text tracks are English in every locale. */
+      video: {
+        eyebrow: 'The video',
+        caption: 'An illustrative look at key moments in carrydown. From three documents to a plan, a first task and an approved change, on the sample project.',
+        length: '93 seconds.',
+        /** The video's accessible name. */
+        name: 'Carried-context development, in 93 seconds, silent',
+        play: 'Play the video, 93 seconds, silent',
+        fullScreen: 'Play the video in full screen',
+        /** Read after the name by a screen reader, never shown. */
+        summary:
+          'The video is silent and 93 seconds long, with no speech, music or sound. It illustrates key moments in carrydown and is not a screen recording. A plan owner, an engineer named Tamsin Hale and a second engineer named Idris Okoye use coding agents on one project, Expense approvals. Their agent turns the owner’s three documents into a connected plan, specifications, GitHub issues and a skill made for the project. Each engineer’s coding agent then starts from the decisions and rules behind the task. When a requirement changes, the owner approves the update, and Tamsin’s agent picks it up while her earlier decision stays. The kept engineer decision, “reminders at the start of the approver’s business day”, is illustrative: it is not in the sample project, and the video labels it illustrative both times it appears. All other interface text comes from the sample project.',
+        captionsLabel: 'English captions, the text on screen',
+        descriptionsLabel: 'English descriptions',
+      },
     },
     /** The What you get section: the outputs, summarized from the README's list. */
     whatYouGet: {
