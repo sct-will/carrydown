@@ -24,6 +24,9 @@ export const fr: Strings = {
     accessibility: 'Déclaration d’accessibilité',
     menu: 'Menu',
     docsMenu: 'Menu des docs',
+    docsNav: 'Documentation',
+    docsToc: 'Sur cette page',
+    codeRegion: 'Exemple de code {n}',
   },
 
   controls: {
@@ -422,12 +425,12 @@ export const fr: Strings = {
       reviewNote: 'Les parties prenantes assistent à chaque jalon et décident de la réussite ou de l’échec ; le responsable du plan tient le plan à jour. La revue humaine fait explicitement partie de la méthode.',
       video: {
         eyebrow: 'La vidéo',
-        caption: 'De trois documents à un plan, une première tâche et une modification approuvée, sur le projet d’exemple.',
+        caption: 'Un aperçu illustratif des moments clés de carrydown. De trois documents à un plan, une première tâche et une modification approuvée, sur le projet d’exemple.',
         length: '93 secondes.',
         name: 'Carried-context development, en 93 secondes, sans son',
         play: 'Lire la vidéo, 93 secondes, sans son',
         fullScreen: 'Lire la vidéo en plein écran',
-        summary: 'La vidéo est muette et dure 93 secondes, sans voix, musique ni son. Un responsable du plan, une ingénieure nommée Tamsin Hale et un second ingénieur nommé Idris Okoye utilisent des agents de codage sur un même projet, Expense approvals. Leur agent transforme les trois documents du responsable en un plan connecté, des spécifications, des issues GitHub et un skill conçu pour le projet. L’agent de codage de chaque ingénieur part ensuite des décisions et des règles qui sous-tendent la tâche. Quand une exigence change, le responsable approuve la mise à jour, et l’agent de Tamsin la reprend tandis que sa décision antérieure est conservée. La décision conservée de l’ingénieure, « reminders at the start of the approver’s business day », est donnée à titre d’illustration : elle ne figure pas dans le projet d’exemple, et la vidéo la signale comme illustrative les deux fois où elle apparaît. Tout le reste du texte de l’interface provient du projet d’exemple.',
+        summary: 'La vidéo est muette et dure 93 secondes, sans voix, musique ni son. Elle illustre des moments clés de carrydown et n’est pas un enregistrement d’écran. Un responsable du plan, une ingénieure nommée Tamsin Hale et un second ingénieur nommé Idris Okoye utilisent des agents de codage sur un même projet, Expense approvals. Leur agent transforme les trois documents du responsable en un plan connecté, des spécifications, des issues GitHub et un skill conçu pour le projet. L’agent de codage de chaque ingénieur part ensuite des décisions et des règles qui sous-tendent la tâche. Quand une exigence change, le responsable approuve la mise à jour, et l’agent de Tamsin la reprend tandis que sa décision antérieure est conservée. La décision conservée de l’ingénieure, « reminders at the start of the approver’s business day », est donnée à titre d’illustration : elle ne figure pas dans le projet d’exemple, et la vidéo la signale comme illustrative les deux fois où elle apparaît. Tout le reste du texte de l’interface provient du projet d’exemple.',
         captionsLabel: 'Sous-titres en anglais, le texte à l’écran',
         descriptionsLabel: 'Descriptions en anglais',
       },

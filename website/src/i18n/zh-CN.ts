@@ -24,6 +24,9 @@ export const zhCN: Strings = {
     accessibility: '无障碍声明',
     menu: '菜单',
     docsMenu: '文档菜单',
+    docsNav: '文档',
+    docsToc: '本页内容',
+    codeRegion: '代码示例 {n}',
   },
 
   controls: {
@@ -400,12 +403,12 @@ export const zhCN: Strings = {
       reviewNote: '利益相关方观看每个里程碑并决定通过与否；计划负责人让计划保持最新。人工审核是这一方法明确的一部分。',
       video: {
         eyebrow: '视频',
-        caption: '从三份文档到一份计划、第一项任务和一项已批准的变更，基于示例项目。',
+        caption: '以示意方式呈现 carrydown 的关键时刻。从三份文档到一份计划、第一项任务和一项已批准的变更，基于示例项目。',
         length: '93 秒。',
         name: 'Carried-context development，93 秒，无声',
         play: '播放视频，93 秒，无声',
         fullScreen: '全屏播放视频',
-        summary: '这段视频无声，时长 93 秒，没有语音、音乐或声音。一位计划负责人、一位名叫 Tamsin Hale 的工程师和另一位名叫 Idris Okoye 的工程师在同一个项目 Expense approvals 中使用编码代理。他们的代理把负责人的三份文档变成一份相互关联的计划、各项规格、GitHub issue 和一个为该项目生成的 skill。随后，每位工程师的编码代理都从任务背后的决定和规则开始工作。当一项需求变更时，负责人批准更新，Tamsin 的代理接收这项更新，同时保留她之前的决定。被保留的工程师决定“reminders at the start of the approver’s business day”只是示意：它不在示例项目中，视频在它两次出现时都标为示意。界面上的其余文字都来自示例项目。',
+        summary: '这段视频无声，时长 93 秒，没有语音、音乐或声音。它以示意方式呈现 carrydown 的关键时刻，并非屏幕录像。一位计划负责人、一位名叫 Tamsin Hale 的工程师和另一位名叫 Idris Okoye 的工程师在同一个项目 Expense approvals 中使用编码代理。他们的代理把负责人的三份文档变成一份相互关联的计划、各项规格、GitHub issue 和一个为该项目生成的 skill。随后，每位工程师的编码代理都从任务背后的决定和规则开始工作。当一项需求变更时，负责人批准更新，Tamsin 的代理接收这项更新，同时保留她之前的决定。被保留的工程师决定“reminders at the start of the approver’s business day”只是示意：它不在示例项目中，视频在它两次出现时都标为示意。界面上的其余文字都来自示例项目。',
         captionsLabel: '英文字幕，屏幕上的文字',
         descriptionsLabel: '英文描述',
       },

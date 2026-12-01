@@ -42,8 +42,10 @@ const t = getStrings(locale);
     <Analytics />
   </head>
   <body class="site">
-    <a class="skip-link" href="#main">{t.site.skipLink}</a>
     <header class="site-top">
+      <!-- The skip link is the header's first child, so it sits inside the banner landmark like every
+           other piece of content. -->
+      <a class="skip-link" href="#main">{t.site.skipLink}</a>
       <SiteHeader locale={locale} />
     </header>
     <main id="main" tabindex="-1" data-pagefind-body>

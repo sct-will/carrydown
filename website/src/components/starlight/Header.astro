@@ -1,8 +1,33 @@
 ---
 // Replaces Starlight's header so the docs share the site header: the mark and name, the nav, the search
-// and the language control.
+// and the language control. The skip link comes first, inside Starlight's header element, so it is in
+// the banner landmark; it goes to the page title, as Starlight's own did. The SkipLink override renders
+// nothing in Starlight's place.
 import SiteHeader from '../SiteHeader.astro';
+import { getStrings } from '../../i18n';
 const locale = Astro.locals.starlightRoute.locale ?? 'en';
+const t = getStrings(locale);
+// Starlight's page title id, PAGE_TITLE_ID in its constants, which the package does not export.
+const pageTitleId = '_top';
 ---
 
+<a class="skip-link" href={`#${pageTitleId}`}>{t.site.skipLink}</a>
 <SiteHeader locale={locale} wide />
+<span hidden data-code-region={t.nav.codeRegion}></span>
+
+<script>
+  // The code renderer makes a code block that scrolls sideways a focusable region, with no name. Several
+  // unnamed regions on one page cannot be told apart, so each gets a name with its place among the
+  // page's code blocks. The renderer sets and removes the role as the width changes; this follows it.
+  const template = document.querySelector<HTMLElement>('[data-code-region]')?.dataset.codeRegion ?? '';
+  const name = () => {
+    document.querySelectorAll('.expressive-code pre').forEach((pre, i) => {
+      if (pre.getAttribute('role') === 'region') pre.setAttribute('aria-label', template.replace('{n}', String(i + 1)));
+      else pre.removeAttribute('aria-label');
+    });
+  };
+  if (template) {
+    name();
+    new MutationObserver(name).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['role'] });
+  }
+</script>

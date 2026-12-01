@@ -46,9 +46,16 @@ This runs, in order:
 - `tests/anchors.mjs` reads `dist/` and fails on any link to a heading that the target page does not have, in every locale: the FAQ links into the docs, the home and sample page links, and the links between translated docs pages. It also fails when the FAQ in some locale links fewer docs headings than in the others.
 - `tests/llms.mjs` checks `llms.txt` and `llms-full.txt`: the format, that every English page is listed once and no redirect is, the reading order, the "What to tell your agent, and when" phrases against the README, that a second run writes the same bytes, and that every listed address answers 200.
 - `tests/reflow.mjs` takes screenshots of a bounded set of pages (the five site pages at six widths, plus Japanese, English docs and the German and Japanese setup pages) into `tests/screenshots/` and fails on horizontal overflow, text under 12 px and tap targets under 44 px.
-- `tests/a11y.mjs` runs axe-core on a bounded set (the five site pages in every locale, every English docs page and the setup docs page in each other locale) and fails on any violation.
+- `tests/a11y.mjs` runs axe-core on a bounded set (the five site pages in every locale, every English docs page and the setup docs page in each other locale) and fails on any violation. It runs the WCAG 2.2 A and AA rules and axe's landmark rules: all content inside a landmark, each landmark told apart by its role and name, complementary landmarks at the top level, and one banner, one main and one contentinfo.
 
-Each test that starts `astro preview` binds its own port: 4398 for `tests/llms.mjs`, 4399 for `tests/routes.mjs` and `tests/reflow.mjs`, and 4401 for `tests/a11y.mjs`. Two runs on one machine would collide on them, so `SITE_TEST_PORT` moves the set: it is the base, and the tests bind the base and the three ports above it. `SITE_TEST_PORT=4500 npm test` uses 4500 to 4503. A test whose port is already taken stops with a message, so it never reads another server by mistake.
+`npm run test:equal-access` runs the Equal Access Accessibility Checker (the `accessibility-checker` package) over the same pages and fails on any violation; potential violations are counted for a review by hand. It reports rules axe does not, such as content outside a landmark and an unnamed complementary landmark. It is not part of `npm test`, because the checker downloads its rules from its publisher on every run and installs its own browser. Install it without adding it to `package.json`, then run it after a build:
+
+```bash
+npm install --no-save accessibility-checker@4.0.35
+npm run test:equal-access
+```
+
+Each test that starts `astro preview` binds its own port: 4398 for `tests/llms.mjs`, 4399 for `tests/routes.mjs` and `tests/reflow.mjs`, 4400 for `tests/equal-access.mjs` and 4401 for `tests/a11y.mjs`. Two runs on one machine would collide on them, so `SITE_TEST_PORT` moves the set: it is the base, and the tests bind the base and the three ports above it. `SITE_TEST_PORT=4500 npm test` uses 4500 to 4503. A test whose port is already taken stops with a message, so it never reads another server by mistake.
 
 Type checks: `npx astro check`.
 
@@ -76,6 +83,7 @@ The design is the Hartwell direction of the round 3 and round 4 mockups, carried
   | `--hairline` | #D6CDBA | rules on paper | |
   | `--hairline-dark` | #2E4A41 | rules on pine | |
 
+- Landmarks. Everything on a page is inside a landmark. The skip link is the first child of the header, so it sits in the banner, on the site pages and in the docs (the docs replace Starlight's `SkipLink` with nothing and render the site's skip link in the `Header` override). The docs name their landmarks from the site's strings (`nav` in each locale file): Starlight's sidebar navigation is "Documentation", through `src/content.config.ts`, so it never shares a name with the site header's navigation; the table of contents column, an aside, is "On this page", through the `TwoColumnContent` override; and a code block that scrolls sideways, which Expressive Code makes an unnamed region, is named "Code example" with its number by a script in the `Header` override.
 - Light only. `color-scheme` is light, there is no theme control, and the docs are light too. `src/components/ThemeScript.astro` holds `data-theme="light"` on `<html>` for Starlight's styles and marks the page as script-enabled; the `lightTheme` step in `astro.config.mjs` writes the same value into every built docs page in place of Starlight's own no-script default. Code blocks use the one `starlight-light` theme.
 - Theme color: `<meta name="theme-color" content="#0E241E">`, pine-deep, on every page, from `src/components/Seo.astro`. A browser that tints its toolbar (Safari, Android Chrome) frames the paper page in the green of the footer.
 - Type: Atkinson Hyperlegible Next for everything, the titles included; Geist Mono for labels, numbers, quoted commands and paths. Both are self-hosted from their Fontsource packages, imported in `src/styles/tokens.css`. The home page title is weight 700. Chinese and Japanese pages put a native sans after the text face (`src/styles/locales.css`).

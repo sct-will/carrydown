@@ -89,6 +89,10 @@ export default defineConfig({
         PageTitle: './src/components/starlight/PageTitle.astro',
         ThemeProvider: './src/components/starlight/ThemeProvider.astro',
         MobileMenuFooter: './src/components/starlight/MobileMenuFooter.astro',
+        // The skip link moves into the header, inside the banner landmark (see Header.astro).
+        SkipLink: './src/components/starlight/SkipLink.astro',
+        // Names the table of contents column, a complementary landmark.
+        TwoColumnContent: './src/components/starlight/TwoColumnContent.astro',
       },
       // Code blocks as plain bordered boxes, without the window frame, in the one light theme.
       expressiveCode: {
