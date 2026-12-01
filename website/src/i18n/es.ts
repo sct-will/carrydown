@@ -315,13 +315,14 @@ export const es: Strings = {
       'Los colores del texto y de la interfaz se comprueban en cuanto a contraste.',
       'Cada página funciona solo con el teclado, con un indicador de foco visible y un enlace para saltar al contenido principal.',
       'El diagrama está dibujado con texto y formas vectoriales, así que se escala y lleva una descripción escrita para lectores de pantalla.',
+      'El vídeo de 93 segundos de la página de inicio es mudo y nunca se reproduce solo. Tiene un control de pausa, una pista de subtítulos con cada línea de texto en pantalla, una pista de descripciones para lectores de pantalla y un resumen en texto que se anuncia con el reproductor.',
       'Las animaciones y las transiciones entre páginas se desactivan cuando su sistema está configurado para reducir el movimiento. Se mantienen breves cambios de color y de subrayado en enlaces y botones, y también el giro de una flecha de la barra lateral de la documentación.',
       'Los encabezados, los puntos de referencia y los textos de los enlaces están escritos para leerse en orden y fuera de contexto.',
       'El sitio se comprueba con herramientas automáticas antes de cada versión y se revisa a mano con un lector de pantalla.',
     ],
     notFinishedHeading: 'Lo que no está terminado',
     notFinished:
-      'Las páginas de documentación están traducidas a todos los idiomas del sitio. Como el resto del sitio, estas traducciones aún no han sido revisadas por hablantes nativos, y la página en inglés es la referencia. Las páginas de documentación se generan a partir del Markdown del repositorio, así que sus diagramas y capturas de pantalla son imágenes rasterizadas con una descripción escrita.',
+      'Las páginas de documentación están traducidas a todos los idiomas del sitio. Como el resto del sitio, estas traducciones aún no han sido revisadas por hablantes nativos, y la página en inglés es la referencia. Las páginas de documentación se generan a partir del Markdown del repositorio, así que sus diagramas y capturas de pantalla son imágenes rasterizadas con una descripción escrita. Los subtítulos y las descripciones del vídeo están solo en inglés.',
     contactHeading: 'Cuéntenos un problema',
     contactBefore:
       'Si algo en este sitio es difícil de usar con tecnología de apoyo, o necesita el contenido en otra forma, escriba a ',

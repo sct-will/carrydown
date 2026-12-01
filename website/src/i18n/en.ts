@@ -323,13 +323,14 @@ export const en = {
       'Text and interface colors are checked for contrast.',
       'Every page works with a keyboard alone, with a visible focus indicator and a skip link to the main content.',
       'The diagram is drawn as text and vector shapes, so it scales and carries a written description for screen readers.',
+      'The home page’s 93 second video is silent and never plays on its own. It has a pause control, a captions track with every line of text on screen, a descriptions track for screen readers, and a text summary announced with the player.',
       'Animations and page transitions turn off when your system is set to reduce motion. Brief color and underline changes on links and buttons remain, and so does the turn of a documentation sidebar arrow.',
       'Headings, landmarks and link text are written to be read in order and out of context.',
       'The site is checked with automated tools before each release and reviewed by hand with a screen reader.',
     ],
     notFinishedHeading: 'What is not finished',
     notFinished:
-      'The documentation pages are translated into every language of the site. Like the rest of the site, the translations have not been reviewed by native speakers at this time, and the English page is the reference. The documentation pages are built from the repository’s Markdown, so their diagrams and screenshots are raster images with written descriptions.',
+      'The documentation pages are translated into every language of the site. Like the rest of the site, the translations have not been reviewed by native speakers at this time, and the English page is the reference. The documentation pages are built from the repository’s Markdown, so their diagrams and screenshots are raster images with written descriptions. The video’s captions and descriptions are in English only.',
     contactHeading: 'Tell us about a problem',
     contactBefore:
       'If something on this site is hard to use with assistive technology, or you need the content in another form, write to ',

@@ -315,13 +315,14 @@ export const de: Strings = {
       'Text- und Oberflächenfarben werden auf Kontrast geprüft.',
       'Jede Seite funktioniert allein mit der Tastatur, mit sichtbarem Fokusindikator und einem Link zum Überspringen zum Hauptinhalt.',
       'Das Diagramm ist aus Text und Vektorformen gezeichnet. Es skaliert und trägt eine schriftliche Beschreibung für Screenreader.',
+      'Das 93 Sekunden lange Video auf der Startseite ist stumm und startet nie von selbst. Es hat eine Pausensteuerung, eine Untertitelspur mit jeder Textzeile auf dem Bildschirm, eine Beschreibungsspur für Screenreader und eine Textzusammenfassung, die mit dem Player angesagt wird.',
       'Animationen und Seitenübergänge schalten sich ab, wenn Ihr System auf reduzierte Bewegung eingestellt ist. Kurze Farb- und Unterstreichungswechsel an Links und Schaltflächen bleiben, ebenso die Drehung eines Pfeils in der Seitenleiste der Dokumentation.',
       'Überschriften, Landmarken und Linktexte sind so geschrieben, dass man sie der Reihe nach und aus dem Zusammenhang gelöst lesen kann.',
       'Die Website wird vor jeder Veröffentlichung mit automatisierten Werkzeugen geprüft und von Hand mit einem Screenreader begutachtet.',
     ],
     notFinishedHeading: 'Was noch nicht fertig ist',
     notFinished:
-      'Die Dokumentationsseiten sind in alle Sprachen der Website übersetzt. Wie der Rest der Website sind diese Übersetzungen derzeit noch nicht von Muttersprachlern geprüft, und die englische Seite ist maßgeblich. Die Dokumentationsseiten werden aus dem Markdown des Repositorys erzeugt, daher sind ihre Diagramme und Screenshots Rasterbilder mit schriftlicher Beschreibung.',
+      'Die Dokumentationsseiten sind in alle Sprachen der Website übersetzt. Wie der Rest der Website sind diese Übersetzungen derzeit noch nicht von Muttersprachlern geprüft, und die englische Seite ist maßgeblich. Die Dokumentationsseiten werden aus dem Markdown des Repositorys erzeugt, daher sind ihre Diagramme und Screenshots Rasterbilder mit schriftlicher Beschreibung. Die Untertitel und Beschreibungen des Videos gibt es nur auf Englisch.',
     contactHeading: 'Melden Sie uns ein Problem',
     contactBefore:
       'Wenn etwas auf dieser Website mit assistiven Technologien schwer zu bedienen ist oder Sie die Inhalte in einer anderen Form brauchen, schreiben Sie an ',

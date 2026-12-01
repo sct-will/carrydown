@@ -315,13 +315,14 @@ export const fr: Strings = {
       'Les couleurs du texte et de l’interface sont vérifiées pour le contraste.',
       'Chaque page fonctionne au clavier seul, avec un indicateur de focus visible et un lien d’évitement vers le contenu principal.',
       'Le schéma est dessiné avec du texte et des formes vectorielles. Il s’adapte à la taille et porte une description écrite pour les lecteurs d’écran.',
+      'La vidéo de 93 secondes de la page d’accueil est muette et ne démarre jamais d’elle-même. Elle a une commande de pause, une piste de sous-titres avec chaque ligne de texte à l’écran, une piste de descriptions pour les lecteurs d’écran et un résumé textuel annoncé avec le lecteur.',
       'Les animations et les transitions entre pages se désactivent quand votre système est réglé pour réduire les mouvements. De brefs changements de couleur et de soulignement sur les liens et les boutons subsistent, ainsi que la rotation d’une flèche de la barre latérale de la documentation.',
       'Les titres, les repères et les textes de liens sont écrits pour être lus dans l’ordre et hors contexte.',
       'Le site est vérifié avec des outils automatiques avant chaque version et relu à la main avec un lecteur d’écran.',
     ],
     notFinishedHeading: 'Ce qui n’est pas terminé',
     notFinished:
-      'Les pages de documentation sont traduites dans toutes les langues du site. Comme le reste du site, ces traductions n’ont pas encore été relues par des locuteurs natifs, et la page en anglais fait foi. Les pages de documentation sont générées à partir du Markdown du dépôt, si bien que leurs schémas et captures d’écran sont des images matricielles accompagnées d’une description écrite.',
+      'Les pages de documentation sont traduites dans toutes les langues du site. Comme le reste du site, ces traductions n’ont pas encore été relues par des locuteurs natifs, et la page en anglais fait foi. Les pages de documentation sont générées à partir du Markdown du dépôt, si bien que leurs schémas et captures d’écran sont des images matricielles accompagnées d’une description écrite. Les sous-titres et les descriptions de la vidéo n’existent qu’en anglais.',
     contactHeading: 'Signalez-nous un problème',
     contactBefore:
       'Si quelque chose sur ce site est difficile à utiliser avec une technologie d’assistance, ou si vous avez besoin du contenu sous une autre forme, écrivez à ',

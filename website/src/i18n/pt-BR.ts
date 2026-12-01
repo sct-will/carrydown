@@ -315,13 +315,14 @@ export const ptBR: Strings = {
       'As cores do texto e da interface são verificadas quanto ao contraste.',
       'Todas as páginas funcionam apenas com o teclado, com indicador de foco visível e um link para pular ao conteúdo principal.',
       'O diagrama é desenhado com texto e formas vetoriais, então ele escala e traz uma descrição escrita para leitores de tela.',
+      'O vídeo de 93 segundos da página inicial é mudo e nunca começa sozinho. Ele tem um controle de pausa, uma faixa de legendas com cada linha de texto na tela, uma faixa de descrições para leitores de tela e um resumo em texto anunciado junto com o player.',
       'As animações e as transições entre páginas se desativam quando o seu sistema está configurado para reduzir o movimento. Continuam breves mudanças de cor e de sublinhado em links e botões, e também o giro de uma seta da barra lateral da documentação.',
       'Títulos, regiões e textos de links são escritos para serem lidos em ordem e fora de contexto.',
       'O site é verificado com ferramentas automáticas antes de cada versão e revisado à mão com um leitor de tela.',
     ],
     notFinishedHeading: 'O que não está concluído',
     notFinished:
-      'As páginas de documentação estão traduzidas para todos os idiomas do site. Como o restante do site, essas traduções ainda não foram revisadas por falantes nativos, e a página em inglês é a referência. As páginas de documentação são geradas a partir do Markdown do repositório, então seus diagramas e capturas de tela são imagens rasterizadas com descrição escrita.',
+      'As páginas de documentação estão traduzidas para todos os idiomas do site. Como o restante do site, essas traduções ainda não foram revisadas por falantes nativos, e a página em inglês é a referência. As páginas de documentação são geradas a partir do Markdown do repositório, então seus diagramas e capturas de tela são imagens rasterizadas com descrição escrita. As legendas e as descrições do vídeo estão apenas em inglês.',
     contactHeading: 'Conte-nos sobre um problema',
     contactBefore:
       'Se algo neste site for difícil de usar com tecnologia assistiva, ou se você precisar do conteúdo em outra forma, escreva para ',
