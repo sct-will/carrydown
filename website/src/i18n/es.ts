@@ -239,9 +239,9 @@ export const es: Strings = {
       {
         id: 'withhold',
         group: 'carrydown',
-        q: 'Con carrydown, ¿puedo mantener cierto contexto fuera de las especificaciones, del skill de los ingenieros y de los agentes de programación?',
-        a: 'Sí. Los ingenieros y sus agentes de programación solo ven el contexto aprobado de cada elemento de trabajo: el texto exacto de la fuente que el elemento cita y las decisiones que hay detrás, que usted aprueba antes de publicar nada. Antes de renderizar o copiar algo, el agente hace una pregunta: ¿pueden todos los que leen este repositorio ver todos estos documentos y sus notas de asignación? Si responde que no, redacta en un espacio de trabajo privado en su máquina, y el repositorio solo recibe los resultados que usted aprueba, nunca un original restringido ni su renderizado completo. Cada publicación le muestra una vista previa de qué se compartirá, con quién y dónde, y un ensayo antes de escribir nada. Los nombres, los días libres y la asignación se quedan en un archivo privado y nunca llegan al plan, a una especificación ni al skill. Quedan dos límites. Todos los que pueden leer el repositorio pueden leer cada contexto aprobado, así que una sección no puede mostrarse a un ingeniero y ocultarse a otro, y el trabajo que algunos lectores no deben ver se queda fuera de la publicación como elemento restringido. Y el texto ya entregado no se puede retirar.',
-        more: { label: 'Leer quién puede ver sus documentos, en la guía de instalación.', href: '/docs/setup/#antes-de-agregar-documentos-quién-puede-verlos' },
+        q: '¿Cómo trata carrydown los documentos confidenciales del proyecto?',
+        a: 'Antes de redactar, carrydown pregunta quién puede ver sus documentos. Su flujo de trabajo para documentos confidenciales mantiene los originales restringidos y los borradores fuera del repositorio del proyecto. Usted aprueba los resultados y los fragmentos de las fuentes que se comparten con el equipo. Este flujo de trabajo requiere configuración de la organización. Todas las personas con acceso al repositorio pueden leer los resultados publicados. Su agente de planificación sigue leyendo los documentos fuente, así que use un agente y un servicio de modelos que su organización haya aprobado para ese material.',
+        more: { label: 'Preguntas de seguridad para empresas', href: '/docs/enterprise-security/' },
       },
       {
         id: 'watch',

@@ -1,5 +1,9 @@
 # Preguntas de seguridad para empresas
 
+Antes de redactar, carrydown pregunta quién puede ver sus documentos. Su flujo de trabajo para documentos confidenciales mantiene los originales restringidos y los borradores fuera del repositorio del proyecto. Usted aprueba los resultados y los fragmentos de las fuentes que se comparten con el equipo.
+
+Este flujo de trabajo requiere que su organización configure los permisos, las aprobaciones y la verificación independiente. Las [instrucciones de configuración de la organización](organization-setup.md) explican lo que su administrador debe configurar.
+
 Respuestas en lenguaje sencillo sobre lo que carrydown hace con sus documentos, sus notas de personal y los agentes de programación de sus ingenieros, y sobre lo que no puede hacer. Cada respuesta lleva una de tres etiquetas: **admitido** (implementado, documentado y probado), **admitido con requisitos previos** (implementado y probado, pero necesita una configuración que aporta su organización) o **previsto** (el diseño existe, la función no).
 
 Para el detalle técnico de cada respuesta, lea [la guía de seguridad](security.md). Para los modos de entrega, lea [modos de entrega](delivery-modes.md). Para los pasos que sigue su administrador, lea [la guía de configuración de la organización](organization-setup.md).

@@ -239,9 +239,9 @@ export const fr: Strings = {
       {
         id: 'withhold',
         group: 'carrydown',
-        q: 'Avec carrydown, puis-je garder certains éléments de contexte hors des spécifications, du skill des ingénieurs et des agents de codage ?',
-        a: 'Oui. Les ingénieurs et leurs agents de codage ne voient jamais que le contexte approuvé de chaque élément de travail : le texte source exact que l’élément cite et les décisions qui le sous-tendent, que vous approuvez avant toute publication. Avant de rendre ou de copier quoi que ce soit, l’agent pose une question : tous ceux qui peuvent lire ce dépôt peuvent-ils voir tous ces documents et vos notes d’affectation ? Sur un non, il rédige dans un espace de travail privé sur votre machine, et le dépôt ne reçoit que les résultats que vous approuvez, jamais un original restreint ni son rendu complet. Chaque publication vous montre un aperçu de ce qui sera partagé, avec qui et où, et une simulation avant toute écriture. Les noms, les jours d’absence et l’allocation restent dans un fichier privé et n’atteignent jamais le plan, une spécification ou le skill. Deux limites demeurent. Tous ceux qui peuvent lire le dépôt peuvent lire chaque contexte approuvé, une section ne peut donc pas être montrée à un ingénieur et cachée à un autre, et le travail que certains lecteurs ne doivent pas voir reste hors de la publication comme élément restreint. Et un texte déjà livré ne peut pas être rappelé.',
-        more: { label: 'Lire qui peut voir vos documents, dans le guide d’installation.', href: '/docs/setup/#avant-dajouter-des-documents-qui-peut-les-voir' },
+        q: 'Comment carrydown traite-t-il les documents confidentiels du projet ?',
+        a: 'Avant toute rédaction, carrydown vous demande qui peut voir vos documents. Son processus pour les documents confidentiels garde les originaux restreints et les brouillons hors du dépôt du projet. Vous approuvez les éléments et les extraits de sources partagés avec l’équipe. Ce processus nécessite une configuration par votre organisation. Toutes les personnes ayant accès au dépôt peuvent lire les éléments publiés. Votre agent de planification lit tout de même les documents sources : utilisez donc un agent et un service de modèle que votre organisation a approuvés pour ces contenus.',
+        more: { label: 'Questions de sécurité pour les entreprises', href: '/docs/enterprise-security/' },
       },
       {
         id: 'watch',

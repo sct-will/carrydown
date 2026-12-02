@@ -1,5 +1,9 @@
 # Perguntas de segurança corporativa
 
+Antes de redigir, o carrydown pergunta quem pode ver os seus documentos. O fluxo para documentos confidenciais mantém os originais restritos e os rascunhos fora do repositório do projeto. Você aprova as saídas e os trechos das fontes compartilhados com a equipe.
+
+Esse fluxo exige que a sua organização configure permissões, aprovações e verificação independente. As [instruções de configuração da organização](organization-setup.md) explicam o que o seu administrador precisa configurar.
+
 Respostas em linguagem simples sobre o que o carrydown faz com os seus documentos, as suas anotações sobre a equipe e os agentes de programação dos seus engenheiros, e sobre o que ele não consegue fazer. Cada resposta tem um de três rótulos: **com suporte** (implementado, documentado e testado), **com suporte e pré-requisitos** (implementado e testado, mas precisa de uma configuração que a sua organização fornece) ou **planejado** (o projeto existe, o recurso não).
 
 Para o detalhe técnico por trás de cada resposta, leia [o guia de segurança](security.md). Para os modos de entrega, leia [modos de entrega](delivery-modes.md). Para as etapas que o seu administrador segue, leia [o guia de configuração da organização](organization-setup.md).

@@ -239,9 +239,9 @@ export const de: Strings = {
       {
         id: 'withhold',
         group: 'carrydown',
-        q: 'Kann ich mit carrydown bestimmten Kontext aus den Spezifikationen, dem Skill der Entwickler und den Coding-Agenten heraushalten?',
-        a: 'Ja. Die Entwickler und ihre Coding-Agenten sehen immer nur den freigegebenen Kontext jedes Arbeitspakets: den genauen Quelltext, den das Paket zitiert, und die Entscheidungen dahinter, die Sie freigeben, bevor etwas veröffentlicht wird. Bevor der Agent etwas rendert oder kopiert, stellt er eine Frage: Dürfen alle, die dieses Repository lesen können, alle diese Dokumente und Ihre Besetzungsnotizen sehen? Bei Nein entwirft er in einem privaten Arbeitsbereich auf Ihrem Rechner, und das Repository erhält nur die Ergebnisse, die Sie freigeben, nie ein eingeschränktes Original oder dessen vollständige Wiedergabe. Jede Veröffentlichung zeigt Ihnen eine Vorschau dessen, was mit wem und wo geteilt wird, und einen Probelauf, bevor etwas geschrieben wird. Namen, freie Tage und Auslastung bleiben in einer privaten Datei und gelangen nie in den Plan, eine Spezifikation oder den Skill. Zwei Grenzen bleiben. Wer das Repository lesen kann, kann jeden freigegebenen Kontext lesen, ein Abschnitt lässt sich also nicht einem Entwickler zeigen und vor einem anderen verbergen, und Arbeit, die manche Leser nicht sehen dürfen, bleibt als eingeschränktes Paket aus der Veröffentlichung heraus. Und bereits ausgelieferter Text lässt sich nicht zurückrufen.',
-        more: { label: 'In der Einrichtungsanleitung lesen, wer Ihre Dokumente sehen darf.', href: '/docs/setup/#bevor-sie-dokumente-hinzufügen-wer-sie-sehen-darf' },
+        q: 'Wie geht carrydown mit vertraulichen Projektdokumenten um?',
+        a: 'Vor dem Erstellen der Entwürfe fragt carrydown, wer Ihre Dokumente sehen darf. Sein Ablauf für vertrauliche Dokumente hält eingeschränkte Originale und Entwürfe außerhalb des Projektrepositorys. Sie geben die Ergebnisse und Quellauszüge frei, die mit dem Team geteilt werden. Dieser Ablauf setzt eine Einrichtung in Ihrer Organisation voraus. Alle mit Zugriff auf das Repository können die veröffentlichten Ergebnisse lesen. Ihr Planungsagent liest die Quelldokumente trotzdem, verwenden Sie daher einen Agenten und einen Modelldienst, die Ihre Organisation für dieses Material freigegeben hat.',
+        more: { label: 'Sicherheitsfragen für Unternehmen', href: '/docs/enterprise-security/' },
       },
       {
         id: 'watch',

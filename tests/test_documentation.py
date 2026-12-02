@@ -261,7 +261,9 @@ class EnterpriseSecurityPageTests(unittest.TestCase):
     def test_it_opens_with_the_answers_and_carries_no_draft_notice(self):
         text = self.text()
         self.assertNotIn("Draft notice", text)
-        self.assertTrue(text.split("\n\n", 2)[1].startswith("Plain-language answers"))
+        # The introduction may precede it, but the plain-language answers paragraph still opens the page, before the table.
+        opening = text.split("\n| ", 1)[0].split("\n\n")[1:]
+        self.assertTrue(any(paragraph.startswith("Plain-language answers") for paragraph in opening))
 
     def test_it_uses_the_three_support_labels_exactly(self):
         text = self.text()
