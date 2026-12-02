@@ -10,8 +10,8 @@ export const customDomain = 'carriedcontext.dev';
 /** The GoatCounter site code. Empty means no analytics script is loaded. */
 export const goatcounterCode = 'carriedcontext';
 
-/** Indexing is off until launch. One flag drives the robots meta tag and robots.txt. */
-export const INDEXING_ENABLED = false;
+/** Indexing is on since launch on 1 December 2026. One flag still drives the robots meta tag and robots.txt. */
+export const INDEXING_ENABLED = true;
 
 /** The origin the site is built for. */
 export const site = customDomain ? `https://${customDomain}` : 'https://sct-will.github.io';

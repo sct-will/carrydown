@@ -59,7 +59,7 @@ Last checked 2026-11-22. All of the above held. The certificate expires 2027-02-
 
 ## Launch steps
 
-The search engine steps are in `TODO.md`.
+Indexing is on since 1 December 2026. The remaining search engine steps are in `TODO.md`.
 
 ## What was set on the repository, 2026-11-16
 
