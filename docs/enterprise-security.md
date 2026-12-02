@@ -1,5 +1,9 @@
 # Enterprise security questions
 
+Before drafting, carrydown asks who may see your documents. Its confidential-document workflow keeps restricted originals and drafts outside the project repository. You approve the outputs and source excerpts shared with the team.
+
+This workflow requires your organization's setup for permissions, approvals and independent verification. The [organization setup instructions](organization-setup.md) explain what your administrator needs to configure.
+
 Plain-language answers about what carrydown does with your documents, your staffing notes and your engineers' coding agents, and what it cannot do. Each answer carries one of three labels: **supported** (implemented, documented and tested), **supported with prerequisites** (implemented and tested, but needs configuration your organization provides), or **planned** (the design exists, the feature does not).
 
 For the technical detail behind each answer, read [the security guide](security.md). For the delivery modes, read [delivery modes](delivery-modes.md). For the steps your administrator follows, read [the organization setup guide](organization-setup.md).

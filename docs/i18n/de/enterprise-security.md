@@ -1,5 +1,9 @@
 # Sicherheitsfragen für Unternehmen
 
+Vor dem Erstellen der Entwürfe fragt carrydown, wer Ihre Dokumente sehen darf. Sein Ablauf für vertrauliche Dokumente hält eingeschränkte Originale und Entwürfe außerhalb des Projektrepositorys. Sie geben die Ergebnisse und Quellauszüge frei, die mit dem Team geteilt werden.
+
+Dieser Ablauf setzt voraus, dass Ihre Organisation Berechtigungen, Freigaben und die unabhängige Prüfung einrichtet. Die [Anleitung zur Einrichtung in der Organisation](organization-setup.md) erklärt, was Ihre Administration konfigurieren muss.
+
 Antworten in einfacher Sprache darauf, was carrydown mit Ihren Dokumenten, Ihren Angaben zur Besetzung und den Coding-Agenten Ihrer Entwicklerinnen und Entwickler tut und was es nicht leisten kann. Jede Antwort trägt eine von drei Stufen: **unterstützt** (implementiert, dokumentiert und getestet), **mit Voraussetzungen unterstützt** (implementiert und getestet, braucht aber eine Konfiguration, die Ihre Organisation bereitstellt) oder **geplant** (der Entwurf existiert, die Funktion noch nicht).
 
 Die technischen Einzelheiten hinter jeder Antwort finden Sie in [der Sicherheitsanleitung](security.md). Zu den Bereitstellungsarten lesen Sie [Bereitstellungsarten](delivery-modes.md). Die Schritte für Ihre Administration beschreibt [die Anleitung zur Einrichtung in der Organisation](organization-setup.md).

@@ -239,9 +239,9 @@ export const ptBR: Strings = {
       {
         id: 'withhold',
         group: 'carrydown',
-        q: 'Com o carrydown, posso manter certo contexto fora das especificações, do skill dos engenheiros e dos agentes de programação?',
-        a: 'Sim. Os engenheiros e seus agentes de programação só veem o contexto aprovado de cada item de trabalho: o texto exato da fonte que o item cita e as decisões por trás dele, que você aprova antes de qualquer publicação. Antes de renderizar ou copiar qualquer coisa, o agente faz uma pergunta: todos que podem ler este repositório podem ver todos esses documentos e suas notas de alocação? Se a resposta for não, ele redige em um espaço de trabalho privado na sua máquina, e o repositório recebe só os resultados que você aprova, nunca um original restrito nem a sua renderização completa. Cada publicação mostra a você uma prévia do que será compartilhado, com quem e onde, e um ensaio antes de escrever qualquer coisa. Nomes, dias de folga e alocação ficam em um arquivo privado e nunca chegam ao plano, a uma especificação ou ao skill. Restam dois limites. Todos que podem ler o repositório podem ler cada contexto aprovado, então uma seção não pode ser mostrada a um engenheiro e escondida de outro, e o trabalho que alguns leitores não devem ver fica fora da publicação como item restrito. E um texto já entregue não pode ser recolhido.',
-        more: { label: 'Ler quem pode ver seus documentos, no guia de configuração.', href: '/docs/setup/#antes-de-adicionar-documentos-quem-pode-vê-los' },
+        q: 'Como o carrydown trata documentos confidenciais do projeto?',
+        a: 'Antes de redigir, o carrydown pergunta quem pode ver os seus documentos. O fluxo para documentos confidenciais mantém os originais restritos e os rascunhos fora do repositório do projeto. Você aprova as saídas e os trechos das fontes compartilhados com a equipe. Esse fluxo exige configuração da organização. Todos com acesso ao repositório podem ler as saídas publicadas. O seu agente de planejamento ainda lê os documentos de origem, então use um agente e um serviço de modelo que a sua organização aprovou para esse material.',
+        more: { label: 'Perguntas de segurança corporativa', href: '/docs/enterprise-security/' },
       },
       {
         id: 'watch',

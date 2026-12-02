@@ -1,5 +1,9 @@
 # Questions de sécurité pour les entreprises
 
+Avant toute rédaction, carrydown vous demande qui peut voir vos documents. Son processus pour les documents confidentiels garde les originaux restreints et les brouillons hors du dépôt du projet. Vous approuvez les éléments et les extraits de sources partagés avec l’équipe.
+
+Ce processus nécessite que votre organisation configure les autorisations, les approbations et la vérification indépendante. Les [instructions de configuration de l’organisation](organization-setup.md) expliquent ce que votre administrateur doit configurer.
+
 Des réponses en langage courant sur ce que carrydown fait de vos documents, de vos notes sur l’équipe et des agents de programmation de vos ingénieurs, et sur ce qu’il ne peut pas faire. Chaque réponse porte l’une de trois étiquettes : **pris en charge** (implémenté, documenté et testé), **pris en charge sous conditions** (implémenté et testé, mais nécessite une configuration fournie par votre organisation) ou **prévu** (la conception existe, la fonctionnalité non).
 
 Pour le détail technique de chaque réponse, lisez [le guide de sécurité](security.md). Pour les modes de livraison, lisez [les modes de livraison](delivery-modes.md). Pour les étapes que suit votre administrateur, lisez [le guide de configuration de l’organisation](organization-setup.md).

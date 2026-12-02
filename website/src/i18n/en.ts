@@ -252,9 +252,9 @@ export const en = {
       {
         id: 'withhold',
         group: 'carrydown',
-        q: 'With carrydown, can I keep some context out of the specs, the engineers’ skill and the coding agents?',
-        a: 'Yes. The engineers and their coding agents only ever see the approved context of each work item: the exact source text the item cites and the decisions behind it, which you approve before anything is published. Before the agent renders or copies anything, it asks one question: can everyone who can read this repository see all of these documents and your staffing notes? On no, it drafts in a private workspace on your machine, and the repository receives only the outputs you approve, never a restricted original or its full rendering. Each release shows you a preview of what will be shared, with whom and where, and a dry run before anything is written. Names, days off and allocation stay in a private file and never reach the plan, a spec or the skill. Two limits remain. Everyone who can read the repository can read every approved context, so a section cannot be shown to one engineer and hidden from another, and work that some readers must not see stays out of the release as a restricted item. And text that has already been delivered cannot be recalled.',
-        more: { label: 'Read who may see your documents, in the setup guide.', href: '/docs/setup/#before-you-add-documents-who-may-see-them' },
+        q: 'How does carrydown handle confidential project documents?',
+        a: 'Before drafting, carrydown asks who may see your documents. Its confidential-document workflow keeps restricted originals and drafts outside the project repository. You approve the outputs and source excerpts shared with the team. This workflow requires organization setup. Everyone with repository access can read the published outputs. Your planning agent still reads the source documents, so use an agent and model service your organization has approved for that material.',
+        more: { label: 'Enterprise security questions', href: '/docs/enterprise-security/' },
       },
       {
         id: 'watch',
